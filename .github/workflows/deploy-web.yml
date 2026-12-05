@@ -31,6 +31,15 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --base-href /yemekhane_app/
+      # Önbellek kırma: her yayında kod dosyaları yeni adresle istenir
+      # (bkz. web/index.html). Böylece birleştirilen PR hemen görünür.
+      - name: Sürüm etiketi
+        run: |
+          v="${GITHUB_SHA::8}"
+          echo "$v" > build/web/version.txt
+          n=$(grep -o '"main.dart.js"' build/web/flutter_bootstrap.js | wc -l)
+          test "$n" -ge 1
+          sed -i "s#\"main.dart.js\"#\"main.dart.js?v=$v\"#g" build/web/flutter_bootstrap.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

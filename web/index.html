@@ -41,6 +41,21 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <!--
+    GitHub Pages her dosyayı 10 dakika önbelleğe aldırıyor; yeni sürüm
+    yayınlansa da tarayıcı eski main.dart.js'i açabiliyordu. version.txt her
+    açılışta önbelleksiz okunur ve kod dosyaları o sürümün adıyla istenir.
+  -->
+  <script>
+    fetch('version.txt', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : ''))
+      .catch(() => '')
+      .then((v) => {
+        const s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js' + (v.trim() ? '?v=' + v.trim() : '');
+        s.async = true;
+        document.body.appendChild(s);
+      });
+  </script>
 </body>
 </html>

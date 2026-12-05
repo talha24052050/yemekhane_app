@@ -56,6 +56,29 @@ flutter run -d chrome                # web
 flutter test                         # testler
 ```
 
+## Yorum, beğeni ve fotoğraflar
+
+Her öğün kartının altında beğeni ve yorum var; yoruma isteğe bağlı fotoğraf
+eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
+
+- **Hesap yok:** ilk beğeni ya da yorumda arka planda anonim hesap açılır,
+  ilk yorumda takma ad sorulur. Sadece okuyan kullanıcı için hesap açılmaz.
+- **Güvenlik veritabanında (RLS):** herkes sadece kendi adına yazar, sadece
+  kendi yorumunu/fotoğrafını siler. 10 dakikada en fazla 5 yorum.
+  Şema: `supabase/migrations/`.
+- **Denetim:** 3 farklı kişi şikayet edince yorum otomatik gizlenir (yazan
+  kişi görmeye devam eder). Gizlenenleri görmek ve silmek için Supabase
+  panelinde SQL Editor:
+  ```sql
+  select id, source, meal_date, body, photo_path, report_count
+  from comments where hidden order by created_at desc;
+  delete from comments where id = 123;   -- kalıcı sil
+  ```
+  Silinen yorumun fotoğrafı Storage → `meal-photos` altında kalır; oradan
+  da silinmeli.
+- Anonim giriş Supabase panelinde Authentication → Sign In / Providers →
+  "Allow anonymous sign-ins" ile açık olmalı.
+
 ## Her ay yapılacak iş: KYK ve MSGSÜ menülerini girmek
 
 1. Yeni ayın listesini CSV olarak gir: KYK için `data/kyk/kyk-YYYY-MM.csv`,

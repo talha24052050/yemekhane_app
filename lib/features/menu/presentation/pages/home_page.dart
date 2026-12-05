@@ -11,6 +11,8 @@ import '../../logic/menu_state.dart';
 import '../../../university/presentation/university_picker_page.dart';
 import '../../../university/university.dart';
 import '../../../university/university_cubit.dart';
+import '../../../social/data/social_models.dart';
+import '../../../social/presentation/meal_social_bar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -519,6 +521,11 @@ class _MenuFeedView extends StatelessWidget {
                 currentMenu.date,
                 campusBreakfast.items,
               ),
+              footer: MealSocialBar(
+                mealKey: MealKey(university.id, currentMenu.date, 'breakfast'),
+                title: '$short Kahvaltı',
+                accentColor: colors.campusPrimary,
+              ),
             ),
             const SizedBox(height: 18),
           ],
@@ -547,6 +554,17 @@ class _MenuFeedView extends StatelessWidget {
                 currentMenu.date,
                 campusMeal?.items ?? const [],
               ),
+              footer: campusMeal == null || campusMeal.items.isEmpty
+                  ? null
+                  : MealSocialBar(
+                      mealKey: MealKey(
+                        university.id,
+                        currentMenu.date,
+                        isDaytime ? 'lunch' : 'dinner',
+                      ),
+                      title: campusTitle,
+                      accentColor: colors.campusPrimary,
+                    ),
             ),
           if (state.sourceFilter == MenuSourceFilter.all)
             const SizedBox(height: 18),
@@ -574,6 +592,17 @@ class _MenuFeedView extends StatelessWidget {
                 currentMenu.date,
                 kykMeal?.items ?? const [],
               ),
+              footer: kykMeal == null || kykMeal.items.isEmpty
+                  ? null
+                  : MealSocialBar(
+                      mealKey: MealKey(
+                        'kyk',
+                        currentMenu.date,
+                        isDaytime ? 'breakfast' : 'dinner',
+                      ),
+                      title: isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
+                      accentColor: colors.kykPrimary,
+                    ),
             ),
           const SizedBox(height: 18),
           Text(
@@ -625,6 +654,9 @@ class _EditorialMenuCard extends StatelessWidget {
   final VoidCallback onCopy;
   final String emptyText;
 
+  /// Kartın altı: beğeni ve yorumlar (menü varsa).
+  final Widget? footer;
+
   const _EditorialMenuCard({
     required this.eyebrow,
     required this.title,
@@ -634,6 +666,7 @@ class _EditorialMenuCard extends StatelessWidget {
     required this.items,
     required this.onCopy,
     this.emptyText = 'Bu filtreye uygun yemek bulunmuyor.',
+    this.footer,
   });
 
   @override
@@ -789,6 +822,17 @@ class _EditorialMenuCard extends StatelessWidget {
                 ],
               );
             }),
+            if (footer != null) ...[
+              const SizedBox(height: 8),
+              Divider(
+                height: 1,
+                color: isDark
+                    ? const Color(0xFF232825)
+                    : const Color(0xFFF1F1EF),
+              ),
+              const SizedBox(height: 6),
+              footer!,
+            ],
           ],
         ),
       ),

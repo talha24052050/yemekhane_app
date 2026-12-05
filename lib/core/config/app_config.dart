@@ -10,8 +10,19 @@ import '../../features/university/university.dart';
 class AppConfig {
   static const dataBaseUrl = String.fromEnvironment(
     'DATA_BASE_URL',
-    defaultValue:
-        'https://raw.githubusercontent.com/talha24052050/yemekhane_app/main/data',
+    defaultValue: 'https://raw.githubusercontent.com/talha24052050/yemekhane_app/main/data',
+  );
+
+  /// Yorum, beğeni ve fotoğraflar (Supabase `kampus-sofra` projesi).
+  /// Bu anahtar herkese açık olacak şekilde tasarlanmıştır (publishable);
+  /// yetkileri veritabanındaki RLS kuralları belirler.
+  static const supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://uxzzfvqvqndfkivttuqa.supabase.co',
+  );
+  static const supabaseKey = String.fromEnvironment(
+    'SUPABASE_KEY',
+    defaultValue: 'sb_publishable_TxpYWyddPzsmDkQZlmS5Fg_SVQiV8ux',
   );
 
   /// `flutter run --dart-define=MOCK=true` ile internetsiz sahte veri.

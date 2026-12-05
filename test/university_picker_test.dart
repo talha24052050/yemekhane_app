@@ -24,6 +24,8 @@ const _bebek = GeoPoint(41.0800, 29.0480);
 const _goztepe = GeoPoint(40.9850, 29.0600);
 const _maslak = GeoPoint(41.1080, 29.0200);
 const _ankara = GeoPoint(39.92, 32.85);
+const _izmir = GeoPoint(38.42, 27.14);
+const _odtuYakini = GeoPoint(39.8920, 32.7800);
 
 Future<UniversityCubit> _pump(
   WidgetTester tester, {
@@ -51,10 +53,10 @@ Future<UniversityCubit> _pump(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('81 il var, desteklenen tek il İstanbul', () {
+  test('81 il var; İstanbul, Ankara ve Eskişehir destekleniyor', () {
     expect(turkishCities, hasLength(81));
     expect(turkishCities.toSet(), hasLength(81));
-    expect(Universities.supportedCities, {'İstanbul'});
+    expect(Universities.supportedCities, {'İstanbul', 'Ankara', 'Eskişehir'});
     expect(turkishCities, containsAll(Universities.supportedCities));
   });
 
@@ -68,6 +70,35 @@ void main() {
       AppConfig.campusMonthUrl(Universities.byId('msgsu')!, dec),
       endsWith('/msgsu/msgsu-2026-12.csv'),
     );
+  });
+
+  test('KYK listesi ile göre ayrılır', () {
+    final dec = DateTime(2026, 12);
+    expect(
+      AppConfig.kykMonthUrl('İstanbul', dec),
+      endsWith('/kyk/kyk-2026-12.csv'),
+    );
+    expect(
+      AppConfig.kykMonthUrl('Eskişehir', dec),
+      endsWith('/kykeskisehir/kykeskisehir-2026-12.csv'),
+    );
+    expect(Kyk.sourceId('Ankara'), 'kykankara');
+    // Yorum kaynağı kuralı: ^[a-z]{2,16}$
+    for (final city in Universities.supportedCities) {
+      expect(Kyk.sourceId(city), matches(RegExp(r'^[a-z]{2,16}$')));
+    }
+  });
+
+  test('ODTÜ/Bilkent konumu Ankara, ESOGÜ konumu Eskişehir', () {
+    final odtu = Universities.byId('odtu')!.campuses.first.location;
+    final esogu = Universities.byId('esogu')!.campuses.first.location;
+    expect(CampusLocator.cityAt(odtu), 'Ankara');
+    expect(CampusLocator.cityAt(esogu), 'Eskişehir');
+    final near = CampusLocator.nearestCampus(
+      const GeoPoint(39.8690, 32.7500),
+      Universities.inCity('Ankara'),
+    );
+    expect(near?.university.id, 'bilkent');
   });
 
   group('CampusLocator', () {
@@ -114,13 +145,25 @@ void main() {
     expect(prefs.getString('selected_university'), 'boun');
   });
 
-  testWidgets('Konumumla bul: İstanbul dışında "ileride eklenecek" der', (
+  testWidgets('Konumumla bul: Ankara\'da en yakın kampüsü seçer', (
     tester,
   ) async {
-    final cubit = await _pump(tester, location: const _FakeLocation(_ankara));
+    final cubit = await _pump(
+      tester,
+      location: const _FakeLocation(_odtuYakini),
+    );
     await tester.tap(find.text('Konumumla bul'));
     await tester.pumpAndSettle();
-    expect(find.text('Ankara ileride eklenecek'), findsOneWidget);
+    expect(cubit.state.university?.id, 'odtu');
+  });
+
+  testWidgets('Konumumla bul: desteklenmeyen ilde "ileride eklenecek" der', (
+    tester,
+  ) async {
+    final cubit = await _pump(tester, location: const _FakeLocation(_izmir));
+    await tester.tap(find.text('Konumumla bul'));
+    await tester.pumpAndSettle();
+    expect(find.text('İzmir ileride eklenecek'), findsOneWidget);
     expect(cubit.state.university, isNull);
   });
 
@@ -143,15 +186,15 @@ void main() {
     expect(cubit.state.university?.id, 'marmara');
   });
 
-  testWidgets('İstanbul dışı il seçilince "ileride eklenecek" der', (
+  testWidgets('desteklenmeyen il seçilince "ileride eklenecek" der', (
     tester,
   ) async {
     await _pump(tester);
-    await tester.enterText(find.byType(TextField), 'Ankara');
+    await tester.enterText(find.byType(TextField), 'İzmir');
     await tester.pump();
-    await tester.tap(find.widgetWithText(ListTile, 'Ankara'));
+    await tester.tap(find.widgetWithText(ListTile, 'İzmir'));
     await tester.pumpAndSettle();
-    expect(find.text('Ankara ileride eklenecek'), findsOneWidget);
+    expect(find.text('İzmir ileride eklenecek'), findsOneWidget);
 
     await tester.tap(find.text('Başka il seç'));
     await tester.pumpAndSettle();

@@ -33,8 +33,10 @@ class AppConfig {
     return '$dataBaseUrl/${university.id}/${university.id}-${_yyyyMm(month)}.$ext';
   }
 
-  static String kykMonthUrl(DateTime month) =>
-      '$dataBaseUrl/kyk/kyk-${_yyyyMm(month)}.csv';
+  static String kykMonthUrl(String city, DateTime month) {
+    final id = Kyk.sourceId(city);
+    return '$dataBaseUrl/$id/$id-${_yyyyMm(month)}.csv';
+  }
 
   static String _yyyyMm(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}';

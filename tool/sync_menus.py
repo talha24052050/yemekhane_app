@@ -20,7 +20,9 @@ dosyaya dokunmaz. Dosya değişmediyse yeniden yazmaz, böylece boş commit olma
     sınıflandırma ve düzeltme uygulamada (FoodNormalizer) yapılır.
 
 MSGSÜ ve KYK burada yok: ikisi de PDF yayınlıyor, elle CSV'ye çevrilip
-data/msgsu/ ve data/kyk/ klasörlerine konuyor.
+data/msgsu/ ve data/kyk*/ klasörlerine konuyor.
+
+Ayrıştırıcıların testleri: python3 -m unittest discover -s tool
 """
 
 import calendar

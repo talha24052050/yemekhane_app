@@ -29,7 +29,7 @@ class RemoteMenuRepository implements MenuRepository {
   Future<List<DailyMenuModel>> getMonthMenus(DateTime month) async {
     final results = await Future.wait([
       _fetch(AppConfig.campusMonthUrl(university, month)),
-      _fetch(AppConfig.kykMonthUrl(month)),
+      _fetch(AppConfig.kykMonthUrl(university.city, month)),
     ]);
     final campusBody = results[0];
     final kykBody = results[1];

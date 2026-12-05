@@ -136,6 +136,62 @@ class Universities {
       ],
     ),
     University(
+      id: 'odtu',
+      name: 'Orta Doğu Teknik Üniversitesi',
+      shortName: 'ODTÜ',
+      city: 'Ankara',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'kafeterya.metu.edu.tr',
+      campuses: [Campus('Ana Kampüs', GeoPoint(39.8915, 32.7830))],
+    ),
+    University(
+      id: 'hacettepe',
+      name: 'Hacettepe Üniversitesi',
+      shortName: 'Hacettepe',
+      city: 'Ankara',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'beslenme.hacettepe.edu.tr',
+      breakfastHours: '08:00 - 09:15',
+      lunchHours: '11:30 - 14:00',
+      dinnerHours: '17:00 - 19:00',
+      campuses: [
+        Campus('Beytepe Kampüsü', GeoPoint(39.8665, 32.7345)),
+        Campus('Sıhhiye Kampüsü', GeoPoint(39.9330, 32.8645)),
+      ],
+    ),
+    University(
+      id: 'gazi',
+      name: 'Gazi Üniversitesi',
+      shortName: 'Gazi',
+      city: 'Ankara',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'mediko.gazi.edu.tr',
+      campuses: [Campus('Merkez Kampüs', GeoPoint(39.9380, 32.8225))],
+    ),
+    University(
+      id: 'bilkent',
+      name: 'İhsan Doğramacı Bilkent Üniversitesi',
+      shortName: 'Bilkent',
+      city: 'Ankara',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'bais.bilkent.edu.tr',
+      lunchHours: '11:30 - 14:00',
+      dinnerHours: '17:00 - 20:00',
+      campuses: [
+        Campus('Ana Kampüs', GeoPoint(39.8705, 32.7490)),
+        Campus('Doğu Kampüs', GeoPoint(39.8675, 32.7650)),
+      ],
+    ),
+    University(
+      id: 'esogu',
+      name: 'Eskişehir Osmangazi Üniversitesi',
+      shortName: 'ESOGÜ',
+      city: 'Eskişehir',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'yemekhane.ogu.edu.tr',
+      campuses: [Campus('Meşelik Kampüsü', GeoPoint(39.7505, 30.4835))],
+    ),
+    University(
       id: 'msgsu',
       name: 'Mimar Sinan Güzel Sanatlar Üniversitesi',
       shortName: 'MSGSÜ',
@@ -161,6 +217,42 @@ class Universities {
     }
     return null;
   }
+}
+
+/// KYK menüsü il il farklı. İstanbul'unki `data/kyk/`, diğer illerinki
+/// `data/kyk<il>/` (ör. `data/kykankara/kykankara-2026-12.csv`). Aynı ad
+/// yorum ve beğenilerde öğünün kaynağı olarak da kullanılır.
+class Kyk {
+  static String sourceId(String city) =>
+      city == 'İstanbul' ? 'kyk' : 'kyk${asciiSlug(city)}';
+
+  /// Servis saatleri sadece İstanbul için biliniyor.
+  static bool hasKnownHours(String city) => city == 'İstanbul';
+}
+
+/// "Eskişehir" → "eskisehir"
+String asciiSlug(String s) {
+  const map = {
+    'ç': 'c',
+    'Ç': 'c',
+    'ğ': 'g',
+    'Ğ': 'g',
+    'ı': 'i',
+    'I': 'i',
+    'İ': 'i',
+    'ö': 'o',
+    'Ö': 'o',
+    'ş': 's',
+    'Ş': 's',
+    'ü': 'u',
+    'Ü': 'u',
+  };
+  final out = StringBuffer();
+  for (final ch in s.split('')) {
+    final m = map[ch] ?? ch.toLowerCase();
+    if (RegExp('[a-z]').hasMatch(m)) out.write(m);
+  }
+  return out.toString();
 }
 
 /// Türkiye'nin 81 ili, alfabetik.

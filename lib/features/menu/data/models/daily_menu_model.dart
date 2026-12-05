@@ -76,7 +76,7 @@ class CampusMenu extends Equatable {
   ];
 }
 
-/// KYK İstanbul: kahvaltı ve akşam yemeği (öğle yok).
+/// KYK yurdu (seçili üniversitenin ili): kahvaltı ve akşam yemeği (öğle yok).
 class KykMenu extends Equatable {
   final MealMenu? breakfast;
   final MealMenu? dinner;
@@ -102,7 +102,7 @@ class DailyMenuModel extends Equatable {
   List<Object?> get props => [date, campusMenu, kykMenu];
 }
 
-/// KYK yurt servis saatleri (üniversitelerinki [University] içinde).
+/// KYK İstanbul yurt servis saatleri (üniversitelerinki [University] içinde).
 class ServiceHours {
   static const kykBreakfast =
       'Hafta içi 06:00 - 12:00  •  Hafta sonu 06:00 - 12:30';

@@ -1,0 +1,396 @@
+{
+ "source": "menu.sabis.sakarya.edu.tr",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "lunch": [
+    "Ezogelin Ç. (159 kcal)",
+    "Gar.Et Döner (548 kcal)",
+    "Kuru Köfte/Garnitür (350 kcal)",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Ballı Balım Tatlısı"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Ç. (159 kcal)",
+    "ETSİZ KABAK YEMEĞİ",
+    "Kuru Köfte/Garnitür (350 kcal)",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Ballı Balım Tatlısı"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "lunch": [
+    "Alaca Çorba (180 kcal)",
+    "Patlıcan Musakka (365 kcal)",
+    "Etli Kuru Fasulye (345 kcal)",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Cacık (110 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Alaca Çorba (180 kcal)",
+    "Patlıcan Musakka (365 kcal)",
+    "ETSİZ KURU FASULYE YEMEĞİ",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Cacık (110 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "lunch": [
+    "Köylü Çorba (198 kcal)",
+    "Misket Köfte (348 kcal)",
+    "Soslu Biftek (Püreli) (365 kcal)",
+    "Zerdaçallı Bulgur Pilavı",
+    "Meyve (56 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Köylü Çorba (198 kcal)",
+    "ETSİZ KAĞIT KEBABI",
+    "Soslu Biftek (Püreli) (365 kcal)",
+    "Zerdaçallı Bulgur Pilavı",
+    "Meyve (56 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "lunch": [
+    "Mahluta Çorba (195 kcal)",
+    "zerdeçallı hindi kavurma (püreli)",
+    "Somon fırında (350 kcal)",
+    "Patates Salata (222 kcal)",
+    "İrmik Helvası (415 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mahluta Çorba (195 kcal)",
+    "SOSLU KARIŞIK KIZARTMA",
+    "Somon fırında (350 kcal)",
+    "Patates Salata (222 kcal)",
+    "İrmik Helvası (415 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "lunch": [
+    "Tarhana Ç. (160 kcal)",
+    "Gar. Tavuk Döner (172 kcal)",
+    "Etli Bezelye (262 kcal)",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Saray Sarma (486 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tarhana Ç. (160 kcal)",
+    "Gar. Tavuk Döner (172 kcal)",
+    "ETSİZ BEZELYE YEMEĞİ",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Saray Sarma (486 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "lunch": [
+    "Ezogelin Ç. (159 kcal)",
+    "İzmir Köfte (378 kcal)",
+    "Gar.Et Döner (548 kcal)",
+    "Nohutlu P. Pilav (339 kcal)",
+    "Ayran (100 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Ç. (159 kcal)",
+    "İMAM BAYILDI (ETSİZ)",
+    "Gar.Et Döner (548 kcal)",
+    "Nohutlu P. Pilav (339 kcal)",
+    "Ayran (100 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "lunch": [
+    "Mantar Çorba (105 kcal)",
+    "Zeytinyağlı Kereviz (210 kcal)",
+    "Hasan Paşa Köfte (380 kcal)",
+    "Mantarlı Piliç Roti (378 kcal)",
+    "Sütlaç (318 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mantar Çorba (105 kcal)",
+    "Zeytinyağlı Kereviz (210 kcal)",
+    "ETSİZ SEBZELİ PİİNÇ PİLAVI",
+    "Mantarlı Piliç Roti (378 kcal)",
+    "Sütlaç (318 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "lunch": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "Patates Musakka (254 kcal)",
+    "Tavuk Etli Çökertme Kebabı",
+    "makarna salatası",
+    "Meyve Suyu (100 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "ETSİZ PATATES YEMEĞİ",
+    "Tavuk Etli Çökertme Kebabı",
+    "makarna salatası",
+    "Meyve Suyu (100 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "lunch": [
+    "Tutmaç Çorba (185 kcal)",
+    "Sebzeli Bahçıvan Kebap",
+    "tavuk külbastı",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Yoğurt (164 kcal)"
+   ],
+   "lunchVegetarian": [
+    "ETSİZ BAMYA YEMEĞİ (MERKEZ YEMEKHANE) (200 kcal)",
+    "Sebzeli Bahçıvan Kebap",
+    "tavuk külbastı",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Yoğurt (164 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "lunch": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "Etli Nohut (253 kcal)",
+    "Kıymalı Ispanak Graten (285 kcal)",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Ayran (84 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "ETSİZ NOHUT",
+    "Kıymalı Ispanak Graten (285 kcal)",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Ayran (84 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "lunch": [
+    "Brokoli Çorba (122 kcal)",
+    "Gar.Et Döner (548 kcal)",
+    "Kadınbudu Köfte (Ezmeli) (350 kcal)",
+    "Bulgur Pilavı (281 kcal)",
+    "Komposto (177 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Brokoli Çorba (122 kcal)",
+    "ETSİZ TAZE FASULYE",
+    "Kadınbudu Köfte (Ezmeli) (350 kcal)",
+    "Bulgur Pilavı (281 kcal)",
+    "Komposto (177 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "lunch": [
+    "Adana Çorba (165 kcal)",
+    "Mengen Musakka (310 kcal)",
+    "Fırında tavuk Baget (garnitür) (335 kcal)",
+    "Kuskus Salata",
+    "Cacık (110 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Adana Çorba (165 kcal)",
+    "Mengen Musakka (310 kcal)",
+    "Yoğurtlu Karnabahar Kızartma",
+    "Kuskus Salata",
+    "Cacık (110 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "lunch": [
+    "Ezogelin Ç. (159 kcal)",
+    "Mevsim Balık ( Roka-soğan gar.)",
+    "Susamlı Tavuk Kızartma",
+    "Fasülye Piyazı",
+    "Tahin Helva (361 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Ç. (159 kcal)",
+    "ETSİZ KAĞIT KEBABI",
+    "Susamlı Tavuk Kızartma",
+    "Fasülye Piyazı",
+    "Tahin Helva (361 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "lunch": [
+    "Kalem Makarna",
+    "Domates Ç. (175 kcal)",
+    "İzmir Köfte (378 kcal)",
+    "Tavuk Burger/Coleslaw Salata",
+    "Limonata"
+   ],
+   "lunchVegetarian": [
+    "Kalem Makarna",
+    "Domates Ç. (175 kcal)",
+    "ETSİZ KABAK DOLMA",
+    "Tavuk Burger/Coleslaw Salata",
+    "Limonata"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "lunch": [
+    "Tel Şehriye Çorba (199 kcal)",
+    "Etli Kuru Fasulye (300 kcal)",
+    "Çıtır Tavuk /Gar",
+    "Pirinç Pilavı (270 kcal)",
+    "Ayran (100 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tel Şehriye Çorba (199 kcal)",
+    "ETSİZ KURU FASULYE",
+    "Çıtır Tavuk /Gar",
+    "Pirinç Pilavı (270 kcal)",
+    "Ayran (100 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "lunch": [
+    "Mercimek Ç. (209 kcal)",
+    "Gar.Et Döner (548 kcal)",
+    "Tavuk Etli Çökertme Kebabı",
+    "Mısırlı Pilav (270 kcal)",
+    "Limonata"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Ç. (209 kcal)",
+    "ETSİZ TÜRLÜ",
+    "Tavuk Etli Çökertme Kebabı",
+    "Mısırlı Pilav (270 kcal)",
+    "Limonata"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "lunch": [
+    "Ezogelin Ç. (159 kcal)",
+    "Sebzeli Hindi (325 kcal)",
+    "Pür.Rosto Köfte (340 kcal)",
+    "Pembe Sultan",
+    "Meyve (56 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Ç. (159 kcal)",
+    "ETSİZ BİBER DOLMA",
+    "Pür.Rosto Köfte (340 kcal)",
+    "Pembe Sultan",
+    "Meyve (56 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "lunch": [
+    "Domates Ç. (175 kcal)",
+    "Ekşili Köfte (389 kcal)",
+    "Kıymalı Kabak Graten (325 kcal)",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Tulumba Tatlısı (404 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Domates Ç. (175 kcal)",
+    "ETSİZ SANDAL SEFASI",
+    "Kıymalı Kabak Graten (325 kcal)",
+    "Şeh.Pirinç Pilavı (336 kcal)",
+    "Tulumba Tatlısı (404 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "lunch": [
+    "Alaca Çorba (180 kcal)",
+    "Patlıcan Kebap (312 kcal)",
+    "ŞEFİN TAVASI TAVUK",
+    "Meyane Pilavı",
+    "Cacık (110 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Alaca Çorba (180 kcal)",
+    "İMAM BAYILDI (ETSİZ)",
+    "ŞEFİN TAVASI TAVUK",
+    "Meyane Pilavı",
+    "Cacık (110 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "lunch": [
+    "Soğuk ayran aşı çorba (122 kcal)",
+    "Etli Taze Fasulye (250 kcal)",
+    "beşamelli köfte",
+    "Bulgur Pilavı (281 kcal)",
+    "Şöbiyet (470 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Soğuk ayran aşı çorba (122 kcal)",
+    "ETSİZ TAZE FASULYE",
+    "beşamelli köfte",
+    "Bulgur Pilavı (281 kcal)",
+    "Şöbiyet (470 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "lunch": [
+    "Ispanak Çorba (121 kcal)",
+    "Et Döner (547 kcal)",
+    "Piliç Fajita",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Komposto"
+   ],
+   "lunchVegetarian": [
+    "Ispanak Çorba (121 kcal)",
+    "ETSİZ PIRASA YEMEĞİ",
+    "Piliç Fajita",
+    "Sade Pirinç Pilavı (320 kcal)",
+    "Komposto"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "lunch": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "Misket Köfte (348 kcal)",
+    "Tavuk Etli Çardak Kebabı (335 kcal)",
+    "Şehriye Pilavı (430 kcal)",
+    "Mevsim Salata (90 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Kırmızı Mercimek Çorba (180 kcal)",
+    "Misket Köfte (348 kcal)",
+    "ETSİZ KAĞIT KEBABI",
+    "Şehriye Pilavı (430 kcal)",
+    "Mevsim Salata (90 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "lunch": [
+    "Ezogelin Çorba (159 kcal)",
+    "Etli Bezelye (262 kcal)",
+    "Top Çıtır Tavuk (Garnitür)",
+    "Salçalı Makarna",
+    "Cacık (110 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorba (159 kcal)",
+    "ETSİZ BEZELYE YEMEĞİ",
+    "Top Çıtır Tavuk (Garnitür)",
+    "Salçalı Makarna",
+    "Cacık (110 kcal)"
+   ]
+  }
+ ]
+}

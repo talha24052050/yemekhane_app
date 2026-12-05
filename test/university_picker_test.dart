@@ -24,7 +24,7 @@ const _bebek = GeoPoint(41.0800, 29.0480);
 const _goztepe = GeoPoint(40.9850, 29.0600);
 const _maslak = GeoPoint(41.1080, 29.0200);
 const _ankara = GeoPoint(39.92, 32.85);
-const _izmir = GeoPoint(38.42, 27.14);
+const _trabzon = GeoPoint(41.00, 39.72);
 const _odtuYakini = GeoPoint(39.8920, 32.7800);
 
 Future<UniversityCubit> _pump(
@@ -56,7 +56,14 @@ void main() {
   test('81 il var; İstanbul, Ankara ve Eskişehir destekleniyor', () {
     expect(turkishCities, hasLength(81));
     expect(turkishCities.toSet(), hasLength(81));
-    expect(Universities.supportedCities, {'İstanbul', 'Ankara', 'Eskişehir'});
+    expect(Universities.supportedCities, {
+      'İstanbul',
+      'Ankara',
+      'Eskişehir',
+      'İzmir',
+      'Bursa',
+      'Sakarya',
+    });
     expect(turkishCities, containsAll(Universities.supportedCities));
   });
 
@@ -110,6 +117,9 @@ void main() {
       expect(CampusLocator.cityAt(const GeoPoint(41.16, 27.80)), 'Tekirdağ');
       expect(CampusLocator.cityAt(_ankara), 'Ankara');
       expect(CampusLocator.cityAt(const GeoPoint(38.42, 27.14)), 'İzmir');
+      expect(CampusLocator.cityAt(const GeoPoint(40.2245, 28.8720)), 'Bursa');
+      expect(CampusLocator.cityAt(const GeoPoint(40.7420, 30.3330)), 'Sakarya');
+      expect(CampusLocator.cityAt(_trabzon), 'Trabzon');
     });
 
     test('en yakın kampüsün üniversitesini seçer', () {
@@ -160,10 +170,10 @@ void main() {
   testWidgets('Konumumla bul: desteklenmeyen ilde "ileride eklenecek" der', (
     tester,
   ) async {
-    final cubit = await _pump(tester, location: const _FakeLocation(_izmir));
+    final cubit = await _pump(tester, location: const _FakeLocation(_trabzon));
     await tester.tap(find.text('Konumumla bul'));
     await tester.pumpAndSettle();
-    expect(find.text('İzmir ileride eklenecek'), findsOneWidget);
+    expect(find.text('Trabzon ileride eklenecek'), findsOneWidget);
     expect(cubit.state.university, isNull);
   });
 
@@ -190,11 +200,11 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    await tester.enterText(find.byType(TextField), 'İzmir');
+    await tester.enterText(find.byType(TextField), 'Trabzon');
     await tester.pump();
-    await tester.tap(find.widgetWithText(ListTile, 'İzmir'));
+    await tester.tap(find.widgetWithText(ListTile, 'Trabzon'));
     await tester.pumpAndSettle();
-    expect(find.text('İzmir ileride eklenecek'), findsOneWidget);
+    expect(find.text('Trabzon ileride eklenecek'), findsOneWidget);
 
     await tester.tap(find.text('Başka il seç'));
     await tester.pumpAndSettle();

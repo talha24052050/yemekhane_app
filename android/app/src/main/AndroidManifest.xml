@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Menü verisini internetten çekmek için (release sürümünde şart). -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- "Konumumla bul": en yakın üniversite için yaklaşık konum yeterli. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="Kampüs Sofra"
         android:name="${applicationName}"

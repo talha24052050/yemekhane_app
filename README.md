@@ -4,7 +4,9 @@
 ekranda gösteren Flutter uygulaması. Android, iOS ve web'de aynı kodla çalışır.
 
 İlk açılışta il ve üniversite sorulur (sonradan üstteki 🎓 düğmesiyle
-değiştirilir). Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanbul
+değiştirilir). "Konumumla bul" ili ve en yakın kampüsün üniversitesini
+otomatik seçer; konum izni sadece bu düğmeye basılınca istenir, konum
+cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanbul
 Üniversitesi, İTÜ, Marmara, MSGSÜ**. İstanbul dışı iller "ileride eklenecek" olarak görünür.
 
 > Resmi bir uygulama değildir. Menüler üniversitelerin kendi sitelerinden alınır.

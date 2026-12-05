@@ -96,23 +96,20 @@ class Universities {
       sourceLabel: 'bidb.itu.edu.tr',
     ),
     University(
+      id: 'marmara',
+      name: 'Marmara Üniversitesi',
+      shortName: 'Marmara',
+      city: 'İstanbul',
+      format: MenuDataFormat.campusJson,
+      sourceLabel: 'sks.marmara.edu.tr',
+    ),
+    University(
       id: 'msgsu',
       name: 'Mimar Sinan Güzel Sanatlar Üniversitesi',
       shortName: 'MSGSÜ',
       city: 'İstanbul',
       format: MenuDataFormat.csv,
       sourceLabel: 'msgsu.edu.tr (aylık PDF)',
-    ),
-    University(
-      id: 'tau',
-      name: 'Türk-Alman Üniversitesi',
-      shortName: 'TAÜ',
-      city: 'İstanbul',
-      format: MenuDataFormat.campusJson,
-      sourceLabel: 'sks.tau.edu.tr',
-      breakfastHours: 'Hafta içi 07:00 - 09:00  •  Hafta sonu 08:00 - 10:00',
-      lunchHours: 'Hafta içi 11:30 - 14:00  •  Hafta sonu 12:00 - 13:30',
-      dinnerHours: 'Hafta içi 17:00 - 19:00  •  Hafta sonu 17:00 - 18:30',
     ),
   ];
 

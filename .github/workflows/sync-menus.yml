@@ -1,5 +1,5 @@
 # Üniversite menülerini her gün data/<üni>/ klasörlerine kopyalar
-# (YTÜ, İÜ, Boğaziçi, GSÜ, İTÜ, TAÜ). Uygulama (mobil ve web) veriyi buradan okur;
+# (YTÜ, İÜ, Boğaziçi, GSÜ, İTÜ, Marmara). Uygulama (mobil ve web) veriyi buradan okur;
 # üniversite sitelerine doğrudan gitmez. KYK ve MSGSÜ PDF olduğu için elle girilir.
 name: Menüleri senkronla
 
@@ -10,6 +10,11 @@ on:
     - cron: "17 4 * * *"
     - cron: "17 10 * * *"
   workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+    inputs:
+      okullar:
+        description: "Sadece bu okullar, boşlukla ayrılmış (ör. 'iu itu'). Boş = hepsi."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,7 +35,11 @@ jobs:
       - name: Menüleri çek
         id: fetch
         continue-on-error: true
-        run: python3 tool/sync_menus.py
+        env:
+          OKULLAR: ${{ inputs.okullar }}
+        # $OKULLAR tırnaksız: boşlukla ayrılmış adlar ayrı argüman olur.
+        # Script bilinmeyen adları reddeder.
+        run: python3 tool/sync_menus.py $OKULLAR
 
       - name: Değiştiyse commit at
         run: |

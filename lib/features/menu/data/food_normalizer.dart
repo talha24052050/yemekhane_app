@@ -134,6 +134,7 @@ class FoodNormalizer {
     'ayran',
     'limonata',
     'ice tea',
+    'ıce tea', // "ICE TEA" / "Ice tea" Türkçe küçük harfte "ıce" olur
     'soda',
     'kefir',
     'meyve',

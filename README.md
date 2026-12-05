@@ -205,6 +205,9 @@ geldiğini bilmez.
   oradaki listelere kelime ekle ve `test/menu_parsers_test.dart`'a bir test yaz.
 - YTÜ menüyü gün gün yayınlıyor; ileri tarihlerde "henüz yayınlamadı" yazması normal.
 - KYK servis saatleri sadece İstanbul için biliniyor; diğer illerde gösterilmez.
+- KYK Al Götür kahvaltı paketleri (Bilgi sekmesi) sabit liste:
+  `lib/features/menu/data/kyk_al_gotur.dart`. KYK'nın resmi şartnamesi
+  internette açık değil; liste değişirse bu dosya elle güncellenir.
 - Servis saatleri şimdilik sadece YTÜ, Hacettepe ve Bilkent için var; diğer okullarınki
   `university.dart`'a eklenince "Saatler" sekmesinde görünür.
 - Bir okul sitesini değiştirirse o okulun çekicisi bozulur; Actions işi kırmızı

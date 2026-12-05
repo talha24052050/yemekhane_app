@@ -131,6 +131,25 @@ void main() {
       }
     });
 
+    test('TAÜ yazımları: hamburger, soğan halkası, içecekler', () {
+      expect(parse('Hamburger').isVegetarian, isFalse);
+      expect(parse('Vegan Hamburger').isVegetarian, isTrue);
+      expect(
+        parse('Patates Kızartması-Soğan Halkası').category,
+        FoodCategory.sideDish,
+      );
+      for (final name in ['Ice tea/Limonata/Ayran', 'Limonata', 'Soda']) {
+        expect(
+          parse(name).category,
+          FoodCategory.dessertOrDrink,
+          reason: name,
+        );
+      }
+      expect(parse('Tahin Pekmez').category, FoodCategory.dessertOrDrink);
+      expect(parse('Tereyağı').category, FoodCategory.sideDish);
+      expect(parse('Tereyağlı Pirinç Pilav').category, FoodCategory.sideDish);
+    });
+
     test('paçanga böreği paça değildir', () {
       expect(parse('Peynirli Paçanga Böreği').isVegetarian, isTrue);
       expect(parse('Pastırmalı Paçanga Böreği').isVegetarian, isFalse);
@@ -256,6 +275,19 @@ tarih,ogun,yemek,kcal
       );
       expect(main.category, FoodCategory.mainDish);
       expect(main.isVegetarian, isFalse);
+    });
+
+    test('TAÜ: kahvaltı ve hafta içi vegan öğle, hafta sonu vegan yok', () {
+      final menus = fixture('tau');
+      final monday = menus[DateTime(2026, 12, 7)]!;
+      expect(monday.breakfast!.items.first.name, 'Maydanozlu Omlet');
+      expect(
+        monday.lunchVegetarian!.items.map((e) => e.name),
+        contains('Mücver'),
+      );
+      expect(monday.dinnerVegetarian, isNull);
+      expect(menus[DateTime(2026, 12, 5)]!.lunchVegetarian, isNull);
+      expect(menus[DateTime(2026, 12, 5)]!.dinner, isNotNull);
     });
 
     test('bozuk ya da boş içerik çökertmez', () {

@@ -24,6 +24,7 @@ data/msgsu/ ve data/kyk/ klasörlerine konuyor.
 """
 
 import calendar
+import functools
 import html
 import json
 import pathlib
@@ -283,12 +284,57 @@ def fetch_itu(month):
     return fetch_day_by_day("itu", month, fetch_itu_day)
 
 
+# --------------------------------------------------------------------------
+# Türk-Alman Üniversitesi: tek HTML sayfası, ~10 günlük tablo (bugünden geriye
+# ve ileriye birkaç gün). Satırlar: tarih ve gün hücresi rowspan=5, yanında
+# SABAH | ÖĞLE | VEGAN ÖĞLE | AKŞAM sütunları; günün sonraki 4 satırında sadece
+# bu 4 sütun var. Sayfa kayan bir pencere olduğu için eski günler mevcut
+# dosyadan korunur.
+# --------------------------------------------------------------------------
+TAU_URL = "https://sks.tau.edu.tr/yemek-menusu"
+TAU_COLUMNS = ("breakfast", "lunch", "lunchVegetarian", "dinner")
+
+
+def parse_tau(page):
+    days = {}
+    current = None
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
+        cells = [clean(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+        date_match = re.fullmatch(r"(\d{2})\.(\d{2})\.(\d{4})", cells[0]) if cells else None
+        if date_match:
+            day, month, year = date_match.groups()
+            current = f"{year}-{month}-{day}"
+            cells = cells[2:]
+        elif len(cells) != len(TAU_COLUMNS):
+            current = None  # başlık satırı ya da saatler tablosu
+            continue
+        if current is None or len(cells) != len(TAU_COLUMNS):
+            continue
+        for key, name in zip(TAU_COLUMNS, cells):
+            if name:
+                days.setdefault(current, {}).setdefault(key, []).append(name)
+    return days
+
+
+@functools.lru_cache(maxsize=1)
+def tau_page_days():
+    return parse_tau(http_get(TAU_URL))
+
+
+def fetch_tau(month):
+    prefix = f"{month:%Y-%m}"
+    days = load_existing_days("tau", month)
+    days.update({d: e for d, e in tau_page_days().items() if d.startswith(prefix)})
+    return [{"date": d, **days[d]} for d in sorted(days)]
+
+
 SOURCES = {
     "ytu": (fetch_ytu, "sks.yildiz.edu.tr"),
     "iu": (fetch_iu, "sks.istanbul.edu.tr"),
     "boun": (fetch_boun, "yemekhane.bogazici.edu.tr"),
     "gsu": (fetch_gsu, "sks.gsu.edu.tr"),
     "itu": (fetch_itu, "bidb.itu.edu.tr"),
+    "tau": (fetch_tau, "sks.tau.edu.tr"),
 }
 
 

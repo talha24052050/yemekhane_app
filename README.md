@@ -124,8 +124,7 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 
 İl il KYK listesi CSV'leri (`ankara_kyk_aralik_2026_yemek_listesi.csv` gibi)
 tek komutla çevrilir: `python3 tool/kyk_csv_import.py ~/Downloads/*_kyk_*.csv`.
-37 ilin Kasım listesi ve Ankara, Eskişehir, Bursa, Nevşehir'in Aralık listesi
-bu yolla eklendi.
+Sadece uygulamada üniversitesi olan illerin güncel ayı eklenir.
 
 > **Şu an:** MSGSÜ'nün Aralık listesi ve KYK İzmir/Sakarya'nın Aralık listesi
 > henüz girilmedi (Bursa'da sadece 1-5 Aralık var); uygulama o günlerde

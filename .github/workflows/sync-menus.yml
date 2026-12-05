@@ -1,5 +1,6 @@
 # Üniversite menülerini her gün data/<üni>/ klasörlerine kopyalar
-# (YTÜ, İÜ, Boğaziçi, GSÜ, İTÜ, Marmara). Uygulama (mobil ve web) veriyi buradan okur;
+# (İstanbul: YTÜ, İÜ, Boğaziçi, GSÜ, İTÜ, Marmara; Ankara: ODTÜ, Hacettepe,
+# Gazi, Bilkent; Eskişehir: ESOGÜ). Uygulama (mobil ve web) veriyi buradan okur;
 # üniversite sitelerine doğrudan gitmez. KYK ve MSGSÜ PDF olduğu için elle girilir.
 name: Menüleri senkronla
 

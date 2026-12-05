@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../data/food_normalizer.dart';
+import '../../data/kyk_al_gotur.dart';
 import '../../data/models/daily_menu_model.dart';
 import '../../logic/menu_cubit.dart';
 import '../../logic/menu_state.dart';
@@ -1028,7 +1029,72 @@ class _InfoTab extends StatelessWidget {
             ),
           ),
         ],
+        const SizedBox(height: 16),
+        _AlGoturCard(colors: colors),
       ],
+    );
+  }
+}
+
+class _AlGoturCard extends StatelessWidget {
+  final InstitutionColors colors;
+
+  const _AlGoturCard({required this.colors});
+
+  @override
+  Widget build(BuildContext context) {
+    const itemStyle = TextStyle(fontSize: 14, height: 1.35);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 4),
+              child: Text(
+                'KYK Al Götür Kahvaltı',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: colors.kykPrimary,
+                ),
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(22, 0, 22, 4),
+              child: Text(
+                'Kahvaltı yerine paket alabilirsin. Tüm yurtlarda aynı.',
+                style: TextStyle(fontSize: 13, color: Colors.grey),
+              ),
+            ),
+            for (final menu in KykAlGotur.menus)
+              ExpansionTile(
+                key: PageStorageKey(menu.title),
+                tilePadding: const EdgeInsets.symmetric(horizontal: 22),
+                childrenPadding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                shape: const Border(),
+                collapsedShape: const Border(),
+                title: Text(
+                  menu.title,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                children: [
+                  for (final item in [...menu.items, ...KykAlGotur.common])
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Text('• $item', style: itemStyle),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

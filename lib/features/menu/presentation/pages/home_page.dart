@@ -8,6 +8,9 @@ import '../../../../core/theme/theme_cubit.dart';
 import '../../data/models/daily_menu_model.dart';
 import '../../logic/menu_cubit.dart';
 import '../../logic/menu_state.dart';
+import '../../../university/presentation/university_picker_page.dart';
+import '../../../university/university.dart';
+import '../../../university/university_cubit.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -23,6 +26,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final colors = Theme.of(context).extension<InstitutionColors>()!;
+    final university = context.watch<UniversityCubit>().state.university!;
 
     return Scaffold(
       body: SafeArea(
@@ -33,7 +37,9 @@ class _HomePageState extends State<HomePage> {
               builder: (context, state) {
                 if (state.isLoading) {
                   return Center(
-                    child: CircularProgressIndicator(color: colors.ytuPrimary),
+                    child: CircularProgressIndicator(
+                      color: colors.campusPrimary,
+                    ),
                   );
                 }
 
@@ -108,34 +114,58 @@ class _HomePageState extends State<HomePage> {
                                     ),
                                   ),
                                   Text(
-                                    'YTÜ  •  KYK',
+                                    '${university.shortName.toUpperCase()}  •  KYK',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 1.4,
-                                      color: colors.ytuPrimary,
+                                      color: colors.campusPrimary,
                                     ),
                                   ),
                                 ],
                               ),
                             ],
                           ),
-                          _GlassIconButton(
-                            icon: isDark
-                                ? Icons.light_mode_rounded
-                                : Icons.dark_mode_rounded,
-                            color: colors.ytuPrimary,
-                            onTap: () => context.read<ThemeCubit>().toggleTheme(
-                              Theme.of(context).brightness,
-                            ),
+                          Row(
+                            children: [
+                              Tooltip(
+                                message: 'Üniversiteyi değiştir',
+                                child: _GlassIconButton(
+                                  icon: Icons.school_rounded,
+                                  color: colors.campusPrimary,
+                                  onTap: () => Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const UniversityPickerPage(
+                                            isChange: true,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              _GlassIconButton(
+                                icon: isDark
+                                    ? Icons.light_mode_rounded
+                                    : Icons.dark_mode_rounded,
+                                color: colors.campusPrimary,
+                                onTap: () => context
+                                    .read<ThemeCubit>()
+                                    .toggleTheme(Theme.of(context).brightness),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
                     Expanded(
                       child: _currentTab == 0
-                          ? _MenuFeedView(state: state, colors: colors)
-                          : _InfoTab(colors: colors),
+                          ? _MenuFeedView(
+                              state: state,
+                              colors: colors,
+                              university: university,
+                            )
+                          : _InfoTab(colors: colors, university: university),
                     ),
                   ],
                 );
@@ -157,7 +187,7 @@ class _HomePageState extends State<HomePage> {
           height: 66,
           elevation: 0,
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          indicatorColor: colors.ytuContainer,
+          indicatorColor: colors.campusContainer,
           selectedIndex: _currentTab,
           onDestinationSelected: (index) => setState(() => _currentTab = index),
           destinations: const [
@@ -181,8 +211,13 @@ class _HomePageState extends State<HomePage> {
 class _MenuFeedView extends StatelessWidget {
   final MenuState state;
   final InstitutionColors colors;
+  final University university;
 
-  const _MenuFeedView({required this.state, required this.colors});
+  const _MenuFeedView({
+    required this.state,
+    required this.colors,
+    required this.university,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +241,14 @@ class _MenuFeedView extends StatelessWidget {
       'tr_TR',
     ).format(currentMenu.date);
 
-    final ytuMeal = state.ytuMeal;
+    final campusMeal = state.campusMeal;
+    final campusBreakfast = state.campusBreakfast;
     final kykMeal = state.kykMeal;
     final isDaytime = state.mealSlot == MealSlot.daytime;
+    final short = university.shortName;
+    final campusTitle = isDaytime
+        ? '$short Öğle Yemeği'
+        : '$short Akşam Yemeği';
 
     return RefreshIndicator(
       onRefresh: () => context.read<MenuCubit>().loadMenus(),
@@ -256,9 +296,9 @@ class _MenuFeedView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (ytuMeal != null && ytuMeal.totalCalories > 0)
+                    if (campusMeal != null && campusMeal.totalCalories > 0)
                       Text(
-                        'YTÜ ${ytuMeal.totalCalories} kcal',
+                        '$short ${campusMeal.totalCalories} kcal',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 12,
@@ -279,7 +319,7 @@ class _MenuFeedView extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Yıldız Teknik ve KYK günlük öğünleri tek ekranda.',
+                  '${university.name} ve KYK öğünleri tek ekranda.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.8),
                     fontSize: 13,
@@ -359,23 +399,24 @@ class _MenuFeedView extends StatelessWidget {
                       _PillTab(
                         label: 'Tümü',
                         isSelected: state.sourceFilter == MenuSourceFilter.all,
-                        activeColor: colors.ytuPrimary,
+                        activeColor: colors.campusPrimary,
                         onTap: () => context.read<MenuCubit>().selectSource(
                           MenuSourceFilter.all,
                         ),
                       ),
                       _PillTab(
-                        label: 'YTÜ',
-                        isSelected: state.sourceFilter == MenuSourceFilter.ytu,
-                        activeColor: colors.ytuPrimary,
+                        label: short,
+                        isSelected:
+                            state.sourceFilter == MenuSourceFilter.campus,
+                        activeColor: colors.campusPrimary,
                         onTap: () => context.read<MenuCubit>().selectSource(
-                          MenuSourceFilter.ytu,
+                          MenuSourceFilter.campus,
                         ),
                       ),
                       _PillTab(
                         label: 'KYK',
                         isSelected: state.sourceFilter == MenuSourceFilter.kyk,
-                        activeColor: colors.ytuPrimary,
+                        activeColor: colors.campusPrimary,
                         onTap: () => context.read<MenuCubit>().selectSource(
                           MenuSourceFilter.kyk,
                         ),
@@ -395,12 +436,12 @@ class _MenuFeedView extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: state.onlyVegetarian
-                        ? colors.ytuContainer
+                        ? colors.campusContainer
                         : (isDark ? const Color(0xFF171B19) : Colors.white),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: state.onlyVegetarian
-                          ? colors.ytuPrimary
+                          ? colors.campusPrimary
                           : (isDark
                                 ? const Color(0xFF262B28)
                                 : const Color(0xFFE7E5E4)),
@@ -412,7 +453,7 @@ class _MenuFeedView extends StatelessWidget {
                         Icons.eco_outlined,
                         size: 16,
                         color: state.onlyVegetarian
-                            ? colors.ytuPrimary
+                            ? colors.campusPrimary
                             : Colors.grey,
                       ),
                       const SizedBox(width: 6),
@@ -422,7 +463,7 @@ class _MenuFeedView extends StatelessWidget {
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: state.onlyVegetarian
-                              ? colors.ytuPrimary
+                              ? colors.campusPrimary
                               : null,
                         ),
                       ),
@@ -446,7 +487,7 @@ class _MenuFeedView extends StatelessWidget {
                 _PillTab(
                   label: 'Kahvaltı & Öğle',
                   isSelected: isDaytime,
-                  activeColor: colors.ytuPrimary,
+                  activeColor: colors.campusPrimary,
                   onTap: () => context.read<MenuCubit>().selectMealSlot(
                     MealSlot.daytime,
                   ),
@@ -454,7 +495,7 @@ class _MenuFeedView extends StatelessWidget {
                 _PillTab(
                   label: 'Akşam',
                   isSelected: !isDaytime,
-                  activeColor: colors.ytuPrimary,
+                  activeColor: colors.campusPrimary,
                   onTap: () => context.read<MenuCubit>().selectMealSlot(
                     MealSlot.evening,
                   ),
@@ -463,33 +504,53 @@ class _MenuFeedView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
+          if (state.sourceFilter != MenuSourceFilter.kyk &&
+              campusBreakfast != null) ...[
+            _EditorialMenuCard(
+              eyebrow: 'ÜNİVERSİTE YEMEKHANESİ',
+              title: '$short Kahvaltı',
+              subtitle: university.breakfastHours,
+              accentColor: colors.campusPrimary,
+              badgeBgColor: colors.campusContainer,
+              items: _filterItems(campusBreakfast.items, state.onlyVegetarian),
+              onCopy: () => _copyMenu(
+                context,
+                '$short Kahvaltı',
+                currentMenu.date,
+                campusBreakfast.items,
+              ),
+            ),
+            const SizedBox(height: 18),
+          ],
           if (state.sourceFilter != MenuSourceFilter.kyk)
             _EditorialMenuCard(
               eyebrow: state.onlyVegetarian
                   ? 'ÜNİVERSİTE YEMEKHANESİ  •  VEJETARYEN'
                   : 'ÜNİVERSİTE YEMEKHANESİ',
-              title: isDaytime ? 'YTÜ Öğle Yemeği' : 'YTÜ Akşam Yemeği',
+              title: campusTitle,
               subtitle: isDaytime
-                  ? ServiceHours.ytuLunch
-                  : ServiceHours.ytuDinner,
-              accentColor: colors.ytuPrimary,
-              badgeBgColor: colors.ytuContainer,
-              items: ytuMeal?.items ?? const [],
-              emptyText: currentMenu.ytuMenu != null
+                  ? university.lunchHours
+                  : university.dinnerHours,
+              accentColor: colors.campusPrimary,
+              badgeBgColor: colors.campusContainer,
+              items: campusMeal?.items ?? const [],
+              emptyText: currentMenu.campusMenu != null
                   ? 'Bu öğün için menü yayınlanmamış.'
+                  : university.isManual
+                  ? '$short menüsü bu gün için henüz girilmedi.'
                   : currentMenu.date.weekday >= DateTime.saturday
-                  ? 'YTÜ yemekhanesi hafta sonu servis vermiyor.'
-                  : 'YTÜ bu günün menüsünü henüz yayınlamadı.',
+                  ? '$short bu hafta sonu için menü yayınlamadı.'
+                  : '$short bu günün menüsünü henüz yayınlamadı.',
               onCopy: () => _copyMenu(
                 context,
-                isDaytime ? 'YTÜ Öğle Yemeği' : 'YTÜ Akşam Yemeği',
+                campusTitle,
                 currentMenu.date,
-                ytuMeal?.items ?? const [],
+                campusMeal?.items ?? const [],
               ),
             ),
           if (state.sourceFilter == MenuSourceFilter.all)
             const SizedBox(height: 18),
-          if (state.sourceFilter != MenuSourceFilter.ytu)
+          if (state.sourceFilter != MenuSourceFilter.campus)
             _EditorialMenuCard(
               eyebrow: currentMenu.kykMenu?.isSample == true
                   ? 'KYK İSTANBUL  •  ÖRNEK VERİ'
@@ -516,7 +577,8 @@ class _MenuFeedView extends StatelessWidget {
             ),
           const SizedBox(height: 18),
           Text(
-            'Resmi bir uygulama değildir. YTÜ menüsü sks.yildiz.edu.tr\'den alınır.',
+            'Resmi bir uygulama değildir. $short menüsünün kaynağı: '
+            '${university.sourceLabel}',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
           ),
@@ -556,7 +618,7 @@ class _MenuFeedView extends StatelessWidget {
 class _EditorialMenuCard extends StatelessWidget {
   final String eyebrow;
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Color accentColor;
   final Color badgeBgColor;
   final List<FoodItem> items;
@@ -566,7 +628,7 @@ class _EditorialMenuCard extends StatelessWidget {
   const _EditorialMenuCard({
     required this.eyebrow,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.accentColor,
     required this.badgeBgColor,
     required this.items,
@@ -609,14 +671,16 @@ class _EditorialMenuCard extends StatelessWidget {
                           letterSpacing: -0.4,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey,
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
@@ -834,11 +898,21 @@ class _GlassIconButton extends StatelessWidget {
 
 class _InfoTab extends StatelessWidget {
   final InstitutionColors colors;
+  final University university;
 
-  const _InfoTab({required this.colors});
+  const _InfoTab({required this.colors, required this.university});
 
   @override
   Widget build(BuildContext context) {
+    final hours = [
+      if (university.breakfastHours != null)
+        _TimeRow(label: 'Kahvaltı', time: university.breakfastHours!),
+      if (university.lunchHours != null)
+        _TimeRow(label: 'Öğle Yemeği', time: university.lunchHours!),
+      if (university.dinnerHours != null)
+        _TimeRow(label: 'Akşam Yemeği', time: university.dinnerHours!),
+    ];
+
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -849,17 +923,24 @@ class _InfoTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'YTÜ Yemek Salonları',
+                  '${university.shortName} Yemekhanesi',
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: colors.ytuPrimary,
+                    color: colors.campusPrimary,
                   ),
                 ),
                 const SizedBox(height: 14),
-                const _TimeRow(label: 'Öğlen Yemeği', time: '11:30 - 14:30'),
-                const SizedBox(height: 10),
-                const _TimeRow(label: 'Akşam Yemeği', time: '17:00 - 19:15'),
+                if (hours.isEmpty)
+                  const Text(
+                    'Bu okulun servis saatleri henüz eklenmedi.',
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                  )
+                else
+                  for (final (i, row) in hours.indexed) ...[
+                    if (i > 0) const SizedBox(height: 10),
+                    row,
+                  ],
               ],
             ),
           ),

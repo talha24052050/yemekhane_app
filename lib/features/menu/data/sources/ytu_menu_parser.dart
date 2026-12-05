@@ -12,16 +12,16 @@ class YtuMenuParser {
   static final _paragraph = RegExp(r'<p[^>]*>(.*?)</p>', dotAll: true);
   static final _tag = RegExp(r'<[^>]+>');
 
-  static Map<DateTime, YtuMenu> parse(String body) {
+  static Map<DateTime, CampusMenu> parse(String body) {
     final decoded = jsonDecode(body);
     if (decoded is! List) return {};
 
-    final result = <DateTime, YtuMenu>{};
+    final result = <DateTime, CampusMenu>{};
     for (final day in decoded.whereType<Map<String, dynamic>>()) {
       final date = _parseDate(day['date'] as String?);
       if (date == null) continue;
 
-      final menu = YtuMenu(
+      final menu = CampusMenu(
         lunch: _meal(day['lunch_menu']),
         lunchVegetarian: _meal(day['lunch2_menu'], vegetarian: true),
         dinner: _meal(day['dinner_menu']),

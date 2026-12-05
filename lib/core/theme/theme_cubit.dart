@@ -5,8 +5,8 @@ class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit() : super(ThemeMode.system);
 
   void toggleTheme(Brightness currentBrightness) {
-    emit(currentBrightness == Brightness.dark
-        ? ThemeMode.light
-        : ThemeMode.dark);
+    emit(
+      currentBrightness == Brightness.dark ? ThemeMode.light : ThemeMode.dark,
+    );
   }
 }

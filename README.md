@@ -1,30 +1,47 @@
 # Kampüs Sofra
 
-YTÜ Davutpaşa yemekhanesi ile KYK İstanbul yurt menülerini tek ekranda gösteren
-Flutter uygulaması. Android, iOS ve web'de aynı kodla çalışır.
+İstanbul'daki üniversite yemekhaneleri ile KYK İstanbul yurt menülerini tek
+ekranda gösteren Flutter uygulaması. Android, iOS ve web'de aynı kodla çalışır.
 
-> Resmi bir uygulama değildir. YTÜ menüsü [sks.yildiz.edu.tr](https://sks.yildiz.edu.tr/yemek-menusu)'den alınır.
+İlk açılışta il ve üniversite sorulur (sonradan üstteki 🎓 düğmesiyle
+değiştirilir). Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanbul
+Üniversitesi, İTÜ, MSGSÜ**. İstanbul dışı iller "ileride eklenecek" olarak görünür.
+
+> Resmi bir uygulama değildir. Menüler üniversitelerin kendi sitelerinden alınır.
 
 <p align="center"><img src="docs/screenshot.png" alt="Kampüs Sofra: açık temada öğle, koyu temada akşam menüsü" width="620"></p>
 
 ## Kullan
 
-- **Web:** https://senadirgen.github.io/yemekhane_app/
-- **Android:** [Releases](https://github.com/Senadirgen/yemekhane_app/releases/latest) sayfasından son `.apk` dosyasını indirip kur. Telefon "bilinmeyen kaynak" uyarısı verirse kurulum için izin ver. Yeni sürümler eskisinin üzerine kurulur.
+- **Web:** https://talha24052050.github.io/yemekhane_app/
+- **Android:** [Releases](https://github.com/talha24052050/yemekhane_app/releases/latest) sayfasından son `.apk` dosyasını indirip kur. Telefon "bilinmeyen kaynak" uyarısı verirse kurulum için izin ver. Yeni sürümler eskisinin üzerine kurulur.
 
 ## Veri nereden geliyor?
 
 ```
-YTÜ SKS API ──(GitHub Actions, günde 2 kez)──► data/ytu/ytu-YYYY-MM.json ─┐
-                                                                         ├─► Uygulama (mobil + web)
-KYK aylık listesi ──(elle, ayda 1 kez)────────► data/kyk/kyk-YYYY-MM.csv ─┘
+Üniversite siteleri ──(GitHub Actions, günde 2 kez)──► data/<üni>/<üni>-YYYY-MM.json ─┐
+                                                                                     ├─► Uygulama
+KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────► data/kyk/…csv, data/msgsu/…csv ─┘
 ```
 
-Uygulama YTÜ'nün sitesine **doğrudan gitmez**. YTÜ API'si tarayıcıdan gelen
-isteklere izin vermediği (CORS) için web sürümü çalışmazdı. Bunun yerine her iki
-kaynak bu repodaki `data/` klasörüne konur, uygulama oradan okur
-(`raw.githubusercontent.com`). Son başarılı yanıt cihazda saklanır, internet
+| Üniversite | Kaynak | Nasıl çekiliyor |
+| --- | --- | --- |
+| YTÜ | `sks.yildiz.edu.tr/api/food-menu` | Aylık JSON API, aynen kopyalanır |
+| Boğaziçi | `yemekhane.bogazici.edu.tr/tr/json_calendar` | Aylık JSON (takvim sayfasının kullandığı uç), kahvaltı dahil |
+| İÜ | `sks.istanbul.edu.tr/meals-by-date` | Gün + öğün başına JSON, kahvaltı dahil |
+| GSÜ | `sks.gsu.edu.tr/tr/hizmetlerimiz/yemek-menusu` | Haftalık HTML sayfası |
+| İTÜ | `bidb.itu.edu.tr/.../yemek-menu.aspx` | Gün + öğün başına HTML sayfası |
+| MSGSÜ | Aylık PDF | Elle CSV'ye çevrilir (site otomatik istekleri engelliyor) |
+
+Uygulama üniversite sitelerine **doğrudan gitmez**: çoğu tarayıcıdan gelen
+isteklere izin vermediği (CORS) için web sürümü çalışmazdı. `tool/sync_menus.py`
+hepsini ortak bir JSON biçimine çevirip `data/` klasörüne yazar, uygulama oradan
+okur (`raw.githubusercontent.com`). Son başarılı yanıt cihazda saklanır, internet
 yoksa o gösterilir.
+
+Yeni üniversite eklemek: `tool/sync_menus.py`'ye bir `fetch_<id>` fonksiyonu,
+`SOURCES`'a bir satır, `lib/features/university/university.dart`'a bir
+`University` girişi. Başka ildeki bir okul eklenince o il listede otomatik açılır.
 
 ## Çalıştırma
 
@@ -36,34 +53,39 @@ flutter run -d chrome                # web
 flutter test                         # testler
 ```
 
-## Her ay yapılacak iş: KYK menüsünü girmek
+## Her ay yapılacak iş: KYK ve MSGSÜ menülerini girmek
 
-1. KYK İstanbul'un yeni ay listesini `data/kyk/kyk-YYYY-MM.csv` dosyasına gir:
+1. Yeni ayın listesini CSV olarak gir: KYK için `data/kyk/kyk-YYYY-MM.csv`,
+   MSGSÜ için `data/msgsu/msgsu-YYYY-MM.csv`.
    ```
    tarih,ogun,yemek,kcal
    2026-12-01,kahvalti,Haşlanmış Yumurta,80
-   2026-12-01,aksam,Mercimek Çorbası,170
+   2026-12-01,ogle,Mercimek Çorbası,
+   2026-12-01,ogle_vej,Nohut Yemeği,
+   2026-12-01,aksam,Etli Kuru Fasulye,390
    ```
-   `ogun` yalnızca `kahvalti` veya `aksam`. `kcal` boş kalabilir.
+   `ogun`: `kahvalti`, `ogle`, `ogle_vej`, `aksam`, `aksam_vej`. KYK'da sadece
+   `kahvalti` ve `aksam` kullanılır. `kcal` boş kalabilir.
 2. Dosyada `# ORNEK_VERI` satırı varsa uygulama KYK kartında "ÖRNEK VERİ" yazar.
    Gerçek liste girilince bu satırı sil.
 3. `main`'e push et. Uygulama bir sonraki açılışta yeni menüyü gösterir;
    yeni sürüm yayınlamaya gerek yok.
 
-> **Şu an:** `data/kyk/kyk-2026-12.csv` örnek veridir. Gerçek Aralık listesi gelince değiştirilecek.
+> **Şu an:** MSGSÜ'nün Aralık listesi henüz girilmedi; uygulama MSGSÜ kartında
+> "henüz girilmedi" yazar.
 
 ## Otomatik işler (`.github/workflows/`)
 
 | Dosya | Ne yapar | Ne zaman |
 | --- | --- | --- |
-| `sync-ytu.yml` | `tool/sync_ytu.py` ile YTÜ menüsünü `data/ytu/`'ya yazar, değiştiyse commit atar | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
+| `sync-menus.yml` | `tool/sync_menus.py` ile 5 üniversitenin menüsünü `data/`'ya yazar, değiştiyse commit atar (~6 dk) | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
 | `ci.yml` | `flutter analyze` + `flutter test` | Her PR ve `main` push'u |
 | `deploy-web.yml` | Web sürümünü GitHub Pages'e yayınlar | `lib/` veya `web/` değişince |
 | `release.yml` | İmzalı APK derleyip Releases'a ekler | `v*` tag'i push edilince |
 
 **İlk kurulumda bir kez:**
 - Settings → Actions → General → Workflow permissions → **Read and write permissions** (sync işi commit atabilsin diye).
-- Settings → Pages → Source → **GitHub Actions**. Site adresi: `https://senadirgen.github.io/yemekhane_app/`
+- Settings → Pages → Source → **GitHub Actions**. Site adresi: `https://talha24052050.github.io/yemekhane_app/`
 
 ## Yeni Android sürümü çıkarmak
 
@@ -108,12 +130,17 @@ lib/
   core/
     config/app_config.dart           Veri adresleri
     theme/                           Tema ve açık/koyu mod
+  features/university/
+    university.dart                  Üniversite listesi, 81 il
+    university_cubit.dart            Seçili üniversite (cihazda saklanır)
+    presentation/university_picker_page.dart  İl → üniversite seçim ekranı
   features/menu/
     data/
-      models/daily_menu_model.dart   FoodItem, MealMenu, YtuMenu, KykMenu, DailyMenuModel
+      models/daily_menu_model.dart   FoodItem, MealMenu, CampusMenu, KykMenu, DailyMenuModel
       food_normalizer.dart           "TAVUK BAGET(el.dil.pat) (350 kcal)" → temiz yemek
       sources/ytu_menu_parser.dart   YTÜ JSON'unu okur
-      sources/kyk_csv_parser.dart    KYK CSV'sini okur
+      sources/campus_json_parser.dart  sync_menus.py'nin ortak JSON'unu okur
+      sources/menu_csv_parser.dart   KYK ve MSGSÜ CSV'lerini okur
       repositories/
         menu_repository.dart         Arayüz: Cubit sadece bunu bilir
         remote_menu_repository.dart  Gerçek veri (GitHub + cihaz önbelleği)
@@ -121,7 +148,7 @@ lib/
     logic/                           MenuCubit + MenuState (BLoC)
     presentation/pages/home_page.dart  Ekran
 data/                                Menü verisi (uygulama buradan okur)
-tool/sync_ytu.py                     YTÜ senkron script'i
+tool/sync_menus.py                   Üniversite menülerini çeken script
 test/                                Parser ve Cubit testleri
 ```
 
@@ -135,3 +162,7 @@ geldiğini bilmez.
   eşleştirmeyle tahmin edilir (`food_normalizer.dart`). Yanlış etiket görürsen
   oradaki listelere kelime ekle ve `test/menu_parsers_test.dart`'a bir test yaz.
 - YTÜ menüyü gün gün yayınlıyor; ileri tarihlerde "henüz yayınlamadı" yazması normal.
+- Servis saatleri şimdilik sadece YTÜ için var; diğer okullarınki
+  `university.dart`'a eklenince "Saatler" sekmesinde görünür.
+- Bir okul sitesini değiştirirse o okulun çekicisi bozulur; Actions işi kırmızı
+  olur ama diğer okulların verisi yine güncellenir.

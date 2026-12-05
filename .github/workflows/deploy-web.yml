@@ -1,5 +1,5 @@
 # Web sürümünü GitHub Pages'e yayınlar:
-#   https://senadirgen.github.io/yemekhane_app/
+#   https://talha24052050.github.io/yemekhane_app/
 # İlk sefer için: repo Settings > Pages > Source = "GitHub Actions".
 # Sadece kod değişince çalışır; menü verisi değişince yeniden derlemeye gerek
 # yok, çünkü web sürümü de veriyi her açılışta data/ klasöründen okur.

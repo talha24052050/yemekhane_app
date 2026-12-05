@@ -4,8 +4,10 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../university/university.dart';
 import '../models/daily_menu_model.dart';
-import '../sources/kyk_csv_parser.dart';
+import '../sources/campus_json_parser.dart';
+import '../sources/menu_csv_parser.dart';
 import '../sources/ytu_menu_parser.dart';
 import 'menu_repository.dart';
 
@@ -13,10 +15,12 @@ import 'menu_repository.dart';
 /// Başarılı her yanıt telefonda / tarayıcıda saklanır; internet yoksa
 /// son saklanan sürüm gösterilir.
 class RemoteMenuRepository implements MenuRepository {
+  final University university;
   final http.Client _client;
   final Duration timeout;
 
-  RemoteMenuRepository({
+  RemoteMenuRepository(
+    this.university, {
     http.Client? client,
     this.timeout = const Duration(seconds: 10),
   }) : _client = client ?? http.Client();
@@ -24,29 +28,36 @@ class RemoteMenuRepository implements MenuRepository {
   @override
   Future<List<DailyMenuModel>> getMonthMenus(DateTime month) async {
     final results = await Future.wait([
-      _fetch(AppConfig.ytuMonthUrl(month)),
+      _fetch(AppConfig.campusMonthUrl(university, month)),
       _fetch(AppConfig.kykMonthUrl(month)),
     ]);
-    final ytuBody = results[0];
+    final campusBody = results[0];
     final kykBody = results[1];
 
-    if (ytuBody == null && kykBody == null) {
+    if (campusBody == null && kykBody == null) {
       throw MenuUnavailableException();
     }
 
-    final ytu = ytuBody == null || ytuBody.isEmpty
-        ? <DateTime, YtuMenu>{}
-        : YtuMenuParser.parse(ytuBody);
+    final campus = campusBody == null || campusBody.isEmpty
+        ? <DateTime, CampusMenu>{}
+        : _parseCampus(campusBody);
     final kyk = kykBody == null || kykBody.isEmpty
         ? <DateTime, KykMenu>{}
         : KykCsvParser.parse(kykBody);
 
-    final days = {...ytu.keys, ...kyk.keys}.toList()..sort();
+    final days = {...campus.keys, ...kyk.keys}.toList()..sort();
     return [
       for (final day in days)
-        DailyMenuModel(date: day, ytuMenu: ytu[day], kykMenu: kyk[day]),
+        DailyMenuModel(date: day, campusMenu: campus[day], kykMenu: kyk[day]),
     ];
   }
+
+  Map<DateTime, CampusMenu> _parseCampus(String body) =>
+      switch (university.format) {
+        MenuDataFormat.ytuApi => YtuMenuParser.parse(body),
+        MenuDataFormat.campusJson => CampusJsonParser.parse(body),
+        MenuDataFormat.csv => CampusCsvParser.parse(body),
+      };
 
   /// Dosyanın içeriği; dosya henüz yoksa (404) boş metin; ağ hatasında
   /// önbellekteki sürüm; o da yoksa null.

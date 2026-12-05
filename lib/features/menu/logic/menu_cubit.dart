@@ -12,7 +12,7 @@ class MenuCubit extends Cubit<MenuState> {
   MenuCubit(this._repository, {DateTime Function()? now})
     : _now = now ?? DateTime.now,
       super(const MenuState()) {
-    // 14:30'a kadar YTÜ öğle servisi sürer; ondan önce gündüz öğünleri açılır.
+    // 14:30'a kadar öğle servisi sürer; ondan önce gündüz öğünleri açılır.
     final current = _now();
     final isDaytime =
         current.hour < 14 || (current.hour == 14 && current.minute < 30);

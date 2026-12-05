@@ -1,0 +1,58 @@
+{
+ "source": "bidb.itu.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-01",
+   "lunch": [
+    "EZOGELİN ÇORBASI",
+    "ETLİ BEZELYE",
+    "MISIRLI PİRİNÇ PİLAVI",
+    "HAVUÇ TARATOR",
+    "KURU BÖRÜLCE SALATASI"
+   ],
+   "dinner": [
+    "ALACA ÇORBASI",
+    "PİLİÇ ŞİNİTZEL",
+    "SALÇALI MAKARNA",
+    "BROKOLİ SALATASI",
+    "CEVİZLİ TEL KADAYIF",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "lunch": [
+    "YAYLA ÇORBASI",
+    "BAHÇIVAN KÖFTE",
+    "DOMATESLİ BİBERLİ ERİŞTE",
+    "HAVUÇ-TURP SALATASI",
+    "MEYVE SUYU"
+   ],
+   "dinner": [
+    "OSMANLI ÇORBASI",
+    "KIYMALI ISPANAK",
+    "YEŞİL MERCİMEKLİ BULGUR PİLAVI",
+    "KIBRIS TATLISI",
+    "HAYDARİ"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "lunch": [
+    "MERCİMEK ÇORBASI",
+    "ETLİ KURU FASULYE",
+    "PİRİNÇ PİLAVI",
+    "CACIK",
+    "KIRMIZI PANCAR TURŞUSU"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "ROSTO KÖFTE",
+    "SOSLU MAKARNA",
+    "PORTAKAL",
+    "HAVUÇLU KEREVİZ",
+    "GARNİTÜR SEBZELİ PÜRE"
+   ]
+  }
+ ]
+}

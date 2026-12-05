@@ -22,6 +22,21 @@ class FoodNormalizer {
   static const _meatWords = [
     ' et ',
     ' etli',
+    // Diğer üniversitelerin menülerinden (İTÜ, Boğaziçi, GSÜ, İÜ):
+    ' kıy.', // "Kıy. Taze Fasulye" = kıymalı
+    ' dana',
+    'adana',
+    'ankara tava',
+    'iskender',
+    'cordon',
+    'karışık ızgara',
+    'strogonof',
+    'stroganof',
+    'bolonez',
+    'bolenez', // GSÜ yazımı
+    'bolognese',
+    'cantık',
+    'mezgit',
     'tavuk',
     'piliç',
     'köfte',
@@ -55,10 +70,16 @@ class FoodNormalizer {
     'rosto',
     'çöp şiş',
     'karışık pizza',
+    'palamut',
+    'levrek',
+    'alabalık',
+    'çipura',
+    'sardalya',
+    'arabaşı',
     'hünkar',
     'düğün çorba',
     'işkembe',
-    'paça',
+    ' paça ', // "paçanga" etli değil
     'kelle',
   ];
 
@@ -90,10 +111,28 @@ class FoodNormalizer {
 
   static const _eggWords = ['yumurta', 'omlet', 'menemen'];
 
+  /// Yan malzeme kelimesi ("+ Yoğurt", "Patates") içerse de ana yemek olanlar.
+  static const _mainDishWords = [
+    'yemeğ',
+    'graten',
+    'musakka',
+    ' türlü',
+    'dolma',
+    'sarma',
+    'karnıyarık',
+    'ratatuy',
+    'şakşuka',
+    'mücver',
+    'kumpir',
+    'enginar',
+    'şölen',
+  ];
+
   static const _dessertOrDrinkWords = [
     'ayran',
     'meyve',
-    'su ',
+    ' su ',
+    ' suyu ',
     'çay',
     'tatlı',
     'helva',
@@ -125,6 +164,12 @@ class FoodNormalizer {
     'bal ',
     'çikolata',
     'pankek',
+    'supangle',
+    'halka',
+    'magnolya',
+    'pembe sultan',
+    'browni',
+    'pasta',
     'şalgam',
     'tavuk göğsü',
   ];
@@ -152,6 +197,9 @@ class FoodNormalizer {
     'salatalık',
     'büfe',
     'kısır',
+    'haydari',
+    'ezme',
+    'pişi',
     'poğaça',
     'simit',
     'açma',
@@ -213,6 +261,7 @@ class FoodNormalizer {
     }
     // Yumurtalı yemekler yanında söğüş olsa da ana yemektir.
     if (_containsAny(lower, _eggWords)) return FoodCategory.mainDish;
+    if (_containsAny(lower, _mainDishWords)) return FoodCategory.mainDish;
     if (_containsAny(lower, _sideWords) && !hasMeat) {
       return FoodCategory.sideDish;
     }

@@ -16,9 +16,9 @@ class MockMenuRepository implements MenuRepository {
 
       return DailyMenuModel(
         date: date,
-        ytuMenu: isWeekend
+        campusMenu: isWeekend
             ? null
-            : YtuMenu(
+            : CampusMenu(
                 lunch: MealMenu(isEven ? _ytuA : _ytuB),
                 lunchVegetarian: const MealMenu(_ytuVeg),
                 dinner: MealMenu(isEven ? _ytuB : _ytuA),

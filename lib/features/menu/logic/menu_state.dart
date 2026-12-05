@@ -2,10 +2,11 @@ import 'package:equatable/equatable.dart';
 
 import '../data/models/daily_menu_model.dart';
 
-enum MenuSourceFilter { all, ytu, kyk }
+enum MenuSourceFilter { all, campus, kyk }
 
 /// Ekranda hangi öğünlerin gösterileceği:
-/// gündüz = KYK kahvaltı + YTÜ öğle, akşam = KYK akşam + YTÜ akşam.
+/// gündüz = KYK kahvaltı + okul öğle (varsa okul kahvaltısı da),
+/// akşam = KYK akşam + okul akşam.
 enum MealSlot { daytime, evening }
 
 class MenuState extends Equatable {
@@ -34,16 +35,24 @@ class MenuState extends Equatable {
       ? menus[selectedDayIndex]
       : null;
 
-  /// Seçili gün ve öğün için YTÜ menüsü (vejetaryen filtresi açıksa
-  /// YTÜ'nün vejetaryen alternatifi).
-  MealMenu? get ytuMeal {
-    final ytu = selectedMenu?.ytuMenu;
-    if (ytu == null) return null;
+  /// Seçili gün ve öğün için okul menüsü (vejetaryen filtresi açıksa
+  /// okulun vejetaryen alternatifi).
+  MealMenu? get campusMeal {
+    final campus = selectedMenu?.campusMenu;
+    if (campus == null) return null;
     if (mealSlot == MealSlot.daytime) {
-      return onlyVegetarian ? (ytu.lunchVegetarian ?? ytu.lunch) : ytu.lunch;
+      return onlyVegetarian
+          ? (campus.lunchVegetarian ?? campus.lunch)
+          : campus.lunch;
     }
-    return onlyVegetarian ? (ytu.dinnerVegetarian ?? ytu.dinner) : ytu.dinner;
+    return onlyVegetarian
+        ? (campus.dinnerVegetarian ?? campus.dinner)
+        : campus.dinner;
   }
+
+  /// Okulun kahvaltısı; sadece gündüz ve okul kahvaltı veriyorsa.
+  MealMenu? get campusBreakfast =>
+      mealSlot == MealSlot.daytime ? selectedMenu?.campusMenu?.breakfast : null;
 
   /// Seçili gün ve öğün için KYK menüsü.
   MealMenu? get kykMeal {
@@ -56,8 +65,9 @@ class MenuState extends Equatable {
     final menu = selectedMenu;
     if (menu == null) return [];
     final allTodayItems = <String>[
-      ...?menu.ytuMenu?.lunch?.items.map((e) => e.name),
-      ...?menu.ytuMenu?.dinner?.items.map((e) => e.name),
+      ...?menu.campusMenu?.breakfast?.items.map((e) => e.name),
+      ...?menu.campusMenu?.lunch?.items.map((e) => e.name),
+      ...?menu.campusMenu?.dinner?.items.map((e) => e.name),
       ...?menu.kykMenu?.breakfast?.items.map((e) => e.name),
       ...?menu.kykMenu?.dinner?.items.map((e) => e.name),
     ];

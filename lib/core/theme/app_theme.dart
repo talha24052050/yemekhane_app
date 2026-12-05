@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 class InstitutionColors extends ThemeExtension<InstitutionColors> {
-  final Color ytuPrimary;
-  final Color ytuContainer;
+  final Color campusPrimary;
+  final Color campusContainer;
   final Color kykPrimary;
   final Color kykContainer;
   final Color accentGradientStart;
   final Color accentGradientEnd;
 
   const InstitutionColors({
-    required this.ytuPrimary,
-    required this.ytuContainer,
+    required this.campusPrimary,
+    required this.campusContainer,
     required this.kykPrimary,
     required this.kykContainer,
     required this.accentGradientStart,
@@ -19,16 +19,16 @@ class InstitutionColors extends ThemeExtension<InstitutionColors> {
 
   @override
   InstitutionColors copyWith({
-    Color? ytuPrimary,
-    Color? ytuContainer,
+    Color? campusPrimary,
+    Color? campusContainer,
     Color? kykPrimary,
     Color? kykContainer,
     Color? accentGradientStart,
     Color? accentGradientEnd,
   }) {
     return InstitutionColors(
-      ytuPrimary: ytuPrimary ?? this.ytuPrimary,
-      ytuContainer: ytuContainer ?? this.ytuContainer,
+      campusPrimary: campusPrimary ?? this.campusPrimary,
+      campusContainer: campusContainer ?? this.campusContainer,
       kykPrimary: kykPrimary ?? this.kykPrimary,
       kykContainer: kykContainer ?? this.kykContainer,
       accentGradientStart: accentGradientStart ?? this.accentGradientStart,
@@ -40,14 +40,20 @@ class InstitutionColors extends ThemeExtension<InstitutionColors> {
   InstitutionColors lerp(ThemeExtension<InstitutionColors>? other, double t) {
     if (other is! InstitutionColors) return this;
     return InstitutionColors(
-      ytuPrimary: Color.lerp(ytuPrimary, other.ytuPrimary, t)!,
-      ytuContainer: Color.lerp(ytuContainer, other.ytuContainer, t)!,
+      campusPrimary: Color.lerp(campusPrimary, other.campusPrimary, t)!,
+      campusContainer: Color.lerp(campusContainer, other.campusContainer, t)!,
       kykPrimary: Color.lerp(kykPrimary, other.kykPrimary, t)!,
       kykContainer: Color.lerp(kykContainer, other.kykContainer, t)!,
-      accentGradientStart:
-          Color.lerp(accentGradientStart, other.accentGradientStart, t)!,
-      accentGradientEnd:
-          Color.lerp(accentGradientEnd, other.accentGradientEnd, t)!,
+      accentGradientStart: Color.lerp(
+        accentGradientStart,
+        other.accentGradientStart,
+        t,
+      )!,
+      accentGradientEnd: Color.lerp(
+        accentGradientEnd,
+        other.accentGradientEnd,
+        t,
+      )!,
     );
   }
 }
@@ -87,8 +93,8 @@ class AppTheme {
       ),
       extensions: const [
         InstitutionColors(
-          ytuPrimary: Color(0xFF163020),
-          ytuContainer: Color(0xFFE4EFE8),
+          campusPrimary: Color(0xFF163020),
+          campusContainer: Color(0xFFE4EFE8),
           kykPrimary: Color(0xFF3F3F46),
           kykContainer: Color(0xFFE4E4E7),
           accentGradientStart: Color(0xFF163020),
@@ -125,8 +131,8 @@ class AppTheme {
       ),
       extensions: const [
         InstitutionColors(
-          ytuPrimary: Color(0xFF6EE7B7),
-          ytuContainer: Color(0xFF1A3626),
+          campusPrimary: Color(0xFF6EE7B7),
+          campusContainer: Color(0xFF1A3626),
           kykPrimary: Color(0xFFD4D4D8),
           kykContainer: Color(0xFF27272A),
           accentGradientStart: Color(0xFF163020),

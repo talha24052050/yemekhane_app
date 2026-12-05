@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yemekhane_app/features/menu/data/food_normalizer.dart';
 import 'package:yemekhane_app/features/menu/data/models/daily_menu_model.dart';
-import 'package:yemekhane_app/features/menu/data/sources/kyk_csv_parser.dart';
+import 'package:yemekhane_app/features/menu/data/sources/campus_json_parser.dart';
+import 'package:yemekhane_app/features/menu/data/sources/menu_csv_parser.dart';
 import 'package:yemekhane_app/features/menu/data/sources/ytu_menu_parser.dart';
 
 void main() {
@@ -74,6 +75,28 @@ void main() {
       expect(item.category, FoodCategory.mainDish);
     });
 
+    test('KYK akşam menüsündeki seçenekli satırlar', () {
+      expect(
+        FoodNormalizer.parse('Nohut Yemeği / Mücver Kızartması + Yoğurt')!
+            .category,
+        FoodCategory.mainDish,
+      );
+      expect(
+        FoodNormalizer.parse(
+          'Patates Kızartması / Garnitürlü Makarna Salatası',
+        )!.category,
+        FoodCategory.sideDish,
+      );
+      expect(
+        FoodNormalizer.parse('Halka / Tulumba Tatlısı')!.category,
+        FoodCategory.dessertOrDrink,
+      );
+      expect(
+        FoodNormalizer.parse('Fırında Palamut + Limon')!.isVegetarian,
+        isFalse,
+      );
+    });
+
     test('birimleri küçük harf bırakır', () {
       expect(FoodNormalizer.parse('500 ML SU')!.name, '500 ml Su');
     });
@@ -81,6 +104,36 @@ void main() {
     test('boş satırları ve başlık satırlarını atlar', () {
       expect(FoodNormalizer.parse(' '), isNull);
       expect(FoodNormalizer.parse('AKŞAM'), isNull);
+    });
+  });
+
+  group('FoodNormalizer: diğer üniversitelerin yazımları', () {
+    FoodItem parse(String s) => FoodNormalizer.parse(s)!;
+
+    test('"turşusu" içecek değildir, "meyve suyu" içecektir', () {
+      expect(parse('KIRMIZI PANCAR TURŞUSU').category, FoodCategory.sideDish);
+      expect(parse('MEYVE SUYU').category, FoodCategory.dessertOrDrink);
+    });
+
+    test('kısaltmalı ve yöresel etli yemekler', () {
+      for (final name in [
+        'Kıy. Taze Fasulye',
+        'Adana Dürüm',
+        'Cordon Bleu',
+        'Ankara Tava',
+        'Şehriyeli Dana Güveç',
+        'Bolenez Soslu Makarna',
+        'Kaşarlı Cantık',
+        'Mezgit Pane',
+        'Böfstrogonof',
+      ]) {
+        expect(parse(name).isVegetarian, isFalse, reason: name);
+      }
+    });
+
+    test('paçanga böreği paça değildir', () {
+      expect(parse('Peynirli Paçanga Böreği').isVegetarian, isTrue);
+      expect(parse('Pastırmalı Paçanga Böreği').isVegetarian, isFalse);
     });
   });
 
@@ -148,6 +201,108 @@ tarih,ogun,yemek,kcal
       final file = File('data/kyk/kyk-2026-12.csv').readAsStringSync();
       final menus = KykCsvParser.parse(file);
       expect(menus.length, 31);
+      expect(menus.values.every((m) => m.breakfast != null), isTrue);
+      expect(menus.values.every((m) => m.dinner != null), isTrue);
+      expect(menus.values.any((m) => m.isSample), isFalse);
+    });
+  });
+
+  group('CampusJsonParser (tool/sync_menus.py çıktısı)', () {
+    Map<DateTime, CampusMenu> fixture(String uni) => CampusJsonParser.parse(
+      File('test/fixtures/$uni-2026-12.json').readAsStringSync(),
+    );
+    final dec8 = DateTime(2026, 12, 8);
+
+    test('İÜ: kahvaltı, öğle, akşam ve vegan menü', () {
+      final menu = fixture('iu')[dec8]!;
+      expect(
+        menu.breakfast!.items.map((e) => e.name),
+        contains('Kaşar Peynir'),
+      );
+      expect(menu.lunch!.items.map((e) => e.name), contains('İzmir Köfte'));
+      expect(menu.lunchVegetarian!.items.every((e) => e.isVegetarian), isTrue);
+      expect(menu.dinnerVegetarian, isNotNull);
+    });
+
+    test('İÜ: hafta sonu günleri yok', () {
+      final menus = fixture('iu');
+      expect(menus.keys.any((d) => d.weekday == DateTime.sunday), isFalse);
+    });
+
+    test('Boğaziçi: Zy. kısaltmalı yemekler ve vegan akşam', () {
+      final menu = fixture('boun')[dec8]!;
+      expect(menu.lunch!.items.first.category, FoodCategory.soup);
+      expect(
+        menu.dinnerVegetarian!.items.map((e) => e.name),
+        contains('Mücver'),
+      );
+    });
+
+    test('GSÜ: standart ve vegan menü ayrı', () {
+      final menu = fixture('gsu')[dec8]!;
+      expect(menu.lunch!.items.map((e) => e.name), contains('Etli Dolma'));
+      expect(
+        menu.lunchVegetarian!.items.map((e) => e.name),
+        contains('Etsiz Sarma'),
+      );
+    });
+
+    test('İTÜ: BÜYÜK HARFLİ adları düzeltir, ana yemeği bulur', () {
+      final menu = fixture('itu')[dec8]!;
+      final names = menu.lunch!.items.map((e) => e.name).toList();
+      expect(names.first, 'Mercimek Çorbası');
+      final main = menu.lunch!.items.firstWhere(
+        (e) => e.name == 'Pideli Köfte',
+      );
+      expect(main.category, FoodCategory.mainDish);
+      expect(main.isVegetarian, isFalse);
+    });
+
+    test('bozuk ya da boş içerik çökertmez', () {
+      expect(CampusJsonParser.parse('{}'), isEmpty);
+      expect(CampusJsonParser.parse('[]'), isEmpty);
+      expect(CampusJsonParser.parse('{"days": [{"date": "x"}]}'), isEmpty);
+    });
+
+    test('repodaki tüm üniversite dosyaları okunabilir', () {
+      final files = Directory('data')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json') && !f.path.contains('ytu'));
+      expect(files, isNotEmpty);
+      for (final file in files) {
+        expect(
+          CampusJsonParser.parse(file.readAsStringSync()),
+          isNotEmpty,
+          reason: file.path,
+        );
+      }
+    });
+  });
+
+  group('CampusCsvParser (MSGSÜ gibi elle girilen menüler)', () {
+    const csv = """tarih,ogun,yemek,kcal
+2026-12-01,ogle,Mercimek Çorbası,150
+2026-12-01,ogle,Etli Nohut,
+2026-12-01,ogle_vej,Nohut Yemeği,
+2026-12-01,aksam,Tavuk Döner,
+2026-12-02,kahvalti,Beyaz Peynir,
+""";
+
+    test('öğünleri ve vejetaryen menüyü ayırır', () {
+      final menus = CampusCsvParser.parse(csv);
+      final day1 = menus[DateTime(2026, 12, 1)]!;
+      expect(day1.lunch!.items, hasLength(2));
+      expect(day1.lunch!.totalCalories, 150);
+      expect(day1.lunchVegetarian!.items.single.isVegetarian, isTrue);
+      expect(day1.dinner!.items.single.name, 'Tavuk Döner');
+      expect(menus[DateTime(2026, 12, 2)]!.breakfast, isNotNull);
+    });
+
+    test('KYK ayrıştırıcısı öğle satırlarını yok sayar', () {
+      final kyk = KykCsvParser.parse(csv);
+      expect(kyk[DateTime(2026, 12, 1)]!.breakfast, isNull);
+      expect(kyk[DateTime(2026, 12, 1)]!.dinner, isNotNull);
     });
   });
 }

@@ -46,23 +46,34 @@ class MealMenu extends Equatable {
   List<Object?> get props => [items];
 }
 
-/// YTÜ yemekhanesi: öğle ve akşam, her biri için normal ve vejetaryen menü.
-/// Hafta sonu ve tatillerde YTÜ servis vermez; o günlerde bu nesne hiç oluşmaz.
-class YtuMenu extends Equatable {
+/// Üniversite yemekhanesi: öğle ve akşam, her biri için normal ve vejetaryen
+/// menü; bazı okullarda (İÜ, Boğaziçi) kahvaltı da var. Okulun servis
+/// vermediği günlerde bu nesne hiç oluşmaz.
+class CampusMenu extends Equatable {
+  final MealMenu? breakfast;
   final MealMenu? lunch;
   final MealMenu? lunchVegetarian;
   final MealMenu? dinner;
   final MealMenu? dinnerVegetarian;
 
-  const YtuMenu({
+  const CampusMenu({
+    this.breakfast,
     this.lunch,
     this.lunchVegetarian,
     this.dinner,
     this.dinnerVegetarian,
   });
 
+  bool get isEmpty => breakfast == null && lunch == null && dinner == null;
+
   @override
-  List<Object?> get props => [lunch, lunchVegetarian, dinner, dinnerVegetarian];
+  List<Object?> get props => [
+    breakfast,
+    lunch,
+    lunchVegetarian,
+    dinner,
+    dinnerVegetarian,
+  ];
 }
 
 /// KYK İstanbul: kahvaltı ve akşam yemeği (öğle yok).
@@ -82,19 +93,17 @@ class KykMenu extends Equatable {
 /// Bir günün iki kurumdaki menüleri. O gün verisi olmayan kurum null'dır.
 class DailyMenuModel extends Equatable {
   final DateTime date;
-  final YtuMenu? ytuMenu;
+  final CampusMenu? campusMenu;
   final KykMenu? kykMenu;
 
-  const DailyMenuModel({required this.date, this.ytuMenu, this.kykMenu});
+  const DailyMenuModel({required this.date, this.campusMenu, this.kykMenu});
 
   @override
-  List<Object?> get props => [date, ytuMenu, kykMenu];
+  List<Object?> get props => [date, campusMenu, kykMenu];
 }
 
-/// Kartlarda gösterilen servis saatleri.
+/// KYK yurt servis saatleri (üniversitelerinki [University] içinde).
 class ServiceHours {
-  static const ytuLunch = '11:30 - 14:30';
-  static const ytuDinner = '17:00 - 19:15';
   static const kykBreakfast =
       'Hafta içi 06:00 - 12:00  •  Hafta sonu 06:00 - 12:30';
   static const kykDinner = '16:00 - 23:00';

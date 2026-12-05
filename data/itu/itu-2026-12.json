@@ -1,0 +1,554 @@
+{
+ "source": "bidb.itu.edu.tr",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "lunch": [
+    "ANDALOZ ÇORBASI",
+    "ETLİ TAZE FASULYE",
+    "YEŞİL MERCİMEKLİ BULGUR PİLAVI",
+    "OSMANLI TULUMBA TATLISI",
+    "CACIK"
+   ],
+   "dinner": [
+    "MAHLUTA ÇORBASI",
+    "ET DÖNER",
+    "MEVSİM SALATASI",
+    "AYRAN",
+    "ELMA",
+    "GARNİTÜR PİRİNÇ PİLAVI"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "lunch": [
+    "EZOGELİN ÇORBASI",
+    "PATLICAN MUSAKKA",
+    "NOHUTLU PİRİNÇ PİLAVI",
+    "MISIRLI YOĞURT",
+    "FINDIKLI KREM ŞOKOLA"
+   ],
+   "dinner": [
+    "KREMALI DOMATES ÇORBASI",
+    "KADINBUDU KÖFTE",
+    "YOĞURTLU ISPANAK",
+    "KISIR",
+    "FASULYE PİYAZI",
+    "GARNİTÜR PATATES PÜRESİ"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "lunch": [
+    "TEL ŞEHRİYELİ HAVUÇ ÇORBASI",
+    "TAVUK TANTUNİ",
+    "MEVSİM SALATASI",
+    "AYRAN",
+    "YEŞİL MERCİMEK SALATASI",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "ERZİNCAN ÇORBASI",
+    "ETLİ KURU FASULYE",
+    "MELEK PİLAVI",
+    "HAYDARİ",
+    "CEVİZLİ BAKLAVA"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "lunch": [
+    "MERCİMEK ÇORBASI",
+    "FIRIN BALIK (USKUMRU)",
+    "ARRABİATA SOSLU MAKARNA",
+    "TAHİNLİ CEVİZLİ KABAK TATLISI",
+    "ŞALGAM SUYU"
+   ],
+   "dinner": [
+    "KREMALI BROKOLİ ÇORBASI",
+    "SALÇALI HİNDİ BİFTEK",
+    "SEBZELİ KUSKUS",
+    "LİMONATA",
+    "MEVSİM SALATASI",
+    "GARNİTÜR PATATES SALATASI"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "lunch": [
+    "YAYLA ÇORBASI",
+    "IZGARA KÖFTE",
+    "KREMALI MANTARLI FESLEĞENLİ MAKARNA",
+    "KIRMIZI PANCAR TURŞUSU",
+    "MEYVE SUYU",
+    "SEBZE GARNİTÜR (HAŞLANMIŞ)"
+   ],
+   "dinner": [
+    "ALACA ÇORBASI",
+    "ETLİ TÜRLÜ",
+    "ŞEHRİYELİ PİRİNÇ PİLAVI",
+    "PORTAKALLI REVANİ",
+    "MAŞ FASULYESİ SALATASI"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "lunch": [
+    "SEBZELİ MANTAR ÇORBASI",
+    "KIYMALI YEŞİL MERCİMEK",
+    "BULGUR PİLAVI",
+    "BİSKÜVİLİ PASTA",
+    "KABAK TARATOR"
+   ],
+   "dinner": [
+    "TOYGA ÇORBASI",
+    "HAMBURGER KÖFTE",
+    "SALÇALI MAKARNA",
+    "AYRAN",
+    "AKDENİZ SALATASI",
+    "GARNİTÜR PATATES PÜRESİ"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "lunch": [
+    "OSMANLI ÇORBASI",
+    "ETLİ NOHUT",
+    "PİRİNÇ PİLAVI",
+    "PEMBE SULTAN",
+    "KARIŞIK TURŞU"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "ROSTO KÖFTE",
+    "BULGUR PİLAVI",
+    "MANDALİNA",
+    "MEVSİM SALATASI",
+    "GARNİTÜR SEBZELİ PÜRE"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "lunch": [
+    "MERCİMEK ÇORBASI",
+    "PİDELİ KÖFTE",
+    "ZEYTİNYAĞLI BROKOLİ",
+    "ŞALGAM SUYU",
+    "KISIR"
+   ],
+   "dinner": [
+    "ALACA ÇORBASI",
+    "ETLİ BEZELYE",
+    "PİRİNÇ PİLAVI",
+    "KIBRIS TATLISI",
+    "CACIK"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "lunch": [
+    "ERZİNCAN ÇORBASI",
+    "PATATES OTURTMA",
+    "HAVUÇ TARATOR",
+    "KURU BÖRÜLCE SALATASI",
+    "SÜTLAÇ"
+   ],
+   "dinner": [
+    "EZOGELİN ÇORBASI",
+    "DOMATES SOSLU FIRIN PİLİÇ",
+    "ARPA ŞEHRİYE PİLAVI",
+    "ELMA",
+    "MEVSİM SALATASI",
+    "GARNİTÜR SOYA SOSLU SEBZE"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "lunch": [
+    "MAHLUTA ÇORBASI",
+    "ÇOBAN KAVURMA",
+    "ZEYTİNYAĞLI KEREVİZ",
+    "YOĞURTLU KUSKUS SALATASI",
+    "KOLA",
+    "GARNİTÜR PİRİNÇ PİLAVI"
+   ],
+   "dinner": [
+    "YAYLA ÇORBASI",
+    "ETLİ BARBUNYA",
+    "SEBZELİ BULGUR PİLAVI",
+    "HAYDARİ",
+    "PORTAKALLI MUHALLEBİ"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "lunch": [
+    "TARHANA ÇORBASI",
+    "İZMİR KÖFTE",
+    "SOSLU MAKARNA",
+    "AYRAN",
+    "ŞEKERPARE",
+    "GARNİTÜR ELMA DİLİM PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "MERCİMEK ÇORBASI",
+    "ŞEHRİYELİ GÜVEÇ",
+    "SEBZE GRATEN",
+    "PORTAKAL",
+    "FASULYE PİYAZI"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "lunch": [
+    "KREMALI BROKOLİ ÇORBASI",
+    "HİNDİ KÜLBASTI",
+    "BULGUR PİLAVI",
+    "MEYVE SUYU",
+    "HAVUÇ-TURP SALATASI",
+    "SEBZE GARNİTÜR (HAŞLANMIŞ)"
+   ],
+   "dinner": [
+    "SARAY ÇORBASI",
+    "KIYMALI KABAK DOLMASI",
+    "PATATESLİ GÜL BÖREĞİ",
+    "YOĞURT",
+    "KEMALPAŞA TATLISI"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "lunch": [
+    "DÜĞÜN ÇORBASI",
+    "KIYMALI KAPUSKA",
+    "FIRIN MAKARNA",
+    "ŞAMBALİ TATLISI",
+    "NOHUT SALATASI"
+   ],
+   "dinner": [
+    "TUTMAÇ ÇORBASI",
+    "PİLİÇ KAPAMA",
+    "MANTARLI MAKARNA",
+    "AYRAN",
+    "ARMUT",
+    "GARNİTÜR SOYA SOSLU SEBZE"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "lunch": [
+    "EZOGELİN ÇORBASI",
+    "TAVUKLU PATATES",
+    "ŞEHRİYELİ PİRİNÇ PİLAVI",
+    "YOĞURTLU YEŞİL MERCİMEK SALATASI",
+    "BROWNİ"
+   ],
+   "dinner": [
+    "KREMALI MANTAR ÇORBASI",
+    "IZGARA KÖFTE",
+    "SOSLU MAKARNA",
+    "HAVUÇ TARATOR",
+    "MEYVE SUYU",
+    "SEBZE GARNİTÜR (HAŞLANMIŞ)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "lunch": [
+    "KREMALI DOMATES ÇORBASI",
+    "ET DÖNER",
+    "MEVSİM SALATASI",
+    "AYRAN",
+    "FINDIKLI KREM ŞOKOLA",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "OSMANLI ÇORBASI",
+    "ETLİ NOHUT",
+    "BULGUR PİLAVI",
+    "KIRMIZI PANCAR TURŞUSU",
+    "CACIK"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "lunch": [
+    "TEL ŞEHRİYELİ HAVUÇ ÇORBASI",
+    "SALÇALI MAKARNA",
+    "KOLA",
+    "AKDENİZ SALATASI"
+   ],
+   "dinner": [
+    "ALACA ÇORBASI",
+    "KIYMALI ISPANAK",
+    "DOMATESLİ BİBERLİ ERİŞTE",
+    "YOĞURT",
+    "ŞÖBİYET"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "lunch": [
+    "ERZİNCAN ÇORBASI",
+    "ETLİ KURU FASULYE",
+    "MELEK PİLAVI",
+    "HAYDARİ",
+    "KARIŞIK TURŞU"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "HARDAL SOSLU PİLİÇ SOTE",
+    "SEBZELİ MAKARNA",
+    "ROKA SALATASI",
+    "KAKAOLU KEK",
+    "GARNİTÜR KÜP PATATES KIZARTMASI"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "lunch": [
+    "TARHANA ÇORBASI",
+    "HAMBURGER KÖFTE",
+    "MANTARLI MAKARNA",
+    "AYRAN",
+    "HAVUÇ LAHANA SALATASI",
+    "GARNİTÜR PATATES PÜRESİ"
+   ],
+   "dinner": [
+    "MERCİMEK ÇORBASI",
+    "YOĞURTLU ETLİ MANTI",
+    "BARBUNYA PİLAKİ",
+    "ŞEKERPARE",
+    "MANDALİNA"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "lunch": [
+    "YAYLA ÇORBASI",
+    "SEBZELİ PİLİÇ KEBAP",
+    "BULGUR PİLAVI",
+    "PEMBE SULTAN",
+    "FASULYE PİYAZI"
+   ],
+   "dinner": [
+    "SARAY ÇORBASI",
+    "ANKARA TAVA",
+    "SEBZE GRATEN",
+    "AKDENİZ SALATASI",
+    "LOKMA TATLISI"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "lunch": [
+    "EZOGELİN ÇORBASI",
+    "KIYMALI KARNABAHAR",
+    "ŞEHRİYELİ BULGUR PİLAVI",
+    "YOĞURTLU YEŞİL MERCİMEK SALATASI",
+    "MOZAİK PASTA"
+   ],
+   "dinner": [
+    "TEL ŞEHRİYELİ HAVUÇ ÇORBASI",
+    "FIRIN PİLİÇ BAGET",
+    "FESLEĞENLİ MAKARNA",
+    "HAVUÇ-TURP SALATASI",
+    "KABAK TARATOR",
+    "GARNİTÜR ELMA DİLİM PATATES KIZARTMASI"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "lunch": [
+    "MAHLUTA ÇORBASI",
+    "EKŞİLİ KÖFTE",
+    "ARRABİATA SOSLU MAKARNA",
+    "PORTAKAL",
+    "MEVSİM SALATASI"
+   ],
+   "dinner": [
+    "DÜĞÜN ÇORBASI",
+    "ETLİ TAZE FASULYE",
+    "NOHUTLU PİRİNÇ PİLAVI",
+    "TİRAMİSU",
+    "CACIK"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "lunch": [
+    "EZOGELİN ÇORBASI",
+    "SEBZELİ ARPA ŞEHRİYE PİLAVI",
+    "YER FISTIKLI İRMİK HELVASI",
+    "ŞALGAM SUYU",
+    "GARNİTÜR PATATES SALATASI"
+   ],
+   "dinner": [
+    "KREMALI DOMATES ÇORBASI",
+    "BÖFSTROGONOF",
+    "BULGUR PİLAVI",
+    "AKDENİZ SALATASI",
+    "ELMA",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "lunch": [
+    "ALACA ÇORBASI",
+    "KIYMALI PIRASA",
+    "PEYNİRLİ MİLFÖY BÖREĞİ",
+    "MELEK PİLAVI",
+    "AYRAN",
+    "BADEMLİ MUHALLEBİ"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "HASANPAŞA KÖFTE",
+    "SOSLU MAKARNA",
+    "RUS SALATASI",
+    "KOLA"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "lunch": [
+    "KREMALI BROKOLİ ÇORBASI",
+    "PİLİÇ PİRZOLA",
+    "KABAK TARATOR",
+    "HAVUÇ-TURP SALATASI",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "OSMANLI ÇORBASI",
+    "KIYMALI YEŞİL MERCİMEK",
+    "ŞEHRİYELİ BULGUR PİLAVI",
+    "SÜTLAÇ",
+    "KIRMIZI PANCAR TURŞUSU"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "lunch": [
+    "MERCİMEK ÇORBASI",
+    "SOSYETE MANTISI",
+    "FASULYE PİLAKİ",
+    "LİMONATA",
+    "MEVSİM SALATASI"
+   ],
+   "dinner": [
+    "YAYLA ÇORBASI",
+    "SOYA SOSLU PİLİÇ KAVURMA",
+    "FESLEĞENLİ MAKARNA",
+    "HAVUÇLU KEREVİZ",
+    "ARMUT"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "lunch": [
+    "TARHANA ÇORBASI",
+    "TAS KEBABI",
+    "BULGUR PİLAVI",
+    "MISIRLI YOĞURT",
+    "BROKOLİ SALATASI",
+    "GARNİTÜR PATATES PÜRESİ"
+   ],
+   "dinner": [
+    "ALACA ÇORBASI",
+    "KIYMALI KAPUSKA",
+    "FIRIN MAKARNA",
+    "CEVİZLİ TEL KADAYIF",
+    "YOĞURT"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "lunch": [
+    "SARAY ÇORBASI",
+    "ETLİ NOHUT",
+    "ŞEHRİYELİ PİRİNÇ PİLAVI",
+    "KARIŞIK TURŞU",
+    "OSMANLI TULUMBA TATLISI"
+   ],
+   "dinner": [
+    "SEBZELİ MANTAR ÇORBASI",
+    "PİLİÇ KAVURMA",
+    "PİRİNÇ PİLAVI",
+    "AYRAN",
+    "MEVSİM SALATASI",
+    "GARNİTÜR BUĞDAY RİSOTTO"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "lunch": [
+    "TEL ŞEHRİYELİ HAVUÇ ÇORBASI",
+    "YOĞURTLU JÜLYEN KEBABI",
+    "SALÇALI MAKARNA",
+    "AKDENİZ SALATASI",
+    "ELMA"
+   ],
+   "dinner": [
+    "MAHLUTA ÇORBASI",
+    "ETLİ TÜRLÜ",
+    "BULGUR PİLAVI",
+    "CEVİZLİ SARI BURMA",
+    "CACIK"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "lunch": [
+    "KREMALI DOMATES ÇORBASI",
+    "TAVUK TANTUNİ",
+    "MEVSİM SALATASI",
+    "AYRAN",
+    "FASULYE PİYAZI",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "ERZİNCAN ÇORBASI",
+    "ETLİ BARBUNYA",
+    "ŞEHRİYELİ PİRİNÇ PİLAVI",
+    "HAYDARİ",
+    "KIRMIZI PANCAR TURŞUSU"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "lunch": [
+    "ALACA ÇORBASI",
+    "KIYMALI KABAK",
+    "PEYNİRLİ GÜL BÖREĞİ",
+    "YOĞURT",
+    "BROWNİ"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "ORMAN KEBABI",
+    "BULGUR PİLAVI",
+    "MEVSİM SALATASI",
+    "KOLA"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "lunch": [
+    "MERCİMEK ÇORBASI",
+    "ÇITIR TAVUK",
+    "SEBZELİ ARPA ŞEHRİYE PİLAVI",
+    "AYRAN",
+    "SÜTLAÇ",
+    "GARNİTÜR PATATES KIZARTMASI"
+   ],
+   "dinner": [
+    "TARHANA ÇORBASI",
+    "ADANA DÜRÜM",
+    "ZEYTİNYAĞLI PIRASA",
+    "ŞALGAM SUYU",
+    "AKDENİZ SALATASI"
+   ]
+  }
+ ]
+}

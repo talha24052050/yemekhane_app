@@ -660,6 +660,16 @@ def fetch_esogu(month):
     return merge_with_existing("esogu", month, esogu_page_days())
 
 
+# Bazı GitHub sunucularından erişilemeyen (zaman aşımı veren) siteler. Ağ
+# hatasında iş kırmızı olmaz, ay dosyası eksik değilse; menüyü ay başında
+# toptan yayınladıkları için arada bir başarılı çalışma yeter.
+SOMETIMES_UNREACHABLE = {"odtu"}
+
+
+def is_network_error(error):
+    return isinstance(error, (urllib.error.URLError, ConnectionError, TimeoutError))
+
+
 SOURCES = {
     "ytu": (fetch_ytu, "sks.yildiz.edu.tr"),
     "iu": (fetch_iu, "sks.istanbul.edu.tr"),
@@ -715,6 +725,13 @@ def main(argv):
             try:
                 print(f"{label}: {sync(uni, month)}", flush=True)
             except Exception as error:  # bir kaynak bozulsa da diğerleri devam etsin
+                if uni in SOMETIMES_UNREACHABLE and is_network_error(error):
+                    # Bu çalışmada ulaşılamadı; ay dosyası zaten varsa sorun değil,
+                    # bir sonraki çalışma günceller. Diğer ayı denemeye gerek yok.
+                    has_file = (ROOT / uni / f"{uni}-{month:%Y-%m}.json").exists()
+                    print(f"{label}: ulaşılamadı ({error})", flush=True)
+                    failed = failed or (not has_file and month.month == datetime.now(ISTANBUL).month)
+                    break
                 print(f"{label}: HATA {error}", flush=True)
                 failed = True
     return 1 if failed else 0

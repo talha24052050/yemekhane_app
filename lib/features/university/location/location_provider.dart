@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import 'geo.dart';
@@ -48,13 +49,14 @@ class GeolocatorLocationProvider extends LocationProvider {
       );
     }
 
+    // Telefonun yakın zamanda bildiği konum varsa beklemeden onu kullan:
+    // kampüs bulmak için birkaç dakikalık konum yeterince doğru.
+    final recent = await _lastKnown(maxAge: _maxAge);
+    if (recent != null) return recent;
+
     try {
-      // Kampüs bulmak için yaklaşık konum yeter; hızlı ve pil dostu.
       final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 15),
-        ),
+        locationSettings: _settings(),
       );
       return GeoPoint(position.latitude, position.longitude);
     } on TimeoutException {
@@ -72,12 +74,50 @@ class GeolocatorLocationProvider extends LocationProvider {
     }
   }
 
-  Future<GeoPoint?> _lastKnown() async {
+  static const _maxAge = Duration(minutes: 10);
+  static const _timeLimit = Duration(seconds: 10);
+
+  /// Platforma göre hızlı konum ayarı. Önceki ayar (her yerde
+  /// `LocationAccuracy.low`, önbelleksiz) yavaştı:
+  /// * Android'de `low` = PRIORITY_LOW_POWER; Fused Location kendisi konum
+  ///   aramaz, başka bir uygulama konum isteyene kadar bekleyebilir.
+  ///   `medium` (BALANCED) Wi-Fi/baz istasyonundan 1-3 sn'de bulur; sadece
+  ///   yaklaşık konum izni olduğu için sonuç yine yaklaşıktır.
+  /// * Web'de `maximumAge` 0 olunca tarayıcı her seferinde sıfırdan arar.
+  LocationSettings _settings() {
+    if (kIsWeb) {
+      return WebSettings(
+        accuracy: LocationAccuracy.low,
+        maximumAge: _maxAge,
+        timeLimit: _timeLimit,
+      );
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return AndroidSettings(
+        accuracy: LocationAccuracy.medium,
+        maxUpdateAge: _maxAge,
+        timeLimit: _timeLimit,
+      );
+    }
+    return const LocationSettings(
+      accuracy: LocationAccuracy.low,
+      timeLimit: _timeLimit,
+    );
+  }
+
+  /// Cihazın son bildiği konum; [maxAge] verilirse ondan eskisi yok sayılır.
+  Future<GeoPoint?> _lastKnown({Duration? maxAge}) async {
+    // Web'de yok; orada WebSettings.maximumAge aynı işi görür.
+    if (kIsWeb) return null;
     try {
       final p = await Geolocator.getLastKnownPosition();
-      return p == null ? null : GeoPoint(p.latitude, p.longitude);
+      if (p == null) return null;
+      if (maxAge != null && DateTime.now().difference(p.timestamp) > maxAge) {
+        return null;
+      }
+      return GeoPoint(p.latitude, p.longitude);
     } catch (_) {
-      return null; // web'de desteklenmiyor
+      return null;
     }
   }
 }

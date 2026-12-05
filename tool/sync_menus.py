@@ -359,14 +359,28 @@ def fetch_marmara(month):
 ODTU_URL = "https://kafeterya.metu.edu.tr/?date_filter%5Bvalue%5D%5Bdate%5D={d:%d}%2F{d:%m}%2F{d:%Y}"
 
 
+MEAT_WORDS = ("etli", "et ", "köfte", "tavuk", "piliç", "kıyma", "kebap", "kavurma",
+              "dana", "kuzu", "hindi", "balık", "sucuk", "döner", "schnitzel", "şinitzel")
+
+
+def _tr_lower_basic(text):
+    return text.replace("I", "ı").replace("İ", "i").lower()
+
+
 def _with_vegetarian_main(items, veg):
-    """Ana yemeği (2. sıradaki) etsiz karşılığıyla değiştirir:
-    [çorba, etli ana, pilav, tatlı] → [çorba, etsiz ana, pilav, tatlı]."""
+    """Etli yemeği etsiz karşılığıyla değiştirir:
+    [çorba, etli ana, pilav, tatlı] → [çorba, etsiz ana, pilav, tatlı].
+    Etli yemek çorbadan sonraki ilk et içeren satırdır; bulunamazsa 2. satır."""
     if not veg:
         return None
-    if len(items) >= 2:
-        return [items[0], veg, *items[2:]]
-    return [veg]
+    if len(items) < 2:
+        return [veg]
+    index = next(
+        (i for i, item in enumerate(items[1:], 1)
+         if any(w in _tr_lower_basic(item) + " " for w in MEAT_WORDS)),
+        1,
+    )
+    return [*items[:index], veg, *items[index + 1:]]
 
 
 def parse_odtu_day(page):
@@ -636,7 +650,9 @@ def esogu_page_days():
     for day, items in standard.items():
         days[day] = {"lunch": items, "dinner": items}
         if day in vegetarian:
+            # Vejetaryen menü de öğle ve akşam aynı.
             days[day]["lunchVegetarian"] = vegetarian[day]
+            days[day]["dinnerVegetarian"] = vegetarian[day]
     return days
 
 

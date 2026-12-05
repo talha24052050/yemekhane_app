@@ -34,6 +34,15 @@ class OdtuTest(unittest.TestCase):
         # Kafeterya Kafe bölümü alınmaz.
         self.assertNotIn("KAFE TOST", day["dinner"])
 
+    def test_etsiz_secenek_etli_yemegin_yerine_gecer(self):
+        items = ["KÖZ DOMATES ÇORBA", "YEŞİL MERCİMEK", "ETLİ PİRİNÇ PİLAVI", "KASE YOĞURT"]
+        self.assertEqual(
+            m._with_vegetarian_main(items, "PİRİNÇ PİLAVI"),
+            ["KÖZ DOMATES ÇORBA", "YEŞİL MERCİMEK", "PİRİNÇ PİLAVI", "KASE YOĞURT"],
+        )
+        # Et kelimesi yoksa 2. satır.
+        self.assertEqual(m._with_vegetarian_main(["Ç", "A", "B"], "V"), ["Ç", "V", "B"])
+
     def test_bos_gun(self):
         self.assertEqual(m.parse_odtu_day("<html></html>"), {})
 

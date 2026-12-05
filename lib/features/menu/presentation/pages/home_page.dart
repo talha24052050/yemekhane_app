@@ -599,16 +599,39 @@ class _MenuFeedView extends StatelessWidget {
                 currentMenu.date,
                 kykMeal?.items ?? const [],
               ),
-              footer: kykMeal == null || kykMeal.items.isEmpty
+              footer: !isDaytime && (kykMeal == null || kykMeal.items.isEmpty)
                   ? null
-                  : MealSocialBar(
-                      mealKey: MealKey(
-                        Kyk.sourceId(kykCity),
-                        currentMenu.date,
-                        isDaytime ? 'breakfast' : 'dinner',
-                      ),
-                      title: kykTitle,
-                      accentColor: colors.kykPrimary,
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (isDaytime)
+                          OutlinedButton.icon(
+                            onPressed: () => _showAlGotur(context, colors),
+                            icon: const Icon(
+                              Icons.takeout_dining_outlined,
+                              size: 18,
+                            ),
+                            label: const Text('Al Götür Menü'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: colors.kykPrimary,
+                              side: BorderSide(
+                                color: colors.kykPrimary.withValues(alpha: 0.4),
+                              ),
+                            ),
+                          ),
+                        if (kykMeal != null && kykMeal.items.isNotEmpty) ...[
+                          if (isDaytime) const SizedBox(height: 12),
+                          MealSocialBar(
+                            mealKey: MealKey(
+                              Kyk.sourceId(kykCity),
+                              currentMenu.date,
+                              isDaytime ? 'breakfast' : 'dinner',
+                            ),
+                            title: kykTitle,
+                            accentColor: colors.kykPrimary,
+                          ),
+                        ],
+                      ],
                     ),
             ),
           const SizedBox(height: 18),
@@ -1036,6 +1059,24 @@ class _InfoTab extends StatelessWidget {
   }
 }
 
+void _showAlGotur(BuildContext context, InstitutionColors colors) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      builder: (_, controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [_AlGoturContent(colors: colors)],
+      ),
+    ),
+  );
+}
+
 class _AlGoturCard extends StatelessWidget {
   final InstitutionColors colors;
 
@@ -1043,58 +1084,65 @@ class _AlGoturCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const itemStyle = TextStyle(fontSize: 14, height: 1.35);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 8, 22, 4),
-              child: Text(
-                'KYK Al Götür Kahvaltı',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: colors.kykPrimary,
-                ),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(22, 0, 22, 4),
-              child: Text(
-                'Kahvaltı yerine paket alabilirsin. Tüm yurtlarda aynı.',
-                style: TextStyle(fontSize: 13, color: Colors.grey),
-              ),
-            ),
-            for (final menu in KykAlGotur.menus)
-              ExpansionTile(
-                key: PageStorageKey(menu.title),
-                tilePadding: const EdgeInsets.symmetric(horizontal: 22),
-                childrenPadding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
-                expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                shape: const Border(),
-                collapsedShape: const Border(),
-                title: Text(
-                  menu.title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                children: [
-                  for (final item in [...menu.items, ...KykAlGotur.common])
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text('• $item', style: itemStyle),
-                    ),
-                ],
-              ),
-          ],
-        ),
+        child: _AlGoturContent(colors: colors),
       ),
+    );
+  }
+}
+
+class _AlGoturContent extends StatelessWidget {
+  final InstitutionColors colors;
+
+  const _AlGoturContent({required this.colors});
+
+  @override
+  Widget build(BuildContext context) {
+    const itemStyle = TextStyle(fontSize: 14, height: 1.35);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 8, 22, 4),
+          child: Text(
+            'KYK Al Götür Kahvaltı',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: colors.kykPrimary,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(22, 0, 22, 4),
+          child: Text(
+            'Kahvaltı yerine paket alabilirsin. Tüm yurtlarda aynı.',
+            style: TextStyle(fontSize: 13, color: Colors.grey),
+          ),
+        ),
+        for (final menu in KykAlGotur.menus)
+          ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 22),
+            childrenPadding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            shape: const Border(),
+            collapsedShape: const Border(),
+            title: Text(
+              menu.title,
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            ),
+            children: [
+              for (final item in [...menu.items, ...KykAlGotur.common])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text('• $item', style: itemStyle),
+                ),
+            ],
+          ),
+      ],
     );
   }
 }

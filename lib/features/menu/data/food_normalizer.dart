@@ -37,6 +37,7 @@ class FoodNormalizer {
     'bolognese',
     'cantık',
     'mezgit',
+    'hamburger',
     'tavuk',
     'piliç',
     'köfte',
@@ -95,6 +96,7 @@ class FoodNormalizer {
     'falafel',
     'tavuk göğsü',
     'patates kavurma',
+    'vegan',
   ];
 
   static const _proteinWords = [
@@ -130,6 +132,11 @@ class FoodNormalizer {
 
   static const _dessertOrDrinkWords = [
     'ayran',
+    'limonata',
+    'ice tea',
+    'ıce tea', // "ICE TEA" / "Ice tea" Türkçe küçük harfte "ıce" olur
+    'soda',
+    'kefir',
     'meyve',
     ' su ',
     ' suyu ',
@@ -164,8 +171,10 @@ class FoodNormalizer {
     'bal ',
     'çikolata',
     'pankek',
+    'pekmez',
+    'fındık krem',
     'supangle',
-    'halka',
+    ' halka ', // "Soğan Halkası" tatlı değil
     'magnolya',
     'pembe sultan',
     'browni',
@@ -204,6 +213,7 @@ class FoodNormalizer {
     'simit',
     'açma',
     'börek',
+    'tereyağ',
   ];
 
   /// Ham bir satırı yemeğe çevirir. Boş satırlar için null döner.

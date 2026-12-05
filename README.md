@@ -5,7 +5,7 @@ ekranda gösteren Flutter uygulaması. Android, iOS ve web'de aynı kodla çalı
 
 İlk açılışta il ve üniversite sorulur (sonradan üstteki 🎓 düğmesiyle
 değiştirilir). Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanbul
-Üniversitesi, İTÜ, MSGSÜ**. İstanbul dışı iller "ileride eklenecek" olarak görünür.
+Üniversitesi, İTÜ, MSGSÜ, Türk-Alman Üniversitesi**. İstanbul dışı iller "ileride eklenecek" olarak görünür.
 
 > Resmi bir uygulama değildir. Menüler üniversitelerin kendi sitelerinden alınır.
 
@@ -31,6 +31,7 @@ KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────
 | İÜ | `sks.istanbul.edu.tr/meals-by-date` | Gün + öğün başına JSON, kahvaltı dahil |
 | GSÜ | `sks.gsu.edu.tr/tr/hizmetlerimiz/yemek-menusu` | Haftalık HTML sayfası |
 | İTÜ | `bidb.itu.edu.tr/.../yemek-menu.aspx` | Gün + öğün başına HTML sayfası |
+| Türk-Alman | `sks.tau.edu.tr/yemek-menusu` | ~10 günlük HTML tablosu (kahvaltı, öğle, vegan öğle, akşam); eski günler dosyada korunur |
 | MSGSÜ | Aylık PDF | Elle CSV'ye çevrilir (site otomatik istekleri engelliyor) |
 
 Uygulama üniversite sitelerine **doğrudan gitmez**: çoğu tarayıcıdan gelen
@@ -78,7 +79,7 @@ flutter test                         # testler
 
 | Dosya | Ne yapar | Ne zaman |
 | --- | --- | --- |
-| `sync-menus.yml` | `tool/sync_menus.py` ile 5 üniversitenin menüsünü `data/`'ya yazar, değiştiyse commit atar (~6 dk) | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
+| `sync-menus.yml` | `tool/sync_menus.py` ile 6 üniversitenin menüsünü `data/`'ya yazar, değiştiyse commit atar (~6 dk) | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
 | `ci.yml` | `flutter analyze` + `flutter test` | Her PR ve `main` push'u |
 | `deploy-web.yml` | Web sürümünü GitHub Pages'e yayınlar | `lib/` veya `web/` değişince |
 | `release.yml` | İmzalı APK derleyip Releases'a ekler | `v*` tag'i push edilince |

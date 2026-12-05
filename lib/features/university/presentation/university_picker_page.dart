@@ -138,7 +138,11 @@ class _UniversityPickerPageState extends State<UniversityPickerPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _header('Hangi ildesin?', 'Okulunun bulunduğu ili seç.'),
+        _header(
+          'Hangi ildesin?',
+          'Konumuna izin verirsen ilin ve en yakın üniversiten otomatik '
+              'seçilir. İstemezsen ilini aşağıdan seç.',
+        ),
         _locationCard(colors),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -334,7 +338,7 @@ class _UniversityPickerPageState extends State<UniversityPickerPage> {
             ),
           ),
           subtitle: const Text(
-            'En yakın üniversiteyi otomatik seçer. İstemezsen listeden seç.',
+            'Konum izni ister. Konumun kaydedilmez, hiçbir yere gönderilmez.',
             style: TextStyle(fontSize: 12),
           ),
           onTap: _locating ? null : _useLocation,

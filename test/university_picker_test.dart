@@ -128,6 +128,7 @@ void main() {
     tester,
   ) async {
     final cubit = await _pump(tester);
+    expect(find.textContaining('Konumuna izin verirsen'), findsOneWidget);
     await tester.tap(find.text('Konumumla bul'));
     await tester.pumpAndSettle();
     expect(find.text('Konum izni verilmedi.'), findsOneWidget);

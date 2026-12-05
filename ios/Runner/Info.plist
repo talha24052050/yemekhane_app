@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Yorumuna yemeğin fotoğrafını eklemek için galerinden seçebilirsin.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Yorumuna eklemek için yemeğin fotoğrafını çekebilirsin.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Konumun sadece en yakın üniversiteyi bulmak için kullanılır; kaydedilmez ve hiçbir yere gönderilmez.</string>
 	<key>LSRequiresIPhoneOS</key>

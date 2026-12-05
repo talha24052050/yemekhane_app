@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'location/geo.dart';
+
 /// Bir üniversitenin menüsü `data/` klasöründe hangi biçimde duruyor.
 enum MenuDataFormat {
   /// YTÜ SKS API'sinin yanıtı aynen: `data/ytu/ytu-YYYY-MM.json`.
@@ -30,6 +32,9 @@ class University extends Equatable {
   final String? lunchHours;
   final String? dinnerHours;
 
+  /// Kampüsler: "Konumumla bul" en yakın kampüsün üniversitesini seçer.
+  final List<Campus> campuses;
+
   /// Menü elle (PDF'ten) giriliyorsa true; ay başında gecikebilir.
   bool get isManual => format == MenuDataFormat.csv;
 
@@ -43,6 +48,7 @@ class University extends Equatable {
     this.breakfastHours,
     this.lunchHours,
     this.dinnerHours,
+    this.campuses = const [],
   });
 
   @override
@@ -59,6 +65,10 @@ class Universities {
     sourceLabel: 'sks.yildiz.edu.tr',
     lunchHours: '11:30 - 14:30',
     dinnerHours: '17:00 - 19:15',
+    campuses: [
+      Campus('Davutpaşa Kampüsü', GeoPoint(41.0270, 28.8900)),
+      Campus('Yıldız Kampüsü', GeoPoint(41.0510, 29.0110)),
+    ],
   );
 
   static const all = <University>[
@@ -70,6 +80,11 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.campusJson,
       sourceLabel: 'yemekhane.bogazici.edu.tr',
+      campuses: [
+        Campus('Güney Kampüs', GeoPoint(41.0835, 29.0510)),
+        Campus('Kuzey Kampüs', GeoPoint(41.0875, 29.0440)),
+        Campus('Sarıtepe Kampüsü', GeoPoint(41.2390, 29.0120)),
+      ],
     ),
     University(
       id: 'gsu',
@@ -78,6 +93,7 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.campusJson,
       sourceLabel: 'sks.gsu.edu.tr',
+      campuses: [Campus('Ortaköy Kampüsü', GeoPoint(41.0470, 29.0230))],
     ),
     University(
       id: 'iu',
@@ -86,6 +102,11 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.campusJson,
       sourceLabel: 'sks.istanbul.edu.tr',
+      campuses: [
+        Campus('Beyazıt Kampüsü', GeoPoint(41.0110, 28.9640)),
+        Campus('Avcılar Kampüsü', GeoPoint(40.9900, 28.7280)),
+        Campus('Cerrahpaşa', GeoPoint(41.0045, 28.9390)),
+      ],
     ),
     University(
       id: 'itu',
@@ -94,6 +115,12 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.campusJson,
       sourceLabel: 'bidb.itu.edu.tr',
+      campuses: [
+        Campus('Ayazağa Kampüsü', GeoPoint(41.1055, 29.0250)),
+        Campus('Maçka Kampüsü', GeoPoint(41.0440, 28.9940)),
+        Campus('Gümüşsuyu Kampüsü', GeoPoint(41.0375, 28.9900)),
+        Campus('Tuzla Kampüsü', GeoPoint(40.8160, 29.3000)),
+      ],
     ),
     University(
       id: 'marmara',
@@ -102,6 +129,11 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.campusJson,
       sourceLabel: 'sks.marmara.edu.tr',
+      campuses: [
+        Campus('Göztepe Kampüsü', GeoPoint(40.9875, 29.0535)),
+        Campus('Başıbüyük Kampüsü', GeoPoint(40.9520, 29.1530)),
+        Campus('Haydarpaşa Kampüsü', GeoPoint(41.0010, 29.0200)),
+      ],
     ),
     University(
       id: 'msgsu',
@@ -110,6 +142,10 @@ class Universities {
       city: 'İstanbul',
       format: MenuDataFormat.csv,
       sourceLabel: 'msgsu.edu.tr (aylık PDF)',
+      campuses: [
+        Campus('Fındıklı Kampüsü', GeoPoint(41.0310, 28.9900)),
+        Campus('Bomonti Kampüsü', GeoPoint(41.0590, 28.9810)),
+      ],
     ),
   ];
 

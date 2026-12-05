@@ -139,11 +139,7 @@ void main() {
         FoodCategory.sideDish,
       );
       for (final name in ['Ice tea/Limonata/Ayran', 'Limonata', 'Soda']) {
-        expect(
-          parse(name).category,
-          FoodCategory.dessertOrDrink,
-          reason: name,
-        );
+        expect(parse(name).category, FoodCategory.dessertOrDrink, reason: name);
       }
       expect(parse('Tahin Pekmez').category, FoodCategory.dessertOrDrink);
       expect(parse('Tereyağı').category, FoodCategory.sideDish);

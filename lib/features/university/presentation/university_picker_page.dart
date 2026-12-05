@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../location/geo.dart';
+import '../location/location_provider.dart';
 import '../university.dart';
 import '../university_cubit.dart';
 
@@ -9,11 +11,19 @@ import '../university_cubit.dart';
 /// ana sayfadaki "üniversiteyi değiştir" düğmesiyle tekrar açılır.
 ///
 /// Akış: il seç → İstanbul ise üniversite listesi, değilse "yakında" mesajı.
+/// "Konumumla bul" ili ve en yakın üniversiteyi otomatik seçer; konum izni
+/// sadece o düğmeye basılınca istenir, vermeyen elle seçmeye devam eder.
 class UniversityPickerPage extends StatefulWidget {
   /// Ana sayfadan açıldıysa true: kapat düğmesi görünür, seçimden sonra geri döner.
   final bool isChange;
 
-  const UniversityPickerPage({super.key, this.isChange = false});
+  final LocationProvider locationProvider;
+
+  const UniversityPickerPage({
+    super.key,
+    this.isChange = false,
+    this.locationProvider = const GeolocatorLocationProvider(),
+  });
 
   @override
   State<UniversityPickerPage> createState() => _UniversityPickerPageState();
@@ -22,6 +32,7 @@ class UniversityPickerPage extends StatefulWidget {
 class _UniversityPickerPageState extends State<UniversityPickerPage> {
   String? _city;
   String _query = '';
+  bool _locating = false;
 
   @override
   void initState() {
@@ -127,7 +138,12 @@ class _UniversityPickerPageState extends State<UniversityPickerPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _header('Hangi ildesin?', 'Okulunun bulunduğu ili seç.'),
+        _header(
+          'Hangi ildesin?',
+          'Konumuna izin verirsen ilin ve en yakın üniversiten otomatik '
+              'seçilir. İstemezsen ilini aşağıdan seç.',
+        ),
+        _locationCard(colors),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: TextField(
@@ -201,6 +217,7 @@ class _UniversityPickerPageState extends State<UniversityPickerPage> {
           '$city • ${universities.length} üniversite. KYK $city menüsü '
               'de yanında gösterilir.',
         ),
+        _locationCard(colors),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -292,8 +309,91 @@ class _UniversityPickerPageState extends State<UniversityPickerPage> {
     );
   }
 
+  Widget _locationCard(InstitutionColors colors) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: colors.campusContainer,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 18,
+            vertical: 4,
+          ),
+          leading: _locating
+              ? SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: colors.campusPrimary,
+                  ),
+                )
+              : Icon(Icons.my_location_rounded, color: colors.campusPrimary),
+          title: Text(
+            'Konumumla bul',
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: colors.campusPrimary,
+            ),
+          ),
+          subtitle: const Text(
+            'Konum izni ister. Konumun kaydedilmez, hiçbir yere gönderilmez.',
+            style: TextStyle(fontSize: 12),
+          ),
+          onTap: _locating ? null : _useLocation,
+        ),
+      ),
+    );
+  }
+
+  /// Konumu alır, ili ve o ildeki en yakın kampüsün üniversitesini seçer.
+  /// İlde desteklenen okul yoksa "ileride eklenecek" ekranına geçer.
+  Future<void> _useLocation() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final cubit = context.read<UniversityCubit>();
+    final navigator = Navigator.of(context);
+    setState(() => _locating = true);
+    try {
+      final point = await widget.locationProvider.current();
+      final city = CampusLocator.cityAt(point);
+      final nearest = CampusLocator.nearestCampus(
+        point,
+        Universities.inCity(city),
+      );
+      if (!mounted) return;
+      if (nearest == null) {
+        setState(() {
+          _city = city;
+          _query = '';
+        });
+        return;
+      }
+      await cubit.select(nearest.university);
+      if (widget.isChange && mounted) navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Konumuna göre ${nearest.university.name} seçildi '
+            '(${nearest.campus.name}, ${formatDistance(nearest.distanceKm)}). '
+            'Değiştirmek için üstteki 🎓 düğmesi.',
+          ),
+        ),
+      );
+    } on LocationFailure catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _locating = false);
+    }
+  }
+
   Future<void> _select(University university) async {
     await context.read<UniversityCubit>().select(university);
     if (widget.isChange && mounted) Navigator.of(context).pop();
   }
 }
+
+/// "850 m", "2,3 km".
+String formatDistance(double km) => km < 1
+    ? '${(km * 1000).round()} m'
+    : '${km.toStringAsFixed(1).replaceAll('.', ',')} km';

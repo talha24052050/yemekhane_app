@@ -182,6 +182,20 @@ class SakaryaTest(unittest.TestCase):
         self.assertEqual(m.parse_sakarya_day("<div></div>"), {})
 
 
+class KykImportTest(unittest.TestCase):
+    def test_secenekler_ve_il_adi(self):
+        import kyk_csv_import as k
+        self.assertEqual(k.split_options("Mercimek Çorbası/Kremalı Mantar Çorba"),
+                         "Mercimek Çorbası / Kremalı Mantar Çorba")
+        self.assertEqual(k.split_options("Siyah/Yeşil Zeytin"), "Siyah/Yeşil Zeytin")
+        self.assertEqual(k.split_options("Brokoli/Çoban Salata"), "Brokoli / Çoban Salata")
+        self.assertEqual(k.split_options("Ayran/Meyve Suyu"), "Ayran / Meyve Suyu")
+        self.assertEqual(k.split_options("Menemen(Yumurtasız)"), "Menemen (Yumurtasız)")
+        self.assertEqual(k.slug("Eskişehir"), "eskisehir")
+        self.assertEqual(k.slug("İzmir"), "izmir")
+        self.assertEqual(k.slug("Kahramanmaraş"), "kahramanmaras")
+
+
 class SourcesTest(unittest.TestCase):
     def test_her_okulun_cekicisi_var(self):
         for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu",

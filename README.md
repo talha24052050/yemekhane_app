@@ -122,9 +122,14 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 3. `main`'e push et. Uygulama bir sonraki açılışta yeni menüyü gösterir;
    yeni sürüm yayınlamaya gerek yok.
 
-> **Şu an:** MSGSÜ'nün ve KYK İzmir/Bursa/Sakarya'nın Aralık listesi henüz
-> girilmedi (`data/kykizmir/`, `data/kykbursa/`, `data/kyksakarya/`); uygulama
-> o kartlarda "henüz girilmedi" yazar.
+İl il KYK listesi CSV'leri (`ankara_kyk_aralik_2026_yemek_listesi.csv` gibi)
+tek komutla çevrilir: `python3 tool/kyk_csv_import.py ~/Downloads/*_kyk_*.csv`.
+37 ilin Kasım listesi ve Ankara, Eskişehir, Bursa, Nevşehir'in Aralık listesi
+bu yolla eklendi.
+
+> **Şu an:** MSGSÜ'nün Aralık listesi ve KYK İzmir/Sakarya'nın Aralık listesi
+> henüz girilmedi (Bursa'da sadece 1-5 Aralık var); uygulama o günlerde
+> "henüz girilmedi" yazar.
 
 ## Otomatik işler (`.github/workflows/`)
 

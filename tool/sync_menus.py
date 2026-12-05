@@ -285,48 +285,63 @@ def fetch_itu(month):
 
 
 # --------------------------------------------------------------------------
-# Türk-Alman Üniversitesi: tek HTML sayfası, ~10 günlük tablo (bugünden geriye
-# ve ileriye birkaç gün). Satırlar: tarih ve gün hücresi rowspan=5, yanında
-# SABAH | ÖĞLE | VEGAN ÖĞLE | AKŞAM sütunları; günün sonraki 4 satırında sadece
-# bu 4 sütun var. Sayfa kayan bir pencere olduğu için eski günler mevcut
-# dosyadan korunur.
+# Marmara: haftalık HTML sayfası (sadece bu hafta, hafta içi öğle yemeği).
+# "Normal Menü", "Vejetaryen Menü", "Vegan Menü" başlıklı üç tablo; her satırda
+# tarih ve yemek listesi, her yemeğin yanında kalorisi. Ana yemeğin altında
+# "(Alternatif)" yemek olabilir. Vegan menü vejetaryenle neredeyse aynı ve
+# uygulamada ayrı yeri yok, alınmaz. Sayfa sadece bu haftayı gösterdiği için
+# geçmiş günler mevcut dosyadan korunur.
 # --------------------------------------------------------------------------
-TAU_URL = "https://sks.tau.edu.tr/yemek-menusu"
-TAU_COLUMNS = ("breakfast", "lunch", "lunchVegetarian", "dinner")
+MARMARA_URL = "https://sks.marmara.edu.tr/yemek"
+MARMARA_MENUS = {"normal": "lunch", "vejetaryen": "lunchVegetarian"}
 
 
-def parse_tau(page):
+def parse_marmara(page):
     days = {}
-    current = None
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
-        cells = [clean(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
-        date_match = re.fullmatch(r"(\d{2})\.(\d{2})\.(\d{4})", cells[0]) if cells else None
-        if date_match:
+    for block in re.split(r"<h4[^>]*>", page)[1:]:
+        title = clean(block[: block.find("</h4>")]).lower()
+        key = next((v for k, v in MARMARA_MENUS.items() if title.startswith(k)), None)
+        if key is None:
+            continue
+        table = block[: block.find("</table>")]
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
+            date_match = re.search(r"<th[^>]*>\s*(\d{2})\.(\d{2})\.(\d{4})", row)
+            if not date_match:
+                continue
             day, month, year = date_match.groups()
-            current = f"{year}-{month}-{day}"
-            cells = cells[2:]
-        elif len(cells) != len(TAU_COLUMNS):
-            current = None  # başlık satırı ya da saatler tablosu
-            continue
-        if current is None or len(cells) != len(TAU_COLUMNS):
-            continue
-        for key, name in zip(TAU_COLUMNS, cells):
-            if name:
-                days.setdefault(current, {}).setdefault(key, []).append(name)
+            items = []
+            for li in re.findall(r"<li[^>]*>(.*?)</li>", row, re.S):
+                # "Toplam" satırları <b> içinde, yemekler <span class="pull-left">.
+                name = re.search(r'<span[^>]*class="[^"]*pull-left[^"]*"[^>]*>(.*?)</span>', li, re.S)
+                if not name or not clean(name.group(1)):
+                    continue
+                kcal = re.search(r'<span[^>]*class="[^"]*pull-right[^"]*"[^>]*>\s*(\d+)', li)
+                items.append(clean(name.group(1)) + (f" ({kcal.group(1)} kcal)" if kcal else ""))
+                # Alternatif yemek kalorisiz eklenir; yoksa günün toplamı şişer.
+                alt = re.search(r'<i[^>]*class="[^"]*pull-left[^"]*"[^>]*>(.*?)</i>', li, re.S)
+                if alt and clean(alt.group(1)):
+                    items.append(clean(alt.group(1)))
+            if items:
+                days.setdefault(f"{year}-{month}-{day}", {})[key] = items
     return days
 
 
 @functools.lru_cache(maxsize=1)
-def tau_page_days():
-    return parse_tau(http_get(TAU_URL))
+def marmara_page_days():
+    return parse_marmara(http_get(MARMARA_URL))
 
 
-def fetch_tau(month):
+def merge_with_existing(uni, month, page_days):
+    """Sadece birkaç günü gösteren sayfalar için: sayfadaki günler yazılır,
+    sayfadan düşmüş eski günler mevcut dosyadan korunur."""
     prefix = f"{month:%Y-%m}"
-    days = load_existing_days("tau", month)
-    days.update({d: e for d, e in tau_page_days().items() if d.startswith(prefix)})
+    days = load_existing_days(uni, month)
+    days.update({d: e for d, e in page_days.items() if d.startswith(prefix)})
     return [{"date": d, **days[d]} for d in sorted(days)]
 
+
+def fetch_marmara(month):
+    return merge_with_existing("marmara", month, marmara_page_days())
 
 SOURCES = {
     "ytu": (fetch_ytu, "sks.yildiz.edu.tr"),
@@ -334,7 +349,7 @@ SOURCES = {
     "boun": (fetch_boun, "yemekhane.bogazici.edu.tr"),
     "gsu": (fetch_gsu, "sks.gsu.edu.tr"),
     "itu": (fetch_itu, "bidb.itu.edu.tr"),
-    "tau": (fetch_tau, "sks.tau.edu.tr"),
+    "marmara": (fetch_marmara, "sks.marmara.edu.tr"),
 }
 
 

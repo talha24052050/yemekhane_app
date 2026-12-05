@@ -1,0 +1,69 @@
+{
+ "source": "sks.marmara.edu.tr",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "lunch": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Püreli Rosto Köfte (340 kcal)",
+    "Fırın Balık Roka Limon (Alternatif)",
+    "Mercimekli Bulgur Pilavı (250 kcal)",
+    "İrmik Helvası (430 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Kabak Kalye (120 kcal)",
+    "Mercimekli Bulgur Pilavı (250 kcal)",
+    "İrmik Helvası (430 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "lunch": [
+    "Sebze çorbası (100 kcal)",
+    "Akçaabat Köfte (285 kcal)",
+    "Dana Haşlama (Alternatif)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Armut (57 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorbası (100 kcal)",
+    "Pırasa Yemeği (285 kcal)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Armut (57 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "lunch": [
+    "Tarhana Çorbası (110 kcal)",
+    "Soya Soslu Tavuk (296 kcal)",
+    "Çoban Kavurma (Alternatif)",
+    "Fesleğen Soslu Makarna (330 kcal)",
+    "Mevsim Salatası (50 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tarhana Çorbası (110 kcal)",
+    "Ispanak yemeği (230 kcal)",
+    "Fesleğen Soslu Makarna (330 kcal)",
+    "Mevsim Salata (50 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "lunch": [
+    "Şehriye Çorbası (100 kcal)",
+    "Mantı (365 kcal)",
+    "Etli Biber Dolma Ve Yoğurt (Alternatif)",
+    "Fırında Sebze Garnitür (185 kcal)",
+    "Baklava (300 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorbası (100 kcal)",
+    "Biber Dolma/Yoğurt (290 kcal)",
+    "Garnitür (200 kcal)",
+    "Baklava (300 kcal)"
+   ]
+  }
+ ]
+}

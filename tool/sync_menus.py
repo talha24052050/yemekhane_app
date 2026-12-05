@@ -602,11 +602,11 @@ ESOGU_URL = "https://yemekhane.ogu.edu.tr/Menu/{}"
 
 def parse_esogu(page):
     days = {}
-    weeks = re.split(r'class="row yemek-menu-satir" id="(\d{8})-\d{8}"', page)
+    weeks = re.split(r'class="row\s+yemek-menu-satir"\s+id="(\d{8})-\d{8}"', page)
     for start, week in zip(weeks[1::2], weeks[2::2]):
         monday = datetime.strptime(start, "%Y%m%d").date()
         week_days = [monday + timedelta(days=i) for i in range(7)]
-        for col in re.split(r'class="col-md-2 yemek-menu-col"', week)[1:]:
+        for col in re.split(r'class="col-md-\d[^"]*\byemek-menu-col"', week)[1:]:
             num = re.search(r'yemek-menu-tarih">\s*(\d{1,2})', col)
             if not num:
                 continue

@@ -89,13 +89,14 @@ class EsoguTest(unittest.TestCase):
         days = m.parse_esogu(fixture("esogu.html"))
         self.assertEqual(
             days["2026-11-30"],
-            ["MERCİMEK ÇORBA (164 kcal)", "İÇLİ KÖFTE-FIRIN PATATES (380 kcal)", "TULUMBA"],
+            ["MERCİMEK ÇORBA (164 kcal)", "İÇLİ KÖFTE-FIRIN PATATES (380 kcal)",
+             "ŞEHRİYELİ PİRİNÇ PİLAVI (312 kcal)", "AYRAN (67 kcal)"],
         )
         self.assertEqual(days["2026-12-01"][1], "ELBASAN TAVA (475 kcal)")
-        # Yıl dönümü: aynı haftada Aralık ve Ocak.
-        self.assertEqual(days["2026-12-31"], ["YILBAŞI ÇORBA (100 kcal)"])
-        self.assertEqual(days["2027-01-01"], ["YENİ YIL PİLAVI (300 kcal)"])
-        self.assertEqual(len(days), 4)
+        self.assertEqual(days["2026-12-29"], ["YAYLA ÇORBA (163 kcal)"])  # "Karbonhidrat :"
+        # Yıl dönümü haftası; 1 Ocak tatil, hafta sonu boş.
+        self.assertEqual(days["2026-12-31"], ["TAVUKLU ŞEHRİYE ÇORBA (166 kcal)"])
+        self.assertEqual(sorted(days), ["2026-11-30", "2026-12-01", "2026-12-29", "2026-12-31"])
 
 
 class MarmaraTest(unittest.TestCase):

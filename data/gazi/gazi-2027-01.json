@@ -1,0 +1,80 @@
+{
+ "source": "mediko.gazi.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-04",
+   "lunch": [
+    "Mercimek Çorbası",
+    "Etli Nohut",
+    "Pirinç Pilavı",
+    "Yoğurtlu Pancar"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası",
+    "Etsiz Nohut yemeği",
+    "Pirinç Pilavı",
+    "Yoğurtlu Pancar"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "lunch": [
+    "Ispanak Çorbası",
+    "Çoban Kavurma",
+    "Bulgur Pilavı",
+    "Meyve"
+   ],
+   "lunchVegetarian": [
+    "Ispanak Çorbası",
+    "Etsiz Patates yemeği",
+    "Bulgur Pilavı",
+    "Meyve"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "lunch": [
+    "Şehriye Çorbası",
+    "Mantar Soslu Sahan Köfte",
+    "Erişte",
+    "Sup"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorbası",
+    "Mantar Sote",
+    "Erişte",
+    "Sup"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "lunch": [
+    "Ezogelin Çorbası",
+    "Tabuk Baget/Patates Kızartması",
+    "Pirinç Pilavı",
+    "Aşure"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası",
+    "Etsiz Kuru Fasülye yemeği",
+    "Pirinç Pilavı",
+    "Aşure"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "lunch": [
+    "Peskütan Çorbası",
+    "Etli Taze Fasülye",
+    "Soslu Makarna",
+    "Meyve"
+   ],
+   "lunchVegetarian": [
+    "Peskütan Çorbası",
+    "Etsiz Taze Fasülye yemeği",
+    "Soslu Makarna",
+    "Meyve"
+   ]
+  }
+ ]
+}

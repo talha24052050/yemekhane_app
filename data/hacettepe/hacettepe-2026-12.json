@@ -1,0 +1,1087 @@
+{
+ "source": "beslenme.hacettepe.edu.tr",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tarhana Çorbası (208 kcal)",
+    "Etli Taze Fasulye (298 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinner": [
+    "Tarhana Çorbası (208 kcal)",
+    "Etli Taze Fasulye (298 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Sebze Çorbası (161 kcal)",
+    "Hamburger Köfte (200 kcal)",
+    "Kuru Fasulye Piyaz (341 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Sebze Çorbası (161 kcal)",
+    "Hamburger Köfte (200 kcal)",
+    "Kuru Fasulye Piyaz (341 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Piyaz (341 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Piyaz (341 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Domates Çorbası (245 kcal)",
+    "Etli Bezelye (376 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Yoğurtlu Coleslaw (163 kcal)"
+   ],
+   "dinner": [
+    "Domates Çorbası (245 kcal)",
+    "Etli Bezelye (376 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Yoğurtlu Coleslaw (163 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Bezelye (276 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Bezelye (276 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Mercimek Çorbası (230 kcal)",
+    "Tavuk But (485 kcal)",
+    "Şehriyeli Pirinç Pilavı (345 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Mercimek Çorbası (230 kcal)",
+    "Tavuk But (485 kcal)",
+    "Şehriyeli Pirinç Pilavı (345 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Türlü (166 kcal)",
+    "Şehriyeli Pirinç Pilavı (345 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Türlü (166 kcal)",
+    "Şehriyeli Pirinç Pilavı (345 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Erzincan Çorbası (210 kcal)",
+    "Kıy. Karnabahar (270 kcal)",
+    "Spagetti Napoliten (461 kcal)",
+    "Keşkül (398 kcal)"
+   ],
+   "dinner": [
+    "Erzincan Çorbası (210 kcal)",
+    "Kıy. Karnabahar (270 kcal)",
+    "Spagetti Napoliten (461 kcal)",
+    "Keşkül (398 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Karnabahar (160 kcal)",
+    "Spagetti Napoliten (461 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Karnabahar (160 kcal)",
+    "Spagetti Napoliten (461 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Brokoli Çorbası (128 kcal)",
+    "Bahçevan Kebap (584 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Ayran (75 kcal)"
+   ],
+   "dinner": [
+    "Brokoli Çorbası (128 kcal)",
+    "Bahçevan Kebap (584 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Ayran (75 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etli Kuru Fasulye (428 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Cacık (191 kcal)"
+   ],
+   "dinner": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etli Kuru Fasulye (428 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Cacık (191 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Turşu (20 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Turşu (20 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Kremalı Mantar Çorbası (154 kcal)",
+    "Püreli Tepsi Kebabı (452 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Kremalı Mantar Çorbası (154 kcal)",
+    "Püreli Tepsi Kebabı (452 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Kapuska (165 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Kapuska (165 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etli Terbiyeli Kereviz (260 kcal)",
+    "Pırasalı Börek (339 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinner": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etli Terbiyeli Kereviz (260 kcal)",
+    "Pırasalı Börek (339 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etsiz Kereviz (257 kcal)",
+    "Sade Erişte (441 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etsiz Kereviz (257 kcal)",
+    "Sade Erişte (441 kcal)",
+    "Hoşaf (211 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tarhana Çorbası (208 kcal)",
+    "Akdeniz Usulü Hindi (326 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Magnolia (420 kcal)"
+   ],
+   "dinner": [
+    "Tarhana Çorbası (208 kcal)",
+    "Akdeniz Usulü Hindi (326 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Magnolia (420 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Mantar Sote (155 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Turşu (20 kcal)",
+    "Tahin Helvası (425 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Mantar Sote (155 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Turşu (20 kcal)",
+    "Tahin Helvası (425 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Domates Çorbası (245 kcal)",
+    "Etli Türlü (266 kcal)",
+    "Pesto Soslu Makarna (352 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Domates Çorbası (245 kcal)",
+    "Etli Türlü (266 kcal)",
+    "Pesto Soslu Makarna (352 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Türlü (166 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Türlü (166 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Çerkez Çorbası (260 kcal)",
+    "Dana Köfteli Nohut Tajin (532 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)"
+   ],
+   "dinner": [
+    "Çerkez Çorbası (260 kcal)",
+    "Dana Köfteli Nohut Tajin (532 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Nohut (300 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Nohut (300 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Kafkas Çorbası (172 kcal)",
+    "Etli Yeşil Mercimek (423 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Kafkas Çorbası (172 kcal)",
+    "Etli Yeşil Mercimek (423 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Yeşil Mercimek (373 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Yeşil Mercimek (373 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Mercimek Çorbası (230 kcal)",
+    "Mantı (490 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Mercimek Çorbası (230 kcal)",
+    "Mantı (490 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Karnabahar (160 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Karnabahar (160 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Alaca Çorbası (200 kcal)",
+    "Yumurtalı Ispanak (219 kcal)",
+    "Puf Börek (268 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinner": [
+    "Alaca Çorbası (200 kcal)",
+    "Yumurtalı Ispanak (219 kcal)",
+    "Puf Börek (268 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Alaca Çorbası (200 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Alaca Çorbası (200 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Hoşaf (211 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Gemici Çorba (250 kcal)",
+    "Tavuk Baget (485 kcal)",
+    "Kısır (278 kcal)",
+    "Supangle (520 kcal)"
+   ],
+   "dinner": [
+    "Gemici Çorba (250 kcal)",
+    "Tavuk Baget (485 kcal)",
+    "Kısır (278 kcal)",
+    "Supangle (520 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Pırasa (252 kcal)",
+    "Patates Kavurma (160 kcal)",
+    "Kısır (278 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Pırasa (252 kcal)",
+    "Patates Kavurma (160 kcal)",
+    "Kısır (278 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tarhana Çorbası (208 kcal)",
+    "Etli Nohut (428 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Tarhana Çorbası (208 kcal)",
+    "Etli Nohut (428 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Nohut (300 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Nohut (300 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Turşu (20 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Sebze Çorbası (161 kcal)",
+    "Julyen Kebap (p.patates) (614 kcal)",
+    "Yoğ. Kereviz Salata (187 kcal)",
+    "Tiramisu (266 kcal)"
+   ],
+   "dinner": [
+    "Sebze Çorbası (161 kcal)",
+    "Julyen Kebap (p.patates) (614 kcal)",
+    "Yoğ. Kereviz Salata (187 kcal)",
+    "Tiramisu (266 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Yoğurtsuz Kereviz Salata (198 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Yoğurtsuz Kereviz Salata (198 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Bahçıvan Çorbası (144 kcal)",
+    "Kıymalı Kapuska (292 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)"
+   ],
+   "dinner": [
+    "Bahçıvan Çorbası (144 kcal)",
+    "Kıymalı Kapuska (292 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Bahçıvan Çorbası (144 kcal)",
+    "Etsiz Kapuska (165 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Bahçıvan Çorbası (144 kcal)",
+    "Etsiz Kapuska (165 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Turşu (20 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Şehriye Çorbası (218 kcal)",
+    "Tas Kebap (608 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Yoğurt (140 kcal)"
+   ],
+   "dinner": [
+    "Şehriye Çorbası (218 kcal)",
+    "Tas Kebap (608 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Yoğurt (140 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Şehriye Çorbası (218 kcal)",
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Maraş Çorbası (248 kcal)",
+    "Etli Taze Fasulye (298 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Havuç Tarator (203 kcal)"
+   ],
+   "dinner": [
+    "Maraş Çorbası (248 kcal)",
+    "Etli Taze Fasulye (298 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Havuç Tarator (203 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Maraş Çorbası (248 kcal)",
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Havuç Salata (192 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Maraş Çorbası (248 kcal)",
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Pirinç Pilavı (343 kcal)",
+    "Havuç Salata (192 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Yayla Çorbası (220 kcal)",
+    "Izgara Köfte (200 kcal)",
+    "Zyt. Brokoli Pilaki (120 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Yayla Çorbası (220 kcal)",
+    "Izgara Köfte (200 kcal)",
+    "Zyt. Brokoli Pilaki (120 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Kavata Dolma (290 kcal)",
+    "Zyt. Brokoli Pilaki (120 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Kavata Dolma (290 kcal)",
+    "Zyt. Brokoli Pilaki (120 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Kıy. Karnabahar (270 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Cacık (191 kcal)"
+   ],
+   "dinner": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Kıy. Karnabahar (270 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Cacık (191 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etsiz Karnabahar (160 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Hanımağa Çorbası (260 kcal)",
+    "Etsiz Karnabahar (160 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Kremalı Mantar Çorbası (154 kcal)",
+    "Tavuk Pirzola (210 kcal)",
+    "Nohut Salata (327 kcal)",
+    "Brownie (420 kcal)"
+   ],
+   "dinner": [
+    "Kremalı Mantar Çorbası (154 kcal)",
+    "Tavuk Pirzola (210 kcal)",
+    "Nohut Salata (327 kcal)",
+    "Brownie (420 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Bezelye (276 kcal)",
+    "Nohut Salata (327 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Bezelye (276 kcal)",
+    "Nohut Salata (327 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Mercimek Çorbası (230 kcal)",
+    "Fırın Patates (574 kcal)",
+    "Mor Dünya Salatası (170 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Mercimek Çorbası (230 kcal)",
+    "Fırın Patates (574 kcal)",
+    "Mor Dünya Salatası (170 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Patates Yemeği (474 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Sebze Çorbası (161 kcal)",
+    "Etli Kuru Fasulye (428 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Ayran (75 kcal)"
+   ],
+   "dinner": [
+    "Sebze Çorbası (161 kcal)",
+    "Etli Kuru Fasulye (428 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Ayran (75 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Sebze Çorbası (161 kcal)",
+    "Etsiz Kuru Fasulye (260 kcal)",
+    "Bulgur Pilavı (293 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tarhana Çorbası (208 kcal)",
+    "Sebzeli Et Kavurma (380 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Tarhana Çorbası (208 kcal)",
+    "Sebzeli Et Kavurma (380 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Mantar Sote (155 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Mantar Sote (155 kcal)",
+    "Buğday Salata (235 kcal)",
+    "Tahin Helvası (425 kcal)",
+    "Meyve (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ]
+  }
+ ]
+}

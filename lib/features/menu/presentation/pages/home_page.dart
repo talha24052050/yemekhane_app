@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
+import '../../data/food_normalizer.dart';
 import '../../data/models/daily_menu_model.dart';
 import '../../logic/menu_cubit.dart';
 import '../../logic/menu_state.dart';
@@ -251,6 +252,9 @@ class _MenuFeedView extends StatelessWidget {
     final campusTitle = isDaytime
         ? '$short Öğle Yemeği'
         : '$short Akşam Yemeği';
+    final kykCity = university.city;
+    final kykHours = Kyk.hasKnownHours(kykCity);
+    final kykTitle = isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği';
 
     return RefreshIndicator(
       onRefresh: () => context.read<MenuCubit>().loadMenus(),
@@ -571,10 +575,12 @@ class _MenuFeedView extends StatelessWidget {
           if (state.sourceFilter != MenuSourceFilter.campus)
             _EditorialMenuCard(
               eyebrow: currentMenu.kykMenu?.isSample == true
-                  ? 'KYK İSTANBUL  •  ÖRNEK VERİ'
-                  : 'KYK İSTANBUL',
-              title: isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
-              subtitle: isDaytime
+                  ? 'KYK ${FoodNormalizer.turkishUpper(kykCity)}  •  ÖRNEK VERİ'
+                  : 'KYK ${FoodNormalizer.turkishUpper(kykCity)}',
+              title: kykTitle,
+              subtitle: !kykHours
+                  ? null
+                  : isDaytime
                   ? ServiceHours.kykBreakfast
                   : ServiceHours.kykDinner,
               accentColor: colors.kykPrimary,
@@ -584,11 +590,11 @@ class _MenuFeedView extends StatelessWidget {
                 state.onlyVegetarian,
               ),
               emptyText: currentMenu.kykMenu == null
-                  ? 'KYK listesi bu gün için henüz girilmedi.'
+                  ? 'KYK $kykCity listesi bu gün için henüz girilmedi.'
                   : 'Bu filtreye uygun yemek bulunmuyor.',
               onCopy: () => _copyMenu(
                 context,
-                isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
+                kykTitle,
                 currentMenu.date,
                 kykMeal?.items ?? const [],
               ),
@@ -596,11 +602,11 @@ class _MenuFeedView extends StatelessWidget {
                   ? null
                   : MealSocialBar(
                       mealKey: MealKey(
-                        'kyk',
+                        Kyk.sourceId(kykCity),
                         currentMenu.date,
                         isDaytime ? 'breakfast' : 'dinner',
                       ),
-                      title: isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
+                      title: kykTitle,
                       accentColor: colors.kykPrimary,
                     ),
             ),
@@ -989,34 +995,39 @@ class _InfoTab extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'KYK Yurt Yemek Saatleri',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: colors.kykPrimary,
+        if (Kyk.hasKnownHours(university.city)) ...[
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'KYK Yurt Yemek Saatleri',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: colors.kykPrimary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                const _TimeRow(label: 'Hafta İçi Sabah', time: '06:00 - 12:00'),
-                const SizedBox(height: 10),
-                const _TimeRow(
-                  label: 'Hafta Sonu Sabah',
-                  time: '06:00 - 12:30',
-                ),
-                const SizedBox(height: 10),
-                const _TimeRow(label: 'Akşam Yemeği', time: '16:00 - 23:00'),
-              ],
+                  const SizedBox(height: 14),
+                  const _TimeRow(
+                    label: 'Hafta İçi Sabah',
+                    time: '06:00 - 12:00',
+                  ),
+                  const SizedBox(height: 10),
+                  const _TimeRow(
+                    label: 'Hafta Sonu Sabah',
+                    time: '06:00 - 12:30',
+                  ),
+                  const SizedBox(height: 10),
+                  const _TimeRow(label: 'Akşam Yemeği', time: '16:00 - 23:00'),
+                ],
+              ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }

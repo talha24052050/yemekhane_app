@@ -16,6 +16,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      # Menü çekicilerinin testleri (internet gerektirmez).
+      - run: python3 -m unittest discover -s tool
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test

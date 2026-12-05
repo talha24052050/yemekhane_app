@@ -1,0 +1,146 @@
+"""tool/sync_menus.py ayrıştırıcılarının testleri (internet gerektirmez).
+
+    python3 -m unittest discover -s tool
+
+Örnek sayfalar tool/fixtures/ altında; gerçek sayfalardan kısaltılarak
+alındı. Bir okul sitesini değiştirince ilgili örnek de güncellenmeli.
+"""
+
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+from datetime import date
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import sync_menus as m  # noqa: E402
+
+FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
+
+
+def fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+class OdtuTest(unittest.TestCase):
+    def test_ogle_aksam_vejetaryen(self):
+        day = m.parse_odtu_day(fixture("odtu.html"))
+        self.assertEqual(day["breakfast"], ["ALBİBER ÇORBA"])
+        self.assertEqual(day["lunch"], ["ALBİBER ÇORBA", "ETLİ TAZE FASULYE", "SU BÖREĞİ", "SÜTLAÇ"])
+        self.assertEqual(day["lunchVegetarian"][1], "TAZE FASULYE")
+        self.assertEqual(day["dinner"][1], "MEKSİKA KÖFTE")
+        self.assertEqual(day["dinnerVegetarian"][1], "KURU FASULYE")
+        # Kafeterya Kafe bölümü alınmaz.
+        self.assertNotIn("KAFE TOST", day["dinner"])
+
+    def test_etsiz_secenek_etli_yemegin_yerine_gecer(self):
+        items = ["KÖZ DOMATES ÇORBA", "YEŞİL MERCİMEK", "ETLİ PİRİNÇ PİLAVI", "KASE YOĞURT"]
+        self.assertEqual(
+            m._with_vegetarian_main(items, "PİRİNÇ PİLAVI"),
+            ["KÖZ DOMATES ÇORBA", "YEŞİL MERCİMEK", "PİRİNÇ PİLAVI", "KASE YOĞURT"],
+        )
+        # Et kelimesi yoksa 2. satır.
+        self.assertEqual(m._with_vegetarian_main(["Ç", "A", "B"], "V"), ["Ç", "V", "B"])
+
+    def test_bos_gun(self):
+        self.assertEqual(m.parse_odtu_day("<html></html>"), {})
+
+
+class HacettepeTest(unittest.TestCase):
+    def test_gunluk_gorunum(self):
+        day = m.parse_hacettepe_day(fixture("hacettepe.html"))
+        self.assertEqual(day["breakfast"], ["Çay", "Kek", "Haşlanmış Yumurta", "Ekmek (50 gr)"])
+        self.assertEqual(day["lunch"][0], "Şehriye Çorbası (218 kcal)")
+        self.assertEqual(len(day["lunch"]), 4)
+        self.assertEqual(day["dinner"][1], "Etli Kuru Fasulye (428 kcal)")
+        self.assertIn("Etsiz Kuru Fasulye (260 kcal)", day["lunchVegetarian"])
+        self.assertEqual(day["dinnerVegetarian"], day["lunchVegetarian"])
+        self.assertIn("Turşu", day["lunchVegetarian"])  # 0 kcal yazılmaz
+        for items in day.values():
+            self.assertFalse(any("HAFTALIK" in i for i in items))
+
+
+class GaziTest(unittest.TestCase):
+    def test_haftalik_tablolar(self):
+        days = m.parse_gazi(fixture("gazi.html"))
+        self.assertEqual(
+            days["2026-12-07"]["lunch"],
+            ["Tarhana Çorbası", "Şehriyeli Güveç", "Nohut Salatası", "Baklava"],
+        )
+        self.assertEqual(days["2026-12-07"]["lunchVegetarian"][1], "Şehriye Pilavı")
+        self.assertIn("2026-12-09", days)  # &Ccedil;arşamba
+        self.assertEqual(days["2026-12-31"]["lunch"][0], "Kafkas Çorbası")
+        self.assertNotIn("2027-01-01", days)  # Tatil
+        self.assertFalse(any("Kalori" in i for d in days.values() for i in d["lunch"]))
+
+
+class BilkentTest(unittest.TestCase):
+    def test_fiks_menu_ve_vegan(self):
+        days = m.parse_bilkent(fixture("bilkent.html"))
+        monday = days["2026-11-30"]
+        self.assertEqual(
+            monday["lunch"],
+            ["Ekşili Anadolu Çorba", "Ispanaklı Tavuk", "Fettucini Arabiatta", "Muzlu Puding"],
+        )
+        self.assertEqual(
+            monday["lunchVegetarian"],
+            ["Ekşili Anadolu Çorba", "Ispanak", "Fettucini Arabiatta", "Muzlu Puding"],
+        )
+        self.assertEqual(monday["dinnerVegetarian"][1], "Bezelye")
+        self.assertFalse(any("SEÇMELİ" in i for i in monday["lunch"] + monday["dinner"]))
+        self.assertEqual(days["2026-12-01"]["lunch"], ["Ezogelin Çorba", "İzmir Köfte"])
+        self.assertNotIn("lunchVegetarian", days["2026-12-01"])
+
+
+class EsoguTest(unittest.TestCase):
+    def test_haftalar_ve_kalori(self):
+        days = m.parse_esogu(fixture("esogu.html"))
+        self.assertEqual(
+            days["2026-11-30"],
+            ["MERCİMEK ÇORBA (164 kcal)", "İÇLİ KÖFTE-FIRIN PATATES (380 kcal)",
+             "ŞEHRİYELİ PİRİNÇ PİLAVI (312 kcal)", "AYRAN (67 kcal)"],
+        )
+        self.assertEqual(days["2026-12-01"][1], "ELBASAN TAVA (475 kcal)")
+        self.assertEqual(days["2026-12-29"], ["YAYLA ÇORBA (163 kcal)"])  # "Karbonhidrat :"
+        # Yıl dönümü haftası; 1 Ocak tatil, hafta sonu boş.
+        self.assertEqual(days["2026-12-31"], ["TAVUKLU ŞEHRİYE ÇORBA (166 kcal)"])
+        self.assertEqual(sorted(days), ["2026-11-30", "2026-12-01", "2026-12-29", "2026-12-31"])
+
+
+class MarmaraTest(unittest.TestCase):
+    def test_alternatif_kalorisiz(self):
+        days = m.parse_marmara(fixture("marmara.html"))
+        self.assertEqual(days["2026-11-30"]["lunch"][2], "Etli Bezelye (Alternatif)")
+        self.assertEqual(len(days["2026-11-30"]["lunchVegetarian"]), 4)
+
+
+class MergeTest(unittest.TestCase):
+    def test_eski_gunler_korunur_ay_ayrilir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old_root, m.ROOT = m.ROOT, pathlib.Path(tmp)
+            try:
+                (m.ROOT / "x").mkdir()
+                (m.ROOT / "x" / "x-2026-12.json").write_text(
+                    json.dumps({"days": [{"date": "2026-12-01", "lunch": ["Eski"]}]}),
+                    encoding="utf-8",
+                )
+                page = {"2026-12-01": {"lunch": ["Yeni"]}, "2026-12-02": {"lunch": ["B"]},
+                        "2027-01-01": {"lunch": ["Ocak"]}}
+                dec = m.merge_with_existing("x", date(2026, 12, 1), page)
+                self.assertEqual([d["date"] for d in dec], ["2026-12-01", "2026-12-02"])
+                self.assertEqual(dec[0]["lunch"], ["Yeni"])
+                jan = m.merge_with_existing("x", date(2027, 1, 1), page)
+                self.assertEqual(jan, [{"date": "2027-01-01", "lunch": ["Ocak"]}])
+            finally:
+                m.ROOT = old_root
+
+
+class SourcesTest(unittest.TestCase):
+    def test_her_okulun_cekicisi_var(self):
+        for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu"]:
+            self.assertIn(uni, m.SOURCES)
+
+
+if __name__ == "__main__":
+    unittest.main()

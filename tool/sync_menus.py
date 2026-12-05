@@ -20,7 +20,9 @@ dosyaya dokunmaz. Dosya değişmediyse yeniden yazmaz, böylece boş commit olma
     sınıflandırma ve düzeltme uygulamada (FoodNormalizer) yapılır.
 
 MSGSÜ ve KYK burada yok: ikisi de PDF yayınlıyor, elle CSV'ye çevrilip
-data/msgsu/ ve data/kyk/ klasörlerine konuyor.
+data/msgsu/ ve data/kyk*/ klasörlerine konuyor.
+
+Ayrıştırıcıların testleri: python3 -m unittest discover -s tool
 """
 
 import calendar
@@ -343,6 +345,331 @@ def merge_with_existing(uni, month, page_days):
 def fetch_marmara(month):
     return merge_with_existing("marmara", month, marmara_page_days())
 
+# ==========================================================================
+# ANKARA
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# ODTÜ: gün başına bir HTML sayfası (Drupal, ?date_filter[value][date]=GG/AA/YYYY).
+# "Öğle Yemeği" ve "Akşam Yemeği" başlıkları altında <h2><a>YEMEK</a></h2>,
+# her öğünün sonunda "Vejetaryen: X" (ana yemeğin etsiz karşılığı).
+# Kahvaltı alanında sadece kahvaltı çorbası yazıyor. Sayfanın altındaki
+# "Kafeterya Kafe" ve "Faculty Club" bölümleri alınmaz.
+# --------------------------------------------------------------------------
+ODTU_URL = "https://kafeterya.metu.edu.tr/?date_filter%5Bvalue%5D%5Bdate%5D={d:%d}%2F{d:%m}%2F{d:%Y}"
+
+
+MEAT_WORDS = ("etli", "et ", "köfte", "tavuk", "piliç", "kıyma", "kebap", "kavurma",
+              "dana", "kuzu", "hindi", "balık", "sucuk", "döner", "schnitzel", "şinitzel")
+
+
+def _tr_lower_basic(text):
+    return text.replace("I", "ı").replace("İ", "i").lower()
+
+
+def _with_vegetarian_main(items, veg):
+    """Etli yemeği etsiz karşılığıyla değiştirir:
+    [çorba, etli ana, pilav, tatlı] → [çorba, etsiz ana, pilav, tatlı].
+    Etli yemek çorbadan sonraki ilk et içeren satırdır; bulunamazsa 2. satır."""
+    if not veg:
+        return None
+    if len(items) < 2:
+        return [veg]
+    index = next(
+        (i for i, item in enumerate(items[1:], 1)
+         if any(w in _tr_lower_basic(item) + " " for w in MEAT_WORDS)),
+        1,
+    )
+    return [*items[:index], veg, *items[index + 1:]]
+
+
+def parse_odtu_day(page):
+    start = page.find("attachment attachment-before")
+    end = page.find("kafeterya-kafe", start)
+    if start < 0 or end < 0:
+        return {}
+    block = page[start:end]
+    entry = {}
+    breakfast = [
+        clean(x)
+        for k in re.findall(r'class="kahvalti">(.*?)</div>', block, re.S)
+        for x in re.split(r"<br\s*/?>|\n", k)
+        if clean(x)
+    ]
+    if breakfast:
+        entry["breakfast"] = breakfast
+    lunch_at = block.find("Öğle Yemeği</h3>")
+    dinner_at = block.find("Akşam Yemeği</h3>")
+    for key, a, b in (
+        ("lunch", lunch_at, dinner_at if dinner_at > lunch_at else len(block)),
+        ("dinner", dinner_at, len(block)),
+    ):
+        if a < 0:
+            continue
+        part = block[a:b]
+        items = [clean(x) for x in re.findall(r"<h2><a[^>]*>(.*?)</a></h2>", part, re.S) if clean(x)]
+        if not items:
+            continue
+        entry[key] = items
+        veg = re.search(r'class="vejeteryan">\s*Vejetaryen:\s*(.*?)</div>', part, re.S)
+        veg_items = _with_vegetarian_main(items, clean(veg.group(1)) if veg else None)
+        if veg_items:
+            entry[key + "Vegetarian"] = veg_items
+    return entry
+
+
+def fetch_odtu_day(day):
+    page = http_get(ODTU_URL.format(d=day))
+    time.sleep(POLITE_DELAY)
+    return parse_odtu_day(page)
+
+
+def fetch_odtu(month):
+    return fetch_day_by_day("odtu", month, fetch_odtu_day)
+
+
+# --------------------------------------------------------------------------
+# Hacettepe: Beslenme Bilgi Sistemi, gün başına bir sayfa
+# (?date=YYYY-MM-DD&location_id=1). Sayfada id="sabah|ogle|aksam|vegan"
+# bölümleri, her birinde günlük/haftalık/aylık görünüm; sadece günlük
+# görünüm okunur. Yemekler <div class="menu-card" data-title=".." data-cal="..">,
+# kahvaltı <ul class="kahvalti-items"><li>..</li>. Beytepe ve Sıhhiye aynı
+# menüyü veriyor (location_id 1 ve 2), Beytepe'ninki alınır.
+# --------------------------------------------------------------------------
+HACETTEPE_URL = "https://beslenme.hacettepe.edu.tr/?date={d:%Y-%m-%d}&location_id=1"
+HACETTEPE_SECTIONS = {
+    "sabah": "breakfast",
+    "ogle": "lunch",
+    "aksam": "dinner",
+    "vegan": "lunchVegetarian",
+}
+
+
+def _daily_view(page, section_id):
+    start = page.find(f'id="{section_id}"')
+    if start < 0:
+        return ""
+    daily = page.find("daily-view", start)
+    weekly = page.find("weekly-view", daily)
+    return page[daily:weekly] if daily >= 0 and weekly > daily else ""
+
+
+def parse_hacettepe_day(page):
+    entry = {}
+    for section, key in HACETTEPE_SECTIONS.items():
+        part = _daily_view(page, section)
+        items = []
+        for tag in re.findall(r'<div class="menu-card"[^>]*>', part, re.S):
+            title = re.search(r'data-title="([^"]*)"', tag)
+            cal = re.search(r'data-cal="(\d+)"', tag)
+            name = clean(title.group(1)) if title else ""
+            if name:
+                items.append(f"{name} ({cal.group(1)} kcal)" if cal and cal.group(1) != "0" else name)
+        if not items:
+            items = [clean(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", part, re.S) if clean(x)]
+        if items:
+            entry[key] = items
+    # Tek vegan menü var; akşam da servis ediliyorsa akşamın alternatifi sayılır.
+    if "lunchVegetarian" in entry and "dinner" in entry:
+        entry["dinnerVegetarian"] = entry["lunchVegetarian"]
+    if "lunchVegetarian" in entry and "lunch" not in entry and "dinner" not in entry:
+        del entry["lunchVegetarian"]
+    return entry
+
+
+def fetch_hacettepe_day(day):
+    page = http_get(HACETTEPE_URL.format(d=day))
+    time.sleep(POLITE_DELAY)
+    return parse_hacettepe_day(page)
+
+
+def fetch_hacettepe(month):
+    return fetch_day_by_day("hacettepe", month, fetch_hacettepe_day)
+
+
+# --------------------------------------------------------------------------
+# Gazi: tek sayfada birkaç haftalık tablo (sadece öğle). Her hafta: tarih
+# satırı ("7 Aralık 2026 Pazartesi" × 5), sonra çorba, ana yemek,
+# "*Etsiz …" (vejetaryen ana yemek), yardımcı yemek, tatlı ve "Kalori:" satırı.
+# --------------------------------------------------------------------------
+GAZI_URL = "https://mediko.gazi.edu.tr/view/page/20412/yemek-listesi"
+TR_MONTHS = {
+    "ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6,
+    "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12,
+}
+
+
+def _tr_lower(s):
+    return s.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _gazi_date(cell):
+    m = re.match(r"(\d{1,2})\s+(\S+)\s+(\d{4})", cell)
+    month = TR_MONTHS.get(_tr_lower(m.group(2))) if m else None
+    return date(int(m.group(3)), month, int(m.group(1))).isoformat() if month else None
+
+
+def parse_gazi(page):
+    days = {}
+    columns = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
+        cells = [clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
+        if not cells:
+            continue
+        dates = [_gazi_date(c) for c in cells]
+        if any(dates):
+            columns = dates
+            continue
+        if not columns or any(c.lower().startswith("kalori") for c in cells if c):
+            continue
+        for day, cell in zip(columns, cells):
+            if not day or not cell or _tr_lower(cell) == "tatil":
+                continue
+            entry = days.setdefault(day, {"lunch": [], "veg": []})
+            if cell.startswith("*"):
+                entry["veg"].append(cell.lstrip("* ").strip())
+            else:
+                entry["lunch"].append(cell)
+    result = {}
+    for day, entry in days.items():
+        if not entry["lunch"]:
+            continue
+        result[day] = {"lunch": entry["lunch"]}
+        veg = _with_vegetarian_main(entry["lunch"], entry["veg"][0] if entry["veg"] else None)
+        if veg:
+            result[day]["lunchVegetarian"] = veg
+    return result
+
+
+@functools.lru_cache(maxsize=1)
+def gazi_page_days():
+    return parse_gazi(http_get(GAZI_URL))
+
+
+def fetch_gazi(month):
+    return merge_with_existing("gazi", month, gazi_page_days())
+
+
+# --------------------------------------------------------------------------
+# Bilkent: haftalık sayfa (bugünün haftası + ertesi pazartesi). Her gün
+# id="day-YYYY-MM-DD-tab-pane"; içinde "Tabildot Fiks Menü - Öğlen/Akşam"
+# kartları. Yemekler <div class="meal-item…">, vegan seçenek
+# <div class="meal-item-vegan…"> (ana yemeğin yerine seçilebilir).
+# "Seçmeli Menü" alınmaz.
+# --------------------------------------------------------------------------
+BILKENT_URL = "https://bais.bilkent.edu.tr/menu/"
+BILKENT_CARDS = (("öğlen", "lunch"), ("akşam", "dinner"), ("kahvaltı", "breakfast"))
+
+
+def parse_bilkent(page):
+    days = {}
+    panes = re.split(r'id="day-(\d{4}-\d{2}-\d{2})-tab-pane"', page)
+    for day, pane in zip(panes[1::2], panes[2::2]):
+        entry = {}
+        for card in re.split(r"<h5", pane)[1:]:
+            title = _tr_lower(clean(card[: card.find("</h5>")].split(">", 1)[-1]))
+            key = next((k for word, k in BILKENT_CARDS if word in title), None)
+            if key is None or "seçmeli" in title:
+                continue
+            regular, vegan = [], []
+            for kind, body in re.findall(
+                r'<div class="(meal-item(?:-vegan)?)\b[^"]*">.*?<div class="fw-bold text-dark[^"]*">(.*?)</div>',
+                card,
+                re.S,
+            ):
+                name = clean(re.sub(r'<span class="badge[^"]*">.*?</span>', "", body, flags=re.S))
+                if not name:
+                    continue
+                (vegan if kind.endswith("vegan") else regular).append(name)
+            if not regular:
+                continue
+            entry[key] = regular
+            veg = _with_vegetarian_main(regular, vegan[0] if vegan else None)
+            if veg and key != "breakfast":
+                entry[key + "Vegetarian"] = veg
+        if entry:
+            days[day] = entry
+    return days
+
+
+@functools.lru_cache(maxsize=1)
+def bilkent_page_days():
+    return parse_bilkent(http_get(BILKENT_URL))
+
+
+def fetch_bilkent(month):
+    return merge_with_existing("bilkent", month, bilkent_page_days())
+
+
+# ==========================================================================
+# ESKİŞEHİR
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# Eskişehir Osmangazi: /Menu/1 standart (öğle ve akşam aynı), /Menu/2
+# vejetaryen (öğle). Haftalar <div class="row yemek-menu-satir"
+# id="YYYYMMDD-YYYYMMDD">, günler "yemek-menu-col" panelleri; yemek adının
+# yanında "Karbonhidrat: 15 gr" notu ve ayrı "164 kcal" etiketi var.
+# --------------------------------------------------------------------------
+ESOGU_URL = "https://yemekhane.ogu.edu.tr/Menu/{}"
+
+
+def parse_esogu(page):
+    days = {}
+    weeks = re.split(r'class="row\s+yemek-menu-satir"\s+id="(\d{8})-\d{8}"', page)
+    for start, week in zip(weeks[1::2], weeks[2::2]):
+        monday = datetime.strptime(start, "%Y%m%d").date()
+        week_days = [monday + timedelta(days=i) for i in range(7)]
+        for col in re.split(r'class="col-md-\d[^"]*\byemek-menu-col"', week)[1:]:
+            num = re.search(r'yemek-menu-tarih">\s*(\d{1,2})', col)
+            if not num:
+                continue
+            day = next((d for d in week_days if d.day == int(num.group(1))), None)
+            if day is None:
+                continue
+            items = []
+            for li in re.findall(r"<li[^>]*>(.*?)</li>", col, re.S):
+                name = re.search(r'yemek-menu-yemek">(.*?)</span>', li, re.S)
+                if not name:
+                    continue
+                text = re.sub(r"\s*Karbonhidrat\s*:.*$", "", clean(name.group(1)), flags=re.I).strip()
+                kcal = re.search(r'yemek-menu-kalori">\s*(\d+)', li)
+                if text:
+                    items.append(f"{text} ({kcal.group(1)} kcal)" if kcal else text)
+            if items:
+                days[day.isoformat()] = items
+    return days
+
+
+@functools.lru_cache(maxsize=1)
+def esogu_page_days():
+    standard = parse_esogu(http_get(ESOGU_URL.format(1)))
+    time.sleep(POLITE_DELAY)
+    vegetarian = parse_esogu(http_get(ESOGU_URL.format(2)))
+    days = {}
+    for day, items in standard.items():
+        days[day] = {"lunch": items, "dinner": items}
+        if day in vegetarian:
+            # Vejetaryen menü de öğle ve akşam aynı.
+            days[day]["lunchVegetarian"] = vegetarian[day]
+            days[day]["dinnerVegetarian"] = vegetarian[day]
+    return days
+
+
+def fetch_esogu(month):
+    return merge_with_existing("esogu", month, esogu_page_days())
+
+
+# Bazı GitHub sunucularından erişilemeyen (zaman aşımı veren) siteler. Ağ
+# hatasında iş kırmızı olmaz, ay dosyası eksik değilse; menüyü ay başında
+# toptan yayınladıkları için arada bir başarılı çalışma yeter.
+SOMETIMES_UNREACHABLE = {"odtu"}
+
+
+def is_network_error(error):
+    return isinstance(error, (urllib.error.URLError, ConnectionError, TimeoutError))
+
+
 SOURCES = {
     "ytu": (fetch_ytu, "sks.yildiz.edu.tr"),
     "iu": (fetch_iu, "sks.istanbul.edu.tr"),
@@ -350,6 +677,11 @@ SOURCES = {
     "gsu": (fetch_gsu, "sks.gsu.edu.tr"),
     "itu": (fetch_itu, "bidb.itu.edu.tr"),
     "marmara": (fetch_marmara, "sks.marmara.edu.tr"),
+    "odtu": (fetch_odtu, "kafeterya.metu.edu.tr"),
+    "hacettepe": (fetch_hacettepe, "beslenme.hacettepe.edu.tr"),
+    "gazi": (fetch_gazi, "mediko.gazi.edu.tr"),
+    "bilkent": (fetch_bilkent, "bais.bilkent.edu.tr"),
+    "esogu": (fetch_esogu, "yemekhane.ogu.edu.tr"),
 }
 
 
@@ -393,6 +725,13 @@ def main(argv):
             try:
                 print(f"{label}: {sync(uni, month)}", flush=True)
             except Exception as error:  # bir kaynak bozulsa da diğerleri devam etsin
+                if uni in SOMETIMES_UNREACHABLE and is_network_error(error):
+                    # Bu çalışmada ulaşılamadı; ay dosyası zaten varsa sorun değil,
+                    # bir sonraki çalışma günceller. Diğer ayı denemeye gerek yok.
+                    has_file = (ROOT / uni / f"{uni}-{month:%Y-%m}.json").exists()
+                    print(f"{label}: ulaşılamadı ({error})", flush=True)
+                    failed = failed or (not has_file and month.month == datetime.now(ISTANBUL).month)
+                    break
                 print(f"{label}: HATA {error}", flush=True)
                 failed = True
     return 1 if failed else 0

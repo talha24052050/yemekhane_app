@@ -1,13 +1,18 @@
 # Kampüs Sofra
 
-İstanbul'daki üniversite yemekhaneleri ile KYK İstanbul yurt menülerini tek
+Üniversite yemekhaneleri ile aynı ildeki KYK yurt menülerini tek
 ekranda gösteren Flutter uygulaması. Android, iOS ve web'de aynı kodla çalışır.
 
 İlk açılışta il ve üniversite sorulur (sonradan üstteki 🎓 düğmesiyle
 değiştirilir). "Konumumla bul" ili ve en yakın kampüsün üniversitesini
 otomatik seçer; konum izni sadece bu düğmeye basılınca istenir, konum
-cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanbul
-Üniversitesi, İTÜ, Marmara, MSGSÜ**. İstanbul dışı iller "ileride eklenecek" olarak görünür.
+cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an desteklenenler:
+
+- **İstanbul:** YTÜ, Boğaziçi, Galatasaray, İstanbul Üniversitesi, İTÜ, Marmara, MSGSÜ
+- **Ankara:** ODTÜ, Hacettepe, Gazi, Bilkent
+- **Eskişehir:** ESOGÜ
+
+Diğer iller "ileride eklenecek" olarak görünür.
 
 > Resmi bir uygulama değildir. Menüler üniversitelerin kendi sitelerinden alınır.
 
@@ -23,7 +28,7 @@ cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an de
 ```
 Üniversite siteleri ──(GitHub Actions, günde 2 kez)──► data/<üni>/<üni>-YYYY-MM.json ─┐
                                                                                      ├─► Uygulama
-KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────► data/kyk/…csv, data/msgsu/…csv ─┘
+KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────► data/kyk*/…csv, data/msgsu/…csv ┘
 ```
 
 | Üniversite | Kaynak | Nasıl çekiliyor |
@@ -35,6 +40,14 @@ KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────
 | İTÜ | `bidb.itu.edu.tr/.../yemek-menu.aspx` | Gün + öğün başına HTML sayfası |
 | Marmara | `sks.marmara.edu.tr/yemek` | Haftalık HTML sayfası (hafta içi öğle, vejetaryen menü, kaloriler); geçmiş günler dosyada korunur |
 | MSGSÜ | Aylık PDF | Elle CSV'ye çevrilir (site otomatik istekleri engelliyor) |
+| ODTÜ | `kafeterya.metu.edu.tr` | Gün başına HTML sayfası (öğle, akşam, vejetaryen ana yemek) |
+| Hacettepe | `beslenme.hacettepe.edu.tr` | Gün başına HTML sayfası (kahvaltı, öğle, akşam, vegan, kaloriler) |
+| Gazi | `mediko.gazi.edu.tr/.../yemek-listesi` | Birkaç haftalık HTML tablosu (hafta içi öğle; `*` işaretli yemek vejetaryen seçenek) |
+| Bilkent | `bais.bilkent.edu.tr/menu` | Haftalık HTML sayfası (fiks öğle ve akşam, vegan seçenek); geçmiş günler dosyada korunur |
+| ESOGÜ | `yemekhane.ogu.edu.tr/Menu` | Haftalık HTML sayfaları (standart ve vejetaryen menü, kaloriler) |
+
+Eklenemeyenler: **Ankara Üniversitesi** menüyü sadece resim olarak yayınlıyor;
+**Anadolu** ve **ESTÜ**'nün menüsü giriş yapmadan görünmüyor.
 
 Uygulama üniversite sitelerine **doğrudan gitmez**: çoğu tarayıcıdan gelen
 isteklere izin vermediği (CORS) için web sürümü çalışmazdı. `tool/sync_menus.py`
@@ -44,7 +57,9 @@ yoksa o gösterilir.
 
 Yeni üniversite eklemek: `tool/sync_menus.py`'ye bir `fetch_<id>` fonksiyonu,
 `SOURCES`'a bir satır, `lib/features/university/university.dart`'a bir
-`University` girişi. Başka ildeki bir okul eklenince o il listede otomatik açılır.
+`University` girişi, `tool/fixtures/`'a örnek sayfa ve `tool/test_sync_menus.py`'ye
+test (`python3 -m unittest discover -s tool`). Başka ildeki bir okul eklenince o
+il listede otomatik açılır.
 
 ## Çalıştırma
 
@@ -81,8 +96,9 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 
 ## Her ay yapılacak iş: KYK ve MSGSÜ menülerini girmek
 
-1. Yeni ayın listesini CSV olarak gir: KYK için `data/kyk/kyk-YYYY-MM.csv`,
-   MSGSÜ için `data/msgsu/msgsu-YYYY-MM.csv`.
+1. Yeni ayın listesini CSV olarak gir: KYK İstanbul için `data/kyk/kyk-YYYY-MM.csv`,
+   diğer illerin KYK'sı için `data/kyk<il>/kyk<il>-YYYY-MM.csv` (Türkçe harfsiz:
+   `kykankara`, `kykeskisehir`), MSGSÜ için `data/msgsu/msgsu-YYYY-MM.csv`.
    ```
    tarih,ogun,yemek,kcal
    2026-12-01,kahvalti,Haşlanmış Yumurta,80
@@ -97,8 +113,8 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 3. `main`'e push et. Uygulama bir sonraki açılışta yeni menüyü gösterir;
    yeni sürüm yayınlamaya gerek yok.
 
-> **Şu an:** MSGSÜ'nün Aralık listesi henüz girilmedi; uygulama MSGSÜ kartında
-> "henüz girilmedi" yazar.
+> **Şu an:** MSGSÜ'nün ve KYK Ankara/Eskişehir'in Aralık listesi henüz
+> girilmedi; uygulama o kartlarda "henüz girilmedi" yazar.
 
 ## Otomatik işler (`.github/workflows/`)
 
@@ -188,7 +204,8 @@ geldiğini bilmez.
   eşleştirmeyle tahmin edilir (`food_normalizer.dart`). Yanlış etiket görürsen
   oradaki listelere kelime ekle ve `test/menu_parsers_test.dart`'a bir test yaz.
 - YTÜ menüyü gün gün yayınlıyor; ileri tarihlerde "henüz yayınlamadı" yazması normal.
-- Servis saatleri şimdilik sadece YTÜ için var; diğer okullarınki
+- KYK servis saatleri sadece İstanbul için biliniyor; diğer illerde gösterilmez.
+- Servis saatleri şimdilik sadece YTÜ, Hacettepe ve Bilkent için var; diğer okullarınki
   `university.dart`'a eklenince "Saatler" sekmesinde görünür.
 - Bir okul sitesini değiştirirse o okulun çekicisi bozulur; Actions işi kırmızı
   olur ama diğer okulların verisi yine güncellenir.

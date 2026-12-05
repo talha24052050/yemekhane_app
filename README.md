@@ -11,6 +11,9 @@ cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an de
 - **İstanbul:** YTÜ, Boğaziçi, Galatasaray, İstanbul Üniversitesi, İTÜ, Marmara, MSGSÜ
 - **Ankara:** ODTÜ, Hacettepe, Gazi, Bilkent
 - **Eskişehir:** ESOGÜ
+- **İzmir:** Ege
+- **Bursa:** Bursa Uludağ
+- **Sakarya:** Sakarya Üniversitesi
 
 Diğer iller "ileride eklenecek" olarak görünür.
 
@@ -45,9 +48,15 @@ KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────
 | Gazi | `mediko.gazi.edu.tr/.../yemek-listesi` | Birkaç haftalık HTML tablosu (hafta içi öğle; `*` işaretli yemek vejetaryen seçenek) |
 | Bilkent | `bais.bilkent.edu.tr/menu` | Haftalık HTML sayfası (fiks öğle ve akşam, vegan seçenek); geçmiş günler dosyada korunur |
 | ESOGÜ | `yemekhane.ogu.edu.tr/Menu` | Haftalık HTML sayfaları (standart ve vejetaryen menü, kaloriler) |
+| Ege | `sksdb.ege.edu.tr/tr-8417/aylik_yemek_menuleri.html` | Aylık Word (.docx) dosyaları (öğle, akşam, vejetaryen); kahvaltı eski .doc olduğu için yok |
+| Bursa Uludağ | `uludag.edu.tr/yemek` | Aylık HTML sekmesi (kahvaltı, öğle, akşam, vejetaryen); geçmiş günler dosyada korunur |
+| Sakarya | `menu.sabis.sakarya.edu.tr/Home/GetirGunlukMenu` | Gün başına HTML (öğle, kaloriler; "etsiz" satırından vejetaryen seçenek) |
 
 Eklenemeyenler: **Ankara Üniversitesi** menüyü sadece resim olarak yayınlıyor;
 **Anadolu** ve **ESTÜ**'nün menüsü giriş yapmadan görünmüyor.
+**DEÜ** (İzmir) ve **Akdeniz** (Antalya) menüyü resim olarak yayınlıyor;
+**Selçuk** (Konya) giriş istiyor. Kocaeli, Necmettin Erbakan, KTÜN, İYTE,
+İKÇÜ ve Bursa Teknik'in otomatik okunabilir bir menüsü henüz bulunamadı.
 
 Uygulama üniversite sitelerine **doğrudan gitmez**: çoğu tarayıcıdan gelen
 isteklere izin vermediği (CORS) için web sürümü çalışmazdı. `tool/sync_menus.py`
@@ -113,7 +122,12 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 3. `main`'e push et. Uygulama bir sonraki açılışta yeni menüyü gösterir;
    yeni sürüm yayınlamaya gerek yok.
 
-> **Şu an:** MSGSÜ'nün Aralık listesi henüz girilmedi; uygulama o kartta
+İl il KYK listesi CSV'leri (`ankara_kyk_aralik_2026_yemek_listesi.csv` gibi)
+tek komutla çevrilir: `python3 tool/kyk_csv_import.py ~/Downloads/*_kyk_*.csv`.
+Sadece uygulamada üniversitesi olan illerin güncel ayı eklenir.
+
+> **Şu an:** MSGSÜ'nün Aralık listesi ve KYK İzmir/Sakarya'nın Aralık listesi
+> henüz girilmedi (Bursa'da sadece 1-5 Aralık var); uygulama o günlerde
 > "henüz girilmedi" yazar.
 
 ## Otomatik işler (`.github/workflows/`)

@@ -136,9 +136,70 @@ class MergeTest(unittest.TestCase):
                 m.ROOT = old_root
 
 
+class EgeTest(unittest.TestCase):
+    def test_bag_lantilar_vegan_ve_glutensiz_haric(self):
+        links = m.ege_links(fixture("ege.html"), date(2026, 12, 1))
+        self.assertEqual(set(links), {"lunch", "dinner", "lunchVegetarian", "dinnerVegetarian"})
+        self.assertTrue(links["lunch"].endswith("/aralikogle.docx"))
+        self.assertTrue(links["dinnerVegetarian"].endswith("/aksamvej.docx"))
+        self.assertEqual(m.ege_links(fixture("ege.html"), date(2027, 1, 1)), {})
+
+    def test_word_tablosu(self):
+        data = (FIXTURES / "ege-ogle.docx").read_bytes()
+        days = m.parse_ege_docx(data, date(2026, 12, 1))
+        self.assertEqual(len(days), 31)
+        self.assertEqual(days["2026-12-01"], ["MERCİMEK ÇORBASI", "İZMİR KÖFTE", "FES. SOS. MAKARNA", "MEYVE"])
+        # Kalori satırı yemek sayılmaz; başka yılın dosyası okunmaz.
+        self.assertFalse(any("CAL" in i for d in days.values() for i in d))
+        self.assertEqual(m.parse_ege_docx(data, date(2027, 12, 1)), {})
+
+
+class UludagTest(unittest.TestCase):
+    def test_aylik_sekmeler(self):
+        days = m.parse_uludag(fixture("uludag.html"))
+        day = days["2026-12-03"]
+        self.assertEqual(day["lunch"][0], "Patlıcan Musakka")
+        self.assertEqual(day["dinner"][0], "Galetalı Tavuk")
+        self.assertIn("Sebzeli Nohut", day["lunchVegetarian"])
+        self.assertIn("Zeytinyağlı Bezelye", day["dinnerVegetarian"])
+        self.assertEqual(day["breakfast"][0], "Zeytinli Poğaça")
+        # Alerjen kodları atılır; personel menüsü alınmaz.
+        self.assertFalse(any("(" in i for d in days.values() for m_ in d.values() for i in m_))
+        self.assertEqual(set(day), {"breakfast", "lunch", "dinner", "lunchVegetarian", "dinnerVegetarian"})
+
+
+class SakaryaTest(unittest.TestCase):
+    def test_genel_menu_ve_etsiz_secenek(self):
+        day = m.parse_sakarya_day(fixture("sakarya.html"))
+        self.assertEqual(day["lunch"][0], "Tarhana Ç. (160 kcal)")
+        self.assertNotIn("ETSİZ BEZELYE YEMEĞİ", day["lunch"])
+        # Etsiz satır, ortak kelimesi olan etli yemeğin yerine geçer; diyet menü alınmaz.
+        self.assertEqual(day["lunchVegetarian"][2], "ETSİZ BEZELYE YEMEĞİ")
+        self.assertEqual(day["lunchVegetarian"][1], "Gar. Tavuk Döner (172 kcal)")
+        self.assertNotIn("Yayla Çorba (114 kcal)", day["lunch"])
+
+    def test_bos_gun(self):
+        self.assertEqual(m.parse_sakarya_day("<div></div>"), {})
+
+
+class KykImportTest(unittest.TestCase):
+    def test_secenekler_ve_il_adi(self):
+        import kyk_csv_import as k
+        self.assertEqual(k.split_options("Mercimek Çorbası/Kremalı Mantar Çorba"),
+                         "Mercimek Çorbası / Kremalı Mantar Çorba")
+        self.assertEqual(k.split_options("Siyah/Yeşil Zeytin"), "Siyah/Yeşil Zeytin")
+        self.assertEqual(k.split_options("Brokoli/Çoban Salata"), "Brokoli / Çoban Salata")
+        self.assertEqual(k.split_options("Ayran/Meyve Suyu"), "Ayran / Meyve Suyu")
+        self.assertEqual(k.split_options("Menemen(Yumurtasız)"), "Menemen (Yumurtasız)")
+        self.assertEqual(k.slug("Eskişehir"), "eskisehir")
+        self.assertEqual(k.slug("İzmir"), "izmir")
+        self.assertEqual(k.slug("Kahramanmaraş"), "kahramanmaras")
+
+
 class SourcesTest(unittest.TestCase):
     def test_her_okulun_cekicisi_var(self):
-        for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu"]:
+        for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu",
+                    "ege", "uludag", "sakarya"]:
             self.assertIn(uni, m.SOURCES)
 
 

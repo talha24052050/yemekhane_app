@@ -660,6 +660,221 @@ def fetch_esogu(month):
     return merge_with_existing("esogu", month, esogu_page_days())
 
 
+# ==========================================================================
+# İZMİR
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# Ege: aylık Word (.docx) dosyaları. Sayfadaki bağlantılar "Aralık Ayı Öğle
+# Yemeği Menüsü" gibi; dosya adları düzensiz olduğundan bağlantı metninden
+# bulunur. Belgede tek tablo var: her hücre "01\nÇORBA\nYEMEK...\nCAL: 1500 kcal".
+# Kahvaltı eski .doc biçiminde, okunmuyor.
+# --------------------------------------------------------------------------
+EGE_URL = "https://sksdb.ege.edu.tr/tr-8417/aylik_yemek_menuleri.html"
+EGE_MENUS = (
+    ("vejeteryan öğle", "lunchVegetarian"),
+    ("vejeteryan akşam", "dinnerVegetarian"),
+    ("öğle yemeği", "lunch"),
+    ("akşam yemeği", "dinner"),
+)
+TR_MONTH_NAMES = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran",
+                  "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
+
+
+def http_get_bytes(url, attempts=3):
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt == attempts:
+                raise
+            time.sleep(2 * attempt)
+
+
+def ege_links(page, month):
+    """{"lunch": url, ...}: o ayın bağlantıları (vegan ve glutensiz alınmaz)."""
+    name = TR_MONTH_NAMES[month.month - 1]
+    links = {}
+    for href, text in re.findall(r'<a[^>]+href="([^"]+\.docx)"[^>]*>(.*?)</a>', page, re.S):
+        title = _tr_lower(clean(text))
+        if not title.startswith(f"{name} ay") or "vegan" in title or "glutensiz" in title:
+            continue
+        for key, meal in EGE_MENUS:
+            if key in title and meal not in links:
+                links[meal] = urllib.parse.urljoin(EGE_URL, html.unescape(href))
+                break
+    return links
+
+
+def parse_ege_docx(data, month):
+    """Word tablosundaki günler: {"2026-12-01": [...]}. Belgenin başlığındaki yıl
+    istenen aya uymuyorsa (geçen yılın dosyası) boş döner."""
+    import io
+    import zipfile
+
+    xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode("utf-8")
+    text_of = lambda frag: html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", frag)))
+    title = " ".join(text_of(p) for p in re.findall(r"<w:p[ >].*?</w:p>", xml.split("<w:tbl>")[0], re.S))
+    year = re.search(r"(20\d\d)", title)
+    if year and int(year.group(1)) != month.year:
+        return {}
+    days = {}
+    for cell in re.findall(r"<w:tc>.*?</w:tc>", xml, re.S):
+        lines = [text_of(p).strip() for p in re.findall(r"<w:p[ >].*?</w:p>", cell, re.S)]
+        lines = [l for l in lines if l]
+        if not lines or not re.fullmatch(r"\d{1,2}", lines[0]):
+            continue
+        items = [re.sub(r"\s+", " ", l) for l in lines[1:] if not re.match(r"CAL\s*:", l, re.I)]
+        try:
+            day = date(month.year, month.month, int(lines[0]))
+        except ValueError:
+            continue
+        if items:
+            days[day.isoformat()] = items
+    return days
+
+
+def fetch_ege(month):
+    links = ege_links(http_get(EGE_URL), month)
+    if "lunch" not in links:
+        return None
+    days = {}
+    for meal, url in links.items():
+        time.sleep(POLITE_DELAY)
+        for day, items in parse_ege_docx(http_get_bytes(url), month).items():
+            days.setdefault(day, {})[meal] = items
+    return [{"date": d, **days[d]} for d in sorted(days)]
+
+
+# ==========================================================================
+# BURSA
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# Bursa Uludağ: tek sayfada günlük/haftalık/aylık sekmeler. Aylık sekmede
+# Öğrenci (öğle + akşam), Vejetaryen (öğle + akşam), Personel ve Kahvaltı
+# bölümleri; her gün bir kart: <small>1.12.2026</small> ... <p>Yemek (1,4)</p>.
+# Parantezdeki sayılar alerjen kodları, atılır.
+# --------------------------------------------------------------------------
+ULUDAG_URL = "https://uludag.edu.tr/yemek"
+
+
+def _uludag_cards(section):
+    days = {}
+    for card in re.split(r'<div class="card h-100">', section)[1:]:
+        when = re.search(r"<small>\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*</small>", card)
+        if not when:
+            continue
+        d, mo, y = (int(x) for x in when.groups())
+        items = []
+        for p in re.findall(r"<p>(.*?)</p>", card, re.S):
+            text = re.sub(r"\(\s*[\d,\s]+\)\s*$", "", clean(p)).strip()
+            if text:
+                items.append(text)
+        if items:
+            days[date(y, mo, d).isoformat()] = items
+    return days
+
+
+def _uludag_region(page, name):
+    match = re.search(rf"#region[^>]*{name} aylık(.*?)#endregion", page, re.S | re.I)
+    return match.group(1) if match else ""
+
+
+def parse_uludag(page):
+    days = {}
+
+    def put(meal, found):
+        for day, items in found.items():
+            days.setdefault(day, {})[meal] = items
+
+    for region, (lunch, dinner) in (("ÖĞRENCİ", ("lunch", "dinner")),
+                                    ("VEJETARYEN", ("lunchVegetarian", "dinnerVegetarian"))):
+        body = _uludag_region(page, region)
+        lunch_part, _, dinner_part = body.partition(">Akşam Yemeği<")
+        put(lunch, _uludag_cards(lunch_part))
+        put(dinner, _uludag_cards(dinner_part))
+    put("breakfast", _uludag_cards(_uludag_region(page, "Kahvaltı Menüsü")))
+    return days
+
+
+@functools.lru_cache(maxsize=1)
+def uludag_page_days():
+    return parse_uludag(http_get(ULUDAG_URL))
+
+
+def fetch_uludag(month):
+    return merge_with_existing("uludag", month, uludag_page_days())
+
+
+# ==========================================================================
+# SAKARYA
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# Sakarya: gün başına POST /Home/GetirGunlukMenu (year, month, day). Dönen
+# HTML'de "normalmenu" (genel) ve "diyetmenu" bölümleri; yemekler
+# "Gar. Tavuk Döner - 172 kcal" biçiminde. Tek öğün (öğle) yayınlanıyor.
+# Genel menüde "ETSİZ ... (MERKEZ YEMEKHANEDE)" satırı, etli yemeğin etsiz
+# karşılığı; vejetaryen menü onunla kurulur.
+# --------------------------------------------------------------------------
+SAKARYA_URL = "https://menu.sabis.sakarya.edu.tr/Home/GetirGunlukMenu"
+
+
+def _sakarya_items(block):
+    items = []
+    for li in re.findall(r'class="menuYemekListesi_\d+[^"]*"[^>]*>(.*?)</', block, re.S):
+        text = clean(li)
+        kcal = re.search(r"-\s*(\d+)\s*kcal", text)
+        name = re.sub(r"\s*-\s*\d+\s*kcal\s*$", "", text).strip()
+        if name:
+            items.append(f"{name} ({kcal.group(1)} kcal)" if kcal and kcal.group(1) != "0" else name)
+    return items
+
+
+def parse_sakarya_day(page):
+    normal = page.split("normalmenu", 1)[-1].split("diyetmenu", 1)[0] if "normalmenu" in page else ""
+    items = _sakarya_items(normal)
+    if not items:
+        return {}
+    etsiz = [i for i in items if "ETSİZ" in i.upper() or "MERKEZ YEMEKHANE" in i.upper()]
+    lunch = [i for i in items if i not in etsiz]
+    entry = {"lunch": lunch}
+    if etsiz:
+        veg = re.sub(r"\s*\(MERKEZ YEMEKHANEDE\)", "", etsiz[0], flags=re.I).strip()
+        # Etsiz satır hangi etli yemeğin karşılığıysa (ortak kelime) onun yerine geçer.
+        words = {w for w in _tr_lower_basic(veg).split() if len(w) > 3} - {"etsiz", "yemeği", "yemegi"}
+        match = next((i for i, item in enumerate(lunch)
+                      if words & set(_tr_lower_basic(item).split())), None)
+        if match is None:
+            entry["lunchVegetarian"] = _with_vegetarian_main(lunch, veg)
+        else:
+            entry["lunchVegetarian"] = [*lunch[:match], veg, *lunch[match + 1:]]
+    return entry
+
+
+def fetch_sakarya_day(day):
+    body = urllib.parse.urlencode({"year": day.year, "month": day.month, "day": day.day}).encode()
+    request = urllib.request.Request(SAKARYA_URL, data=body, headers={"User-Agent": USER_AGENT})
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                page = response.read().decode("utf-8")
+            break
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(2 * attempt)
+    time.sleep(POLITE_DELAY)
+    return parse_sakarya_day(page)
+
+
+def fetch_sakarya(month):
+    return fetch_day_by_day("sakarya", month, fetch_sakarya_day)
+
+
 # Bazı GitHub sunucularından erişilemeyen (zaman aşımı veren) siteler. Ağ
 # hatasında iş kırmızı olmaz, ay dosyası eksik değilse; menüyü ay başında
 # toptan yayınladıkları için arada bir başarılı çalışma yeter.
@@ -682,6 +897,9 @@ SOURCES = {
     "gazi": (fetch_gazi, "mediko.gazi.edu.tr"),
     "bilkent": (fetch_bilkent, "bais.bilkent.edu.tr"),
     "esogu": (fetch_esogu, "yemekhane.ogu.edu.tr"),
+    "ege": (fetch_ege, "sksdb.ege.edu.tr"),
+    "uludag": (fetch_uludag, "uludag.edu.tr"),
+    "sakarya": (fetch_sakarya, "menu.sabis.sakarya.edu.tr"),
 }
 
 

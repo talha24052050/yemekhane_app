@@ -113,8 +113,8 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 3. `main`'e push et. Uygulama bir sonraki açılışta yeni menüyü gösterir;
    yeni sürüm yayınlamaya gerek yok.
 
-> **Şu an:** MSGSÜ'nün ve KYK Ankara/Eskişehir'in Aralık listesi henüz
-> girilmedi; uygulama o kartlarda "henüz girilmedi" yazar.
+> **Şu an:** MSGSÜ'nün Aralık listesi henüz girilmedi; uygulama o kartta
+> "henüz girilmedi" yazar.
 
 ## Otomatik işler (`.github/workflows/`)
 

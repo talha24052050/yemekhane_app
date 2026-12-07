@@ -309,6 +309,7 @@
    "lunchVegetarian": [
     "Süzme Mercimek Çorba",
     "Ispanak Graten",
+    "Ispanak Yemeği",
     "Nohutlu Pirinç Pilavı",
     "Domates Soslu Makarna",
     "Portakallı Gazoz",
@@ -320,6 +321,20 @@
     "Zerdeçallı Makarna",
     "Kola",
     "Kırmızı Lahana Salata"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Çorba",
+    "Açma",
+    "Simit",
+    "Siyah Zeytin",
+    "Izgara Zeytin",
+    "Domates",
+    "Salatalık",
+    "Çeçil Peynir",
+    "Reçel",
+    "Fındık Ezme",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -331,7 +346,7 @@
     "Zy.Barbunya",
     "Mercimek Köfte",
     "Limonata",
-    "Şefin Pasta"
+    "Meyve"
    ],
    "dinner": [
     "Şehriye Çorba",
@@ -355,6 +370,20 @@
     "Arpa Şehriyeli Pirinç Pilavı",
     "Soda",
     "Meyve"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Açma",
+    "Siyah Zeytin",
+    "Mısır Gevreği+Süt",
+    "Menemen",
+    "Puf Börek",
+    "Yeşil Zeytin",
+    "Roka",
+    "Jülyen Havuç",
+    "Beyaz Peynir",
+    "Bal",
+    "Tereyağı"
    ]
   },
   {
@@ -366,7 +395,7 @@
     "Mercimekli Bulgur Pilavı",
     "Ice Tea",
     "Mısırlı Yeşil Salata",
-    "Meyve"
+    "Şefin Pasta"
    ],
    "dinner": [
     "Saray Çorba",
@@ -391,6 +420,20 @@
     "Sade Pirinç Pilavı",
     "Sebzeli Bulgur Pilavı",
     "Gazoz"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Patates Kızartması",
+    "Simit",
+    "Soslu Zeytin",
+    "Siyah Zeytin",
+    "Portakal Dilim",
+    "Köy Biberi",
+    "Misket Peynir",
+    "Üçgen Peynir",
+    "Tahin Pekmez",
+    "Mısır Gevreği+Süt",
+    "Poğaça"
    ]
   },
   {
@@ -428,6 +471,20 @@
     "Kısır",
     "Meyve",
     "Soda"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Simit",
+    "Çorba",
+    "Siyah Zeytin",
+    "Yeşil Zeytin",
+    "Salatalık",
+    "Tere/Roka/Kuzu Kulağı",
+    "Kaşar Peynir",
+    "Reçel",
+    "Labne",
+    "Mısır Gevreği+Süt",
+    "Açma"
    ]
   },
   {
@@ -464,6 +521,20 @@
     "Havuçlu Pirinç Pilavı",
     "Domatesli Bulgur Pilavı",
     "Turşu"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Karışık Kızartma",
+    "Çorba",
+    "Pişi",
+    "Soslu Dilim Zeytin",
+    "Siyah Zeytin",
+    "Sivri Biber",
+    "Domates",
+    "Misket Peynir",
+    "Bal",
+    "Tereyağı",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -498,6 +569,20 @@
     "Kekik Soslu Spagetti",
     "Ice Tea",
     "Meyve"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Çorba",
+    "Patates Kızartması",
+    "Peynirli Paçanga Böreği",
+    "Yeşil Zeytin",
+    "Siyah Zeytin",
+    "Portakal Dilim",
+    "Salatalık",
+    "Beyaz Peynir",
+    "Labne",
+    "Tahin-Pekmez",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -532,6 +617,20 @@
     "Bulgur Pilavı",
     "Soda",
     "Meyve"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Çorba",
+    "Simit",
+    "Kek",
+    "Soslu Zeytin",
+    "Siyah Zeytin",
+    "Domates",
+    "Yeşillik",
+    "Çeçil Peynir",
+    "Tahin Helva",
+    "Mısır Gevreği+Süt",
+    "Fındık Ezme"
    ]
   },
   {
@@ -568,6 +667,20 @@
     "Arpa Şehriye Pilavı",
     "Çiğ Köfte",
     "Meyve"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Mısır Gevreği+Süt",
+    "Çorba",
+    "Açma",
+    "Simit",
+    "Siyah Zeytin",
+    "Izgara Zeytin",
+    "Domates",
+    "Salatalık",
+    "Çeçil Peynir",
+    "Reçel",
+    "Fındık Ezme"
    ]
   },
   {
@@ -601,6 +714,20 @@
     "Mısırlı Pirinç Pilavı",
     "Kola",
     "Mısırlı Salata"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Açma",
+    "Menemen",
+    "Puf Börek",
+    "Siyah Zeytin",
+    "Yeşil Zeytin",
+    "Roka",
+    "Jülyen Havuç",
+    "Beyaz Peynir",
+    "Bal",
+    "Tereyağı",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -636,6 +763,20 @@
     "Gökkuşağı Pilavı",
     "Domatesli Bulgur Pilavı",
     "Turşu"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Kat Kat",
+    "Patates Kızartması",
+    "Simit",
+    "Soslu Zeytin",
+    "Siyah Zeytin",
+    "Portakal Dilim",
+    "Köy Biberi",
+    "Misket Peynir",
+    "Üçgen Peynir",
+    "Tahin-Pekmez",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -671,6 +812,20 @@
     "Melek Pilavı",
     "Akdeniz Salata",
     "Portakallı Gazoz"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Simit",
+    "Çorba",
+    "Dereotlu Poğaça",
+    "Siyah Zeytin",
+    "Yeşil Zeytin",
+    "Salatalık",
+    "Tere/Roka/Kuzu Kulağı",
+    "Kaşar Peynir",
+    "Reçel",
+    "Labne",
+    "Mısır Gevreği+Süt"
    ]
   },
   {
@@ -690,6 +845,20 @@
     "Bulgur Pilavı",
     "Meyve",
     "Limonata"
+   ],
+   "breakfast": [
+    "Yumurta",
+    "Karışık Kızartma",
+    "Çorba",
+    "Pişi",
+    "Soslu Zeytin",
+    "Siyah Zeytin",
+    "Sivri Biber",
+    "Domates",
+    "Misket Peynir",
+    "Bal",
+    "Tereyağı",
+    "Mısır Gevreği+Süt"
    ]
   },
   {

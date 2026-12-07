@@ -64,6 +64,54 @@
     "Garnitür (200 kcal)",
     "Baklava (300 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-07",
+   "lunch": [
+    "Brokoli Çorbası (185 kcal)",
+    "Et Döner Elma Dilim Patates (395 kcal)",
+    "Tavuk Sote (Alternatif)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Cacık (45 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Brokoli Çorbası (120 kcal)",
+    "Kereviz Yemeği (170 kcal)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Cacık (45 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "lunch": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Tavuklu Mevsim Türlü (245 kcal)",
+    "Etli Nohut (Alternatif)",
+    "Domates Biberli Bulgur Pilavı (320 kcal)",
+    "Muhallebi (300 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Nohut Yemeği (250 kcal)",
+    "Domates Biberli Bulgur Pilavı (320 kcal)",
+    "Muhallebi (300 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "lunch": [
+    "Mercimek Çorbası (110 kcal)",
+    "Hamburger (314 kcal)",
+    "Çıtır Piliç (Alternatif)",
+    "Sebze Graten (425 kcal)",
+    "Ayran (47 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (110 kcal)",
+    "Etsiz Mantı /Yoğurt (320 kcal)",
+    "Sebze Graten (425 kcal)",
+    "Limonata (100 kcal)"
+   ]
   }
  ]
 }

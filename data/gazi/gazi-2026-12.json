@@ -79,13 +79,13 @@
   {
    "date": "2026-12-14",
    "lunch": [
-    "Yayla Çorbası",
+    "Yarma Çorbası",
     "Etli Kuru fasülye",
     "Pirinç Pilavı",
     "Turşu"
    ],
    "lunchVegetarian": [
-    "Yayla Çorbası",
+    "Yarma Çorbası",
     "Etsiz Kuru Fasülye",
     "Pirinç Pilavı",
     "Turşu"
@@ -126,13 +126,13 @@
    "lunch": [
     "Anadolu Çorba",
     "Mevsim Türlü",
-    "Tel Şehriyeli Pirinç Pilavı",
+    "Melek Pilavı",
     "Vişneli Kup"
    ],
    "lunchVegetarian": [
     "Anadolu Çorba",
     "Etsiz Türlü",
-    "Tel Şehriyeli Pirinç Pilavı",
+    "Melek Pilavı",
     "Vişneli Kup"
    ]
   },
@@ -146,7 +146,7 @@
    ],
    "lunchVegetarian": [
     "Yeşil Mercimek Çorbası",
-    "Etsiz Kabak yemeği",
+    "Etsiz Kabak Yemeği",
     "Peynirli Makarna",
     "Salata"
    ]

@@ -189,6 +189,195 @@
     "Mevsim Salata",
     "Sakızlı Muhallebi"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "lunch": [
+    "Tel Şehriye Çorba",
+    "Fırın Palamut (Patates Kavurma,Tere-Roka)",
+    "Zeytinyağlı Barbunya",
+    "Tahinli Islak Kek"
+   ],
+   "lunchVegetarian": [
+    "Tel Şehriye Çorba",
+    "Karnabahar",
+    "Zeytinyağlı Barbunya",
+    "Tahinli Islak Kek"
+   ],
+   "dinner": [
+    "Romen Çorba",
+    "Kıymalı Fırın Patates",
+    "Fesleğen Soslu Makarna",
+    "Bahçe Salata"
+   ],
+   "dinnerVegetarian": [
+    "Romen Çorba",
+    "Fırın Patates",
+    "Fesleğen Soslu Makarna",
+    "Bahçe Salata"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "lunch": [
+    "Hanımağa Çorba",
+    "Piliç Izgara ( Püre)",
+    "Akdeniz Salata",
+    "Elmalı Şarlot"
+   ],
+   "lunchVegetarian": [
+    "Hanımağa Çorba",
+    "İçli Köfte (Domates - Biber)",
+    "Akdeniz Salata",
+    "Elmalı Şarlot"
+   ],
+   "dinner": [
+    "Mantar Çorba",
+    "Kaşarlı Köfte (Sebze Haşlama)",
+    "Domatesli Pirinç Pilavı",
+    "Ayran"
+   ],
+   "dinnerVegetarian": [
+    "Mantar Çorba",
+    "Lahana Kavurma",
+    "Domatesli Pirinç Pilavı",
+    "Ayran"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "lunch": [
+    "Sebze Çorba",
+    "Etli Bezelye",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorba",
+    "Bezelye",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ],
+   "dinner": [
+    "Ayranaşı Çorba",
+    "Şehriyeli Güveç",
+    "Amasra Salata",
+    "Kemalpaşa Tatlısı"
+   ],
+   "dinnerVegetarian": [
+    "Ayranaşı Çorba",
+    "Yufkada Sebzeli Dolma",
+    "Amasra Salata",
+    "Kemalpaşa Tatlısı"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "lunch": [
+    "Kereviz Çorba",
+    "Acem Köfte",
+    "Fettucini Arabiatta",
+    "Mandalina"
+   ],
+   "lunchVegetarian": [
+    "Kereviz Çorba",
+    "Patlıcan",
+    "Fettucini Arabiatta",
+    "Mandalina"
+   ],
+   "dinner": [
+    "Anadolu Çorba",
+    "Mantarlı Tavuk Yahni",
+    "Kaşarlı Cevizli Erişte",
+    "Niş Salata"
+   ],
+   "dinnerVegetarian": [
+    "Anadolu Çorba",
+    "Mantar Sote",
+    "Kaşarlı Cevizli Erişte",
+    "Niş Salata"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "lunch": [
+    "Domates Çorba",
+    "Yenibaharlı Hindi Kebap",
+    "Sebzeli Pirinç Pilavı",
+    "Ayran"
+   ],
+   "lunchVegetarian": [
+    "Domates Çorba",
+    "Kuru Fasulye",
+    "Sebzeli Pirinç Pilavı",
+    "Ayran"
+   ],
+   "dinner": [
+    "Gulaş Çorba",
+    "Kabak Musakka (Yoğurt)",
+    "Fırın Makarna",
+    "Krem Şokola"
+   ],
+   "dinnerVegetarian": [
+    "Gulaş Çorba",
+    "Kabak Musakka",
+    "Fırın Makarna",
+    "Krem Şokola"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "lunch": [
+    "Maş Fasulyesi Çorba",
+    "Piliç Roti (Patates Kavurma)",
+    "Karışık Salata",
+    "Lokma Tatlısı"
+   ],
+   "lunchVegetarian": [
+    "Maş Fasulyesi Çorba",
+    "Fırın Patates",
+    "Karışık Salata",
+    "Lokma Tatlısı"
+   ],
+   "dinner": [
+    "Minestrone Çorba",
+    "Tarhanalı Köfte",
+    "Bulgur Pilavı",
+    "Portakal"
+   ],
+   "dinnerVegetarian": [
+    "Minestrone Çorba",
+    "Bezelye",
+    "Bulgur Pilavı",
+    "Portakal"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "lunch": [
+    "Ezogelin Çorba",
+    "Kıymalı Ispanak (Yoğurt)",
+    "Su Böreği",
+    "Elma"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorba",
+    "Ispanak",
+    "Su Böreği",
+    "Elma"
+   ],
+   "dinner": [
+    "Yoğurt Çorba",
+    "Sebzeli Et Sote",
+    "Domatesli Pirinç Pilavı",
+    "Pancarlı Bahçe Salata"
+   ],
+   "dinnerVegetarian": [
+    "Yoğurt Çorba",
+    "Nohut",
+    "Domatesli Pirinç Pilavı",
+    "Pancarlı Bahçe Salata"
+   ]
   }
  ]
 }

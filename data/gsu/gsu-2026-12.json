@@ -118,35 +118,6 @@
    ]
   },
   {
-   "date": "2026-12-07",
-   "lunch": [
-    "Ezogelin Çorba",
-    "Fransız Usulü Tavuk",
-    "Şeh. Bulgur Pilavı",
-    "Sütlaç",
-    "Elma"
-   ],
-   "lunchVegetarian": [
-    "Ezogelin Çorba",
-    "Etsiz Bamya",
-    "Şeh. Bulgur Pilavı",
-    "Hurma Topları"
-   ],
-   "dinner": [
-    "Köylü Çorba",
-    "Haş Sebze Graten",
-    "Tereyağlı Pirinç Pilav",
-    "Ballı Balım",
-    "Portakal"
-   ],
-   "dinnerVegetarian": [
-    "Köylü Çorba",
-    "Sebze Yemeği",
-    "Pirinç Pilav",
-    "Portakal"
-   ]
-  },
-  {
    "date": "2026-12-08",
    "lunch": [
     "Mısırlı Seb. Tavuksuyu Çorba",

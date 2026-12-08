@@ -112,6 +112,38 @@
     "Sebze Graten (425 kcal)",
     "Limonata (100 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "lunch": [
+    "Ispanak Çorbası (110 kcal)",
+    "Tas Kebabı (295 kcal)",
+    "İzmir Köfte (Alternatif)",
+    "Erişte Makarna (270 kcal)",
+    "Portakal (96 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ispanak Çorbası (100 kcal)",
+    "Mantar Sote (190 kcal)",
+    "Erişte Makarna (270 kcal)",
+    "Portakal (96 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "lunch": [
+    "Domates Çorbası (100 kcal)",
+    "Kıymalı Patates Musakka (345 kcal)",
+    "Tavuklu Sebze Yemeği (Alternatif)",
+    "Nohutlu Pirinç Pilavı (287 kcal)",
+    "Supangle (230 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Domates Çorbası (100 kcal)",
+    "Patates Musakka (325 kcal)",
+    "Nohutlu Pirinç Pilavı (287 kcal)",
+    "Supangle (230 kcal)"
+   ]
   }
  ]
 }

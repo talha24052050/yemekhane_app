@@ -286,50 +286,6 @@
   {
    "date": "2026-12-10",
    "lunch": [
-    "Kuru Köfte / Piyaz",
-    "Ezogelin Çorba",
-    "Erişte",
-    "Supangle"
-   ],
-   "dinner": [
-    "Etli Taze Fasülye",
-    "Naneli Yoğurt Çorba",
-    "Peynirli Su Böreği",
-    "Karışık Komposto"
-   ],
-   "lunchVegetarian": [
-    "Ezogelin Çorba",
-    "Sebzeli Nohut",
-    "Zeytinyağlı Enginar Dolma",
-    "Erişte",
-    "Haydari",
-    "Supangle"
-   ],
-   "dinnerVegetarian": [
-    "Naneli Yoğurt Çorba",
-    "Piyaz",
-    "Zeytinyağlı Bamya",
-    "Peynirli Su Böreği",
-    "Mütebbel",
-    "Karışık Komposto"
-   ],
-   "breakfast": [
-    "Zeytinli Poğaça",
-    "Patates Kızartması",
-    "Menemen",
-    "Beyaz Peynir",
-    "Kaşar Peynir",
-    "Yeşil Zeytin",
-    "Domates-Salatalık",
-    "Tereyağ",
-    "Bal",
-    "Kuru Kayısı",
-    "Çay"
-   ]
-  },
-  {
-   "date": "2026-12-11",
-   "lunch": [
     "Etli Nohut",
     "Tavuksuyu Çorba",
     "Arpa Şehriyeli Pirinç Pilavı",
@@ -356,6 +312,50 @@
     "Peynirli Kuskus",
     "Akdeniz Salata",
     "Ayran"
+   ],
+   "breakfast": [
+    "Zeytinli Poğaça",
+    "Patates Kızartması",
+    "Menemen",
+    "Beyaz Peynir",
+    "Kaşar Peynir",
+    "Yeşil Zeytin",
+    "Domates-Salatalık",
+    "Tereyağ",
+    "Bal",
+    "Kuru Kayısı",
+    "Çay"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "lunch": [
+    "Kuru Köfte / Piyaz",
+    "Ezogelin Çorba",
+    "Erişte",
+    "Supangle"
+   ],
+   "dinner": [
+    "Etli Taze Fasülye",
+    "Naneli Yoğurt Çorba",
+    "Peynirli Su Böreği",
+    "Karışık Komposto"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorba",
+    "Sebzeli Nohut",
+    "Zeytinyağlı Enginar Dolma",
+    "Erişte",
+    "Haydari",
+    "Supangle"
+   ],
+   "dinnerVegetarian": [
+    "Naneli Yoğurt Çorba",
+    "Piyaz",
+    "Zeytinyağlı Bamya",
+    "Peynirli Su Böreği",
+    "Mütebbel",
+    "Karışık Komposto"
    ],
    "breakfast": [
     "Peynirli Poğaça",

@@ -249,14 +249,14 @@
    "lunch": [
     "EZOGELİN ÇORBA",
     "İÇ PİLAVLI DANA TANDIR",
-    "YOĞURTLU PIRASA KAVURMA",
-    "MEYVE"
+    "YOĞURTLU HAVUÇ TARATOR",
+    "MANDALİNA"
    ],
    "lunchVegetarian": [
     "EZOGELİN ÇORBA",
-    "PIRASA YEMEĞİ-PİRİNÇ PİLAVI",
-    "YOĞURTLU PIRASA KAVURMA",
-    "MEYVE"
+    "MANTAR SOTE",
+    "YOĞURTLU HAVUÇ TARATOR",
+    "MANDALİNA"
    ],
    "dinner": [
     "EZOGELİN ÇORBA",
@@ -278,14 +278,14 @@
    ],
    "lunch": [
     "BROKOLİ ÇORBA",
-    "ANTEP USULÜ NOHUT TAVA",
-    "ETLİ MENGEN PİLAVI",
+    "ETLİ NOHUT",
+    "SEBZELİ PİRİNÇ PİLAVI",
     "KASE YOĞURT"
    ],
    "lunchVegetarian": [
     "BROKOLİ ÇORBA",
-    "ANTEP USULÜ NOHUT TAVA",
-    "PİRİNÇ PİLAVI",
+    "NOHUT",
+    "SEBZELİ PİRİNÇ PİLAVI",
     "KASE YOĞURT"
    ],
    "dinner": [

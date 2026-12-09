@@ -891,7 +891,7 @@
    "lunch": [
     "Kremalı Mantar Çorbası (154 kcal)",
     "Tavuk Pirzola (210 kcal)",
-    "Nohut Salata (327 kcal)",
+    "Mor Dünya Salatası (170 kcal)",
     "Brownie (420 kcal)"
    ],
    "dinner": [
@@ -902,13 +902,13 @@
    ],
    "lunchVegetarian": [
     "Etsiz Bezelye (276 kcal)",
-    "Nohut Salata (327 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
     "Tahin Helvası (425 kcal)",
     "Meyve (130 kcal)"
    ],
    "dinnerVegetarian": [
     "Etsiz Bezelye (276 kcal)",
-    "Nohut Salata (327 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
     "Tahin Helvası (425 kcal)",
     "Meyve (130 kcal)"
    ]
@@ -929,25 +929,25 @@
    "lunch": [
     "Mercimek Çorbası (230 kcal)",
     "Fırın Patates (574 kcal)",
-    "Mor Dünya Salatası (170 kcal)",
+    "Havuç Salata (192 kcal)",
     "Meyve (130 kcal)"
    ],
    "dinner": [
     "Mercimek Çorbası (230 kcal)",
     "Fırın Patates (574 kcal)",
-    "Mor Dünya Salatası (170 kcal)",
+    "Havuç Salata (192 kcal)",
     "Meyve (130 kcal)"
    ],
    "lunchVegetarian": [
     "Mercimek Çorbası (230 kcal)",
     "Etsiz Patates Yemeği (474 kcal)",
-    "Kırmızı Lahana Salata (184 kcal)",
+    "Havuç Salata (192 kcal)",
     "Meyve (130 kcal)"
    ],
    "dinnerVegetarian": [
     "Mercimek Çorbası (230 kcal)",
     "Etsiz Patates Yemeği (474 kcal)",
-    "Kırmızı Lahana Salata (184 kcal)",
+    "Havuç Salata (192 kcal)",
     "Meyve (130 kcal)"
    ]
   },

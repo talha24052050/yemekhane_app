@@ -29,6 +29,7 @@ import calendar
 import functools
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -875,14 +876,21 @@ def fetch_sakarya(month):
     return fetch_day_by_day("sakarya", month, fetch_sakarya_day)
 
 
-# Bazı GitHub sunucularından erişilemeyen (zaman aşımı veren) siteler. Ağ
-# hatasında iş kırmızı olmaz, ay dosyası eksik değilse; menüyü ay başında
-# toptan yayınladıkları için arada bir başarılı çalışma yeter.
-SOMETIMES_UNREACHABLE = {"odtu"}
-
-
+# Okul siteleri GitHub sunucularından arada hiç açılmıyor (zaman aşımı,
+# bağlantı reddi, 5xx). Bu bir "ağ hatası"dır: o ayın dosyası zaten varsa iş
+# kırmızı olmaz, sadece uyarı düşülür; bir sonraki çalışma günceller.
+# Ayrıştırma hatası (site tasarımı değişti, JSON yerine HTML döndü vb.) ise
+# gerçek bozulmadır ve işi kırmızı yapar. İkisinde de hangi okul olduğu
+# Actions özetinde (annotation) görünür, log açmaya gerek kalmaz.
 def is_network_error(error):
     return isinstance(error, (urllib.error.URLError, ConnectionError, TimeoutError))
+
+
+def annotate(level, uni, message):
+    """GitHub Actions özetinde okul adıyla görünen not (::error / ::warning)."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        text = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::{level} title={uni}::{text}", flush=True)
 
 
 SOURCES = {
@@ -937,20 +945,25 @@ def main(argv):
         return 2
 
     failed = False
+    months = months_to_sync(datetime.now(ISTANBUL))
     for uni in unis:
-        for month in months_to_sync(datetime.now(ISTANBUL)):
+        for month in months:
             label = f"{uni} {month:%Y-%m}"
             try:
                 print(f"{label}: {sync(uni, month)}", flush=True)
             except Exception as error:  # bir kaynak bozulsa da diğerleri devam etsin
-                if uni in SOMETIMES_UNREACHABLE and is_network_error(error):
-                    # Bu çalışmada ulaşılamadı; ay dosyası zaten varsa sorun değil,
-                    # bir sonraki çalışma günceller. Diğer ayı denemeye gerek yok.
+                if is_network_error(error):
+                    # Bu çalışmada ulaşılamadı. Bu ayın dosyası hiç yoksa kırmızı;
+                    # varsa (ya da sadece gelecek ay ise) uyarı yeter. Site
+                    # kapalıyken diğer ayı denemek sadece süreyi uzatır.
                     has_file = (ROOT / uni / f"{uni}-{month:%Y-%m}.json").exists()
+                    missing = month == months[0] and not has_file
                     print(f"{label}: ulaşılamadı ({error})", flush=True)
-                    failed = failed or (not has_file and month.month == datetime.now(ISTANBUL).month)
+                    annotate("error" if missing else "warning", uni, f"{label}: ulaşılamadı ({error})")
+                    failed = failed or missing
                     break
-                print(f"{label}: HATA {error}", flush=True)
+                print(f"{label}: HATA {type(error).__name__}: {error}", flush=True)
+                annotate("error", uni, f"{label}: {type(error).__name__}: {error}")
                 failed = True
     return 1 if failed else 0
 

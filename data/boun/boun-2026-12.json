@@ -450,7 +450,7 @@
    "dinner": [
     "Süzme Mercimek Çorba",
     "Kabak Beğendili Köfte",
-    "Napoliten Soslu Spagetti",
+    "Napoliten Soslu Makarna",
     "Sade Pirinç Pilavı",
     "Kısır",
     "Meyve",
@@ -691,8 +691,8 @@
     "Zy.Dolma",
     "Zy.Taze Fasulye",
     "Rus Salatası",
-    "Tiramisu",
-    "Ayran"
+    "Ayran",
+    "Meyve"
    ],
    "dinner": [
     "Antep Çorba",
@@ -830,6 +830,15 @@
   },
   {
    "date": "2026-12-18",
+   "lunch": [
+    "Şafak Çorba",
+    "Kibrit Kebabı",
+    "Köri Soslu Makarna",
+    "Melek Pilavı",
+    "Tiramisu",
+    "Mor Salata",
+    "Soda"
+   ],
    "dinner": [
     "Kremalı Mantar Çorba",
     "Çiftlik Kebabı",
@@ -838,6 +847,12 @@
     "Meyve",
     "Pembe Sultan",
     "Limonata"
+   ],
+   "lunchVegetarian": [
+    "Bezelye Yemeği",
+    "Melek Pilavı",
+    "Mor Salata",
+    "Soda"
    ],
    "dinnerVegetarian": [
     "Taze Fasulye",

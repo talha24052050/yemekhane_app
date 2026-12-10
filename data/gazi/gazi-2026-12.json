@@ -65,7 +65,7 @@
    "date": "2026-12-11",
    "lunch": [
     "Ezogelin Çorbası",
-    "KıymalıBezelye",
+    "Kıymalı Bezelye",
     "Pirinç Pilavı",
     "Yoğurt"
    ],
@@ -170,7 +170,7 @@
    "date": "2026-12-22",
    "lunch": [
     "Hanımağa Çorbası",
-    "Tavuk Baget/Brokoli Garnili",
+    "Tavuk Bag/Kabak-Havuç Garn.",
     "Bulgur Pilavı",
     "Yoğurtlu Kereviz"
    ],
@@ -184,15 +184,15 @@
   {
    "date": "2026-12-23",
    "lunch": [
-    "Şehriye Çorbası",
+    "Arpa Şehriye Çorbası",
     "Bahar Köfte",
-    "Makarna",
+    "Soslu Makarna",
     "Baklava"
    ],
    "lunchVegetarian": [
-    "Şehriye Çorbası",
-    "Etsiz Kuru fasülye",
-    "Makarna",
+    "Arpa Şehriye Çorbası",
+    "Etsiz Kuru Fasülye",
+    "Soslu Makarna",
     "Baklava"
    ]
   },
@@ -230,14 +230,14 @@
    "date": "2026-12-28",
    "lunch": [
     "Ezogelin Çorbası",
-    "Etsiz Bezelye",
-    "Kıymalı Kol Böreği",
+    "Kıymalı Bezelye",
+    "Soslu Makarna",
     "Yoğurt"
    ],
    "lunchVegetarian": [
     "Ezogelin Çorbası",
     "Etsiz Bezelye",
-    "Patatesli Kol Böreği",
+    "Soslu Makarna",
     "Yoğurt"
    ]
   },
@@ -246,13 +246,13 @@
    "lunch": [
     "Domates Çorbası",
     "Özbek Pilavı",
-    "Kuru fasülye Piyazı",
+    "Kuru Fasülye Piyazı",
     "Limonlu İrmik Tatlısı"
    ],
    "lunchVegetarian": [
     "Domates Çorbası",
     "Pirinç Pilavı",
-    "Kuru fasülye Piyazı",
+    "Kuru Fasülye Piyazı",
     "Limonlu İrmik Tatlısı"
    ]
   },
@@ -275,14 +275,14 @@
    "date": "2026-12-31",
    "lunch": [
     "Kafkas Çorbası",
-    "Körili Tavuk/ Patates Kızartması",
-    "Soslu Makarna",
+    "Mantarlı Çoban Kavurma",
+    "Melek Pilavı",
     "Meyve"
    ],
    "lunchVegetarian": [
     "Kafkas Çorbası",
-    "Etsiz Kabak",
-    "Soslu Makarna",
+    "Mantar Kavurma",
+    "Melek Pilavı",
     "Meyve"
    ]
   }

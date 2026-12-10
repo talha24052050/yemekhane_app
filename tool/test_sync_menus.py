@@ -196,6 +196,46 @@ class KykImportTest(unittest.TestCase):
         self.assertEqual(k.slug("Kahramanmaraş"), "kahramanmaras")
 
 
+class MainTest(unittest.TestCase):
+    """Bir okulun hatası işi ne zaman kırmızı yapar."""
+
+    def run_main(self, fetcher, has_file):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = m.ROOT, m.SOURCES, m.months_to_sync
+            m.ROOT = pathlib.Path(tmp)
+            m.SOURCES = {"x": (fetcher, "x.example")}
+            m.months_to_sync = lambda now: [date(2026, 12, 1), date(2027, 1, 1)]
+            if has_file:
+                (m.ROOT / "x").mkdir()
+                (m.ROOT / "x" / "x-2026-12.json").write_text("{}", encoding="utf-8")
+            try:
+                return m.main([])
+            finally:
+                m.ROOT, m.SOURCES, m.months_to_sync = old
+
+    def test_ulasilamayan_site_dosya_varsa_kirmizi_degil(self):
+        def down(month):
+            raise m.urllib.error.URLError("timed out")
+        self.assertEqual(self.run_main(down, has_file=True), 0)
+
+    def test_ulasilamayan_site_dosya_yoksa_kirmizi(self):
+        def down(month):
+            raise m.urllib.error.URLError("timed out")
+        self.assertEqual(self.run_main(down, has_file=False), 1)
+
+    def test_sadece_gelecek_ay_ulasilamazsa_kirmizi_degil(self):
+        def next_month_down(month):
+            if month.month == 1:
+                raise m.urllib.error.URLError("timed out")
+            return []
+        self.assertEqual(self.run_main(next_month_down, has_file=False), 0)
+
+    def test_ayristirma_hatasi_kirmizi(self):
+        def broken(month):
+            return json.loads("<html>bakım</html>")
+        self.assertEqual(self.run_main(broken, has_file=True), 1)
+
+
 class SourcesTest(unittest.TestCase):
     def test_her_okulun_cekicisi_var(self):
         for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu",

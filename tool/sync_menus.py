@@ -26,6 +26,7 @@ Ayrıştırıcıların testleri: python3 -m unittest discover -s tool
 """
 
 import calendar
+import codecs
 import functools
 import html
 import json
@@ -46,17 +47,71 @@ USER_AGENT = "KampusSofra-sync/1.0 (+https://github.com/talha24052050/yemekhane_
 POLITE_DELAY = 0.25
 
 
-def http_get(url, attempts=3):
-    """GET; geçici ağ hatalarında (bağlantı sıfırlandı vb.) artan beklemeyle tekrar dener."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def _cp1254_fallback(error):
+    """UTF-8 olmayan baytları Türkçe Windows kodlamasıyla okur (0xC7 -> "Ç")."""
+    bad = error.object[error.start:error.end]
+    return bad.decode("cp1254", errors="replace"), error.end
+
+
+codecs.register_error("cp1254-fallback", _cp1254_fallback)
+
+
+def decode_body(raw, charset=None):
+    """Sayfayı metne çevirir. Bazı okul siteleri (ör. Ege, 7 Ara 2026'dan beri)
+    UTF-8 yerine Windows-1254/ISO-8859-9 ya da ikisinin karışımını gönderiyor.
+    Önce UTF-8 denenir; olmazsa sunucunun bildirdiği kodlama, o da yoksa
+    UTF-8 + bozuk baytlar için Windows-1254."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    if charset and charset.lower().replace("_", "-") not in ("utf-8", "utf8"):
+        try:
+            return raw.decode(charset)
+        except (LookupError, UnicodeDecodeError):
+            pass
+    return raw.decode("utf-8", errors="cp1254-fallback")
+
+
+def http_fetch(url, attempts=3, headers=None):
+    """GET; (gövde baytları, yanıt) döner. Geçici ağ hatalarında (bağlantı
+    sıfırlandı vb.) artan beklemeyle tekrar dener."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
     for attempt in range(1, attempts + 1):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                return response.read().decode("utf-8")
+                return response.read(), response
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == attempts:
                 raise
             time.sleep(2 * attempt)
+
+
+def http_get(url, attempts=3, headers=None):
+    raw, response = http_fetch(url, attempts, headers)
+    return decode_body(raw, response.headers.get_content_charset())
+
+
+class UnexpectedResponse(ValueError):
+    """JSON beklenen yerden başka bir şey (HTML sayfa vb.) geldi."""
+
+
+def http_get_json(url, headers=None):
+    """JSON GET. Gelen şey JSON değilse, Actions özetinde neyin geldiği
+    görünsün diye durum kodu, içerik türü, son adres ve gövdenin başını
+    hata mesajına koyar (site değişince log açmadan anlamak için)."""
+    raw, response = http_fetch(url, headers={"Accept": "application/json", **(headers or {})})
+    text = decode_body(raw, response.headers.get_content_charset())
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as error:
+        head = re.sub(r"\s+", " ", text[:160]).strip()
+        raise UnexpectedResponse(
+            f"JSON yerine başka bir yanıt geldi ({error}); "
+            f"HTTP {getattr(response, 'status', '?')}, "
+            f"{response.headers.get('Content-Type', 'içerik türü yok')}, "
+            f"adres {response.geturl()}, başı: {head!r}"
+        ) from error
 
 
 def days_of(month):
@@ -147,7 +202,8 @@ def fetch_iu_day(day):
             "https://sks.istanbul.edu.tr/meals-by-date"
             f"?date={day.isoformat()}&category={category}"
         )
-        body = json.loads(http_get(url))
+        # Site bir AJAX uç noktası; tarayıcının gönderdiği başlıklarla istenir.
+        body = http_get_json(url, headers={"X-Requested-With": "XMLHttpRequest"})
         time.sleep(POLITE_DELAY)
         if body.get("success") and body.get("meal"):
             entry[key] = split_iu(body["meal"])
@@ -683,15 +739,7 @@ TR_MONTH_NAMES = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran",
 
 
 def http_get_bytes(url, attempts=3):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(1, attempts + 1):
-        try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return response.read()
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if attempt == attempts:
-                raise
-            time.sleep(2 * attempt)
+    return http_fetch(url, attempts)[0]
 
 
 def ege_links(page, month):

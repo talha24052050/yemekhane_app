@@ -182,49 +182,36 @@
     "Sebzeli Fırın Kebap",
     "Su Böreği",
     "Tavuk Göğsü",
-    "Armut",
-    "Tarhana Çorba",
-    "Etli Nohut",
-    "Pirinç Pilav",
-    "Tel Kadayıf",
-    "Portakal"
+    "Armut"
    ],
    "lunchVegetarian": [
     "Domates Çorba",
     "Etsiz Barbunya",
     "Erişte",
-    "Cezerye",
-    "Brokoli Çorba",
-    "Etsiz Nohut",
-    "Pirinç Pilav",
-    "Portakal"
+    "Cezerye"
    ],
    "dinner": [
     "Ispanak Çorba",
     "Izgara Tavuk Kanat",
     "Spagetti",
     "Şekerpare",
-    "Elma",
-    "Mantar Çorba",
-    "Kıymalı Cantık",
-    "Arpa Şehriye Pilav",
-    "Limonlu Keşkül",
-    "Mandalina"
+    "Elma"
    ],
    "dinnerVegetarian": [
     "Ispanak Çorba",
     "Etsiz Kereviz",
     "Spagetti",
-    "Elma",
-    "Mantar Çorba",
-    "Etsiz Karnabahar",
-    "Arpa Şehriye Pilav",
-    "Zerde"
+    "Elma"
    ]
   },
   {
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "lunch": [
+    "Tarhana Çorba",
+    "Etli Nohut",
+    "Pirinç Pilav",
+    "Tel Kadayıf",
+    "Portakal",
     "Mercimek Çorba",
     "Kadınbudu Köfte",
     "Bolenez Soslu Makarna",
@@ -232,12 +219,21 @@
     "Elma"
    ],
    "lunchVegetarian": [
+    "Brokoli Çorba",
+    "Etsiz Nohut",
+    "Pirinç Pilav",
+    "Portakal",
     "Mercimek Çorba",
     "Taze Fasulye",
     "Bolenez Soslu Makarna",
     "Su Muhallebisi"
    ],
    "dinner": [
+    "Mantar Çorba",
+    "Kıymalı Cantık",
+    "Arpa Şehriye Pilav",
+    "Limonlu Keşkül",
+    "Mandalina",
     "Domates Çorba",
     "Mevsim Balık",
     "Garnitürlü Pilav",
@@ -245,6 +241,10 @@
     "Armut"
    ],
    "dinnerVegetarian": [
+    "Mantar Çorba",
+    "Etsiz Karnabahar",
+    "Arpa Şehriye Pilav",
+    "Zerde",
     "Domates Çorba",
     "Etsiz Brüksel Lahana",
     "Garnitürlü Pilav",

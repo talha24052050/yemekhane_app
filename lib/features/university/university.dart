@@ -96,19 +96,6 @@ class Universities {
       campuses: [Campus('Ortaköy Kampüsü', GeoPoint(41.0470, 29.0230))],
     ),
     University(
-      id: 'iu',
-      name: 'İstanbul Üniversitesi',
-      shortName: 'İÜ',
-      city: 'İstanbul',
-      format: MenuDataFormat.campusJson,
-      sourceLabel: 'sks.istanbul.edu.tr',
-      campuses: [
-        Campus('Beyazıt Kampüsü', GeoPoint(41.0110, 28.9640)),
-        Campus('Avcılar Kampüsü', GeoPoint(40.9900, 28.7280)),
-        Campus('Cerrahpaşa', GeoPoint(41.0045, 28.9390)),
-      ],
-    ),
-    University(
       id: 'itu',
       name: 'İstanbul Teknik Üniversitesi',
       shortName: 'İTÜ',
@@ -190,15 +177,6 @@ class Universities {
       format: MenuDataFormat.campusJson,
       sourceLabel: 'yemekhane.ogu.edu.tr',
       campuses: [Campus('Meşelik Kampüsü', GeoPoint(39.7505, 30.4835))],
-    ),
-    University(
-      id: 'ege',
-      name: 'Ege Üniversitesi',
-      shortName: 'Ege',
-      city: 'İzmir',
-      format: MenuDataFormat.campusJson,
-      sourceLabel: 'sksdb.ege.edu.tr (aylık Word)',
-      campuses: [Campus('Bornova Kampüsü', GeoPoint(38.4560, 27.2265))],
     ),
     University(
       id: 'uludag',

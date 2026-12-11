@@ -1,6 +1,6 @@
 # Üniversite menülerini her gün data/<üni>/ klasörlerine kopyalar
-# (İstanbul: YTÜ, İÜ, Boğaziçi, GSÜ, İTÜ, Marmara; Ankara: ODTÜ, Hacettepe,
-# Gazi, Bilkent; Eskişehir: ESOGÜ; İzmir: Ege; Bursa: Uludağ; Sakarya: SAÜ).
+# (İstanbul: YTÜ, Boğaziçi, GSÜ, İTÜ, Marmara; Ankara: ODTÜ, Hacettepe,
+# Gazi, Bilkent; Eskişehir: ESOGÜ; Bursa: Uludağ; Sakarya: SAÜ).
 # Uygulama (mobil ve web) veriyi buradan okur;
 # üniversite sitelerine doğrudan gitmez. KYK ve MSGSÜ PDF olduğu için elle girilir.
 name: Menüleri senkronla
@@ -14,7 +14,7 @@ on:
   workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
     inputs:
       okullar:
-        description: "Sadece bu okullar, boşlukla ayrılmış (ör. 'iu itu'). Boş = hepsi."
+        description: "Sadece bu okullar, boşlukla ayrılmış (ör. 'boun itu'). Boş = hepsi."
         required: false
         default: ""
 

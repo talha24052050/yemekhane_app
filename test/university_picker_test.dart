@@ -60,7 +60,6 @@ void main() {
       'İstanbul',
       'Ankara',
       'Eskişehir',
-      'İzmir',
       'Bursa',
       'Sakarya',
     });
@@ -130,7 +129,6 @@ void main() {
       expect(near(_bebek), 'boun');
       expect(near(_goztepe), 'marmara');
       expect(near(_maslak), 'itu');
-      expect(near(const GeoPoint(40.9900, 28.7300)), 'iu'); // Avcılar
       expect(CampusLocator.nearestCampus(_ankara, const []), isNull);
     });
 

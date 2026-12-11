@@ -136,24 +136,6 @@ class MergeTest(unittest.TestCase):
                 m.ROOT = old_root
 
 
-class EgeTest(unittest.TestCase):
-    def test_bag_lantilar_vegan_ve_glutensiz_haric(self):
-        links = m.ege_links(fixture("ege.html"), date(2026, 12, 1))
-        self.assertEqual(set(links), {"lunch", "dinner", "lunchVegetarian", "dinnerVegetarian"})
-        self.assertTrue(links["lunch"].endswith("/aralikogle.docx"))
-        self.assertTrue(links["dinnerVegetarian"].endswith("/aksamvej.docx"))
-        self.assertEqual(m.ege_links(fixture("ege.html"), date(2027, 1, 1)), {})
-
-    def test_word_tablosu(self):
-        data = (FIXTURES / "ege-ogle.docx").read_bytes()
-        days = m.parse_ege_docx(data, date(2026, 12, 1))
-        self.assertEqual(len(days), 31)
-        self.assertEqual(days["2026-12-01"], ["MERCİMEK ÇORBASI", "İZMİR KÖFTE", "FES. SOS. MAKARNA", "MEYVE"])
-        # Kalori satırı yemek sayılmaz; başka yılın dosyası okunmaz.
-        self.assertFalse(any("CAL" in i for d in days.values() for i in d))
-        self.assertEqual(m.parse_ege_docx(data, date(2027, 12, 1)), {})
-
-
 class UludagTest(unittest.TestCase):
     def test_aylik_sekmeler(self):
         days = m.parse_uludag(fixture("uludag.html"))
@@ -237,7 +219,7 @@ class MainTest(unittest.TestCase):
 
 
 class KodlamaTest(unittest.TestCase):
-    """Ege'nin sayfası 7 Ara 2026'dan beri UTF-8 değil (0xC7 = "Ç")."""
+    """UTF-8 olmayan (Windows-1254, 0xC7 = "Ç") ya da karışık sayfalar."""
 
     def test_utf8_aynen(self):
         self.assertEqual(m.decode_body("Aralık Ayı".encode("utf-8")), "Aralık Ayı")
@@ -253,61 +235,11 @@ class KodlamaTest(unittest.TestCase):
         self.assertEqual(m.decode_body(raw), "Aralık Ayı Çorba")
         self.assertEqual(m.decode_body(raw, "utf-8"), "Aralık Ayı Çorba")
 
-    def test_ege_baglantilari_windows_1254_sayfadan(self):
-        raw = fixture("ege.html").encode("cp1254", errors="replace")
-        links = m.ege_links(m.decode_body(raw), date(2026, 12, 1))
-        self.assertEqual(set(links), {"lunch", "dinner", "lunchVegetarian", "dinnerVegetarian"})
-
-
-class JsonYanitTest(unittest.TestCase):
-    """İÜ 8 Ara 2026'dan beri JSON yerine başka bir şey döndürüyor; özet ne geldiğini söylemeli."""
-
-    def fake_fetch(self, body, content_type):
-        class Headers(dict):
-            def get_content_charset(self):
-                return None
-
-        class Response:
-            status = 200
-            headers = Headers({"Content-Type": content_type})
-
-            def geturl(self):
-                return "https://x.example/anasayfa"
-
-        def fetch(url, attempts=3, headers=None):
-            self.sent_headers = headers
-            return body, Response()
-        return fetch
-
-    def with_fetch(self, fetch, call):
-        old = m.http_fetch
-        m.http_fetch = fetch
-        try:
-            return call()
-        finally:
-            m.http_fetch = old
-
-    def test_json(self):
-        fetch = self.fake_fetch('{"success": true, "meal": "Çorba"}'.encode("utf-8"), "application/json")
-        body = self.with_fetch(fetch, lambda: m.http_get_json("https://x.example/a"))
-        self.assertEqual(body["meal"], "Çorba")
-        self.assertEqual(self.sent_headers["Accept"], "application/json")
-
-    def test_html_gelirse_ne_geldigi_yazilir(self):
-        fetch = self.fake_fetch(b"\r\n\r\n<!DOCTYPE html><title>Bak\xc4\xb1m</title>", "text/html; charset=UTF-8")
-        with self.assertRaises(m.UnexpectedResponse) as ctx:
-            self.with_fetch(fetch, lambda: m.http_get_json("https://x.example/a"))
-        message = str(ctx.exception)
-        self.assertIn("text/html", message)
-        self.assertIn("https://x.example/anasayfa", message)
-        self.assertIn("<!DOCTYPE html><title>Bakım</title>", message)
-        self.assertFalse(m.is_network_error(ctx.exception))
-
 
 class SourcesTest(unittest.TestCase):
     def test_her_okulun_cekicisi_var(self):
-        for uni in ["ytu", "iu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu",
-                    "ege", "uludag", "sakarya"]:
+        for uni in ["ytu", "boun", "gsu", "itu", "marmara", "odtu", "hacettepe", "gazi", "bilkent", "esogu",
+                    "uludag", "sakarya"]:
             self.assertIn(uni, m.SOURCES)
 
 

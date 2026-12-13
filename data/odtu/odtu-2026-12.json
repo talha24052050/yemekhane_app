@@ -375,20 +375,20 @@
    "lunchVegetarian": [
     "YARMA ÇORBA",
     "SEBZE GÜVEÇ",
-    "PEYNİRLİ MAKARNA",
+    "SOSLU MAKARNA",
     "MEYVE"
    ],
    "dinner": [
     "YARMA ÇORBA",
-    "SEBZE GÜVEÇ",
+    "PATATES YEMEĞİ",
     "KIYMALI MAKARNA",
-    "MEYVE"
+    "PORTAKAL"
    ],
    "dinnerVegetarian": [
     "YARMA ÇORBA",
-    "SEBZE GÜVEÇ",
-    "PEYNİRLİ MAKARNA",
-    "MEYVE"
+    "PATATES YEMEĞİ",
+    "SOSLU MAKARNA",
+    "PORTAKAL"
    ]
   },
   {

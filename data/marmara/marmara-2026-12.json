@@ -144,6 +144,86 @@
     "Nohutlu Pirinç Pilavı (287 kcal)",
     "Supangle (230 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "lunch": [
+    "Kaşarlı Domates Çorbası (130 kcal)",
+    "Çiftlik Kebabı (295 kcal)",
+    "KFC Tavuk (Alternatif)",
+    "Soslu Makarna (270 kcal)",
+    "Ayran/Limonata (100 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Kaşarlı Domates Çorbası (130 kcal)",
+    "Bamya Yemeği (180 kcal)",
+    "Soslu Makarna (270 kcal)",
+    "Ayran/Limonata (100 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "lunch": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Tavuklu Kış Türlüsü (295 kcal)",
+    "Etli Kuru Fasulye (Alternatif)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Baklava (300 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Kuru Fasulye (225 kcal)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Baklava (300 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "lunch": [
+    "Tarhana Çorbası (110 kcal)",
+    "Sebzeli Anne Köftesi (330 kcal)",
+    "Tavuk Pirzola (Alternatif)",
+    "Peynirli Makarna (270 kcal)",
+    "Karışık Turşu (15 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tarhana Çorbası (110 kcal)",
+    "Kabak Kalye (120 kcal)",
+    "Peynirli Makarna (270 kcal)",
+    "Karışık Turşu (15 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "lunch": [
+    "Mercimek Çorbası (110 kcal)",
+    "Mantı (365 kcal)",
+    "Etli Biber Dolma Ve Yoğurt (Alternatif)",
+    "Sebze Graten (425 kcal)",
+    "Kazandibi (305 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (110 kcal)",
+    "Biber Dolma/Yoğurt (290 kcal)",
+    "Sebze Graten (425 kcal)",
+    "Kazandibi (305 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "lunch": [
+    "Sebze çorbası (100 kcal)",
+    "Macar Gulaş (365 kcal)",
+    "İnegöl Köfte (Alternatif)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Portakal (96 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorbası (100 kcal)",
+    "Barbunya Yemeği (235 kcal)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Portakal (96 kcal)"
+   ]
   }
  ]
 }

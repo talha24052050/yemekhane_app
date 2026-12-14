@@ -263,34 +263,6 @@
    ]
   },
   {
-   "date": "2026-12-14",
-   "lunch": [
-    "Mercimek Çorba",
-    "Piliç Nugget",
-    "Domates Soslu Makarna",
-    "Keşkül",
-    "Armut"
-   ],
-   "lunchVegetarian": [
-    "Mercimek Çorba",
-    "Falafel",
-    "Domates Soslu Makarna",
-    "Armut"
-   ],
-   "dinner": [
-    "Şehriye Çorba",
-    "Soslu Midi Köfte",
-    "Gül Böreği",
-    "Bülbül Yuvası",
-    "Mandalina"
-   ],
-   "dinnerVegetarian": [
-    "Şehriye Çorba",
-    "Etsiz Nohut",
-    "Pirinç Pilav"
-   ]
-  },
-  {
    "date": "2026-12-15",
    "lunch": [
     "Tarhana Çorba",

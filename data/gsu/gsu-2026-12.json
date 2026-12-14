@@ -263,8 +263,13 @@
    ]
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "lunch": [
+    "Mercimek Çorba",
+    "Piliç Nugget",
+    "Domates Soslu Makarna",
+    "Keşkül",
+    "Armut",
     "Tarhana Çorba",
     "Etli Kuru Fasulye",
     "Pirinç Pilav",
@@ -272,12 +277,21 @@
     "Portakal"
    ],
    "lunchVegetarian": [
+    "Mercimek Çorba",
+    "Falafel",
+    "Domates Soslu Makarna",
+    "Armut",
     "Domates Çorba",
     "Gemici Kuru Fasulye",
     "Pirinç Pilav",
     "Elmalı Bisküvi Tatlısı"
    ],
    "dinner": [
+    "Şehriye Çorba",
+    "Soslu Midi Köfte",
+    "Gül Böreği",
+    "Bülbül Yuvası",
+    "Mandalina",
     "Erişte Çorba",
     "Orman Kebap",
     "Patlıcanlı Bulgur Pilav",
@@ -285,6 +299,9 @@
     "Elma"
    ],
    "dinnerVegetarian": [
+    "Şehriye Çorba",
+    "Etsiz Nohut",
+    "Pirinç Pilav",
     "Erişte Çorba",
     "Ispanak",
     "Patlıcanlı Bulgur Pilav",

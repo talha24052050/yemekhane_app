@@ -1039,6 +1039,30 @@
     "Siyah Zeytin",
     "Tahin Pekmez",
     "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tandır Çorbası (260 kcal)",
+    "Yoğ. Kıy. Ispanak (408 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinner": [
+    "Tandır Çorbası (260 kcal)",
+    "Yoğ. Kıy. Ispanak (408 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tandır Çorbası (260 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Hoşaf (211 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Tandır Çorbası (260 kcal)",
+    "Etsiz Ispanak (308 kcal)",
+    "Cevizli Erişte (452 kcal)",
+    "Hoşaf (211 kcal)"
    ]
   },
   {
@@ -1053,6 +1077,30 @@
     "Yeşil Zeytin",
     "Tereyağ-Bal",
     "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Tarhana Çorbası (208 kcal)",
+    "Julyen Kebap (p.patates) (614 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Tarhana Çorbası (208 kcal)",
+    "Julyen Kebap (p.patates) (614 kcal)",
+    "Kırmızı Lahana Havuç Salatası (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Turşu (20 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Etsiz Taze Fasulye (198 kcal)",
+    "Turşu (20 kcal)",
+    "Kış Salatası (123 kcal)",
+    "Tahin Helvası (425 kcal)"
    ]
   },
   {
@@ -1067,6 +1115,30 @@
     "Siyah Zeytin",
     "Tereyağ-Reçel",
     "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Alaca Çorbası (200 kcal)",
+    "Etli Terbiyeli Kereviz (260 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinner": [
+    "Alaca Çorbası (200 kcal)",
+    "Etli Terbiyeli Kereviz (260 kcal)",
+    "Fırın Makarna (491 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Alaca Çorbası (200 kcal)",
+    "Etsiz Kereviz (257 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Alaca Çorbası (200 kcal)",
+    "Etsiz Kereviz (257 kcal)",
+    "Soslu Makarna (375 kcal)",
+    "Meyve (130 kcal)"
    ]
   },
   {
@@ -1081,6 +1153,30 @@
     "Yeşil Zeytin",
     "Fındık Ezmesi",
     "Ekmek (50 gr)"
+   ],
+   "lunch": [
+    "Mercimek Çorbası (230 kcal)",
+    "Hindi Fileto (207 kcal)",
+    "Mor Dünya Salatası (170 kcal)",
+    "Ayva Tatlısı (380 kcal)"
+   ],
+   "dinner": [
+    "Mercimek Çorbası (230 kcal)",
+    "Hindi Fileto (207 kcal)",
+    "Mor Dünya Salatası (170 kcal)",
+    "Ayva Tatlısı (380 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Bezelye (276 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
+    "Meyve (130 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorbası (230 kcal)",
+    "Etsiz Bezelye (276 kcal)",
+    "Kırmızı Lahana Salata (184 kcal)",
+    "Meyve (130 kcal)"
    ]
   }
  ]

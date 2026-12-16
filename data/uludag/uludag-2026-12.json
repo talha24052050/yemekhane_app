@@ -432,10 +432,10 @@
    "lunchVegetarian": [
     "Kırmızı Mercimek Çorba",
     "Sebzeli Kuru Börülce",
-    "Zeytinyağlı Taze Fasülye",
     "Yoğurtlu Makarna Salatası",
     "Patates Salatası",
-    "Ayva Tatlısı"
+    "Ayva Tatlısı",
+    "Zeytinyağlı Şakşuka"
    ],
    "dinnerVegetarian": [
     "Naneli Yoğurt Çorba",
@@ -462,9 +462,9 @@
   {
    "date": "2026-12-16",
    "lunch": [
-    "Fırın Köfte / Patates Kızartması",
+    "Kıymalı Bezelye",
     "Abant Çorba",
-    "Sebzeli Pirinç Pilavı",
+    "Arpa Şehriyeli Pirinç Pilavı",
     "Portakal"
    ],
    "dinner": [
@@ -477,9 +477,9 @@
     "Abant Çorba",
     "Sebzeli Nohut",
     "Zeytinyağlı Brokoli - Havuç",
-    "Sebzeli Pirinç Pilavı",
     "Köpoğlu",
-    "Meyve"
+    "Meyve",
+    "Arpa Şehriyeli Pirinç Pilavı"
    ],
    "dinnerVegetarian": [
     "Sütlü Domates Çorba",

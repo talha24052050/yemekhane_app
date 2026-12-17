@@ -336,8 +336,8 @@
     "SARAY ÇORBASI",
     "ANKARA TAVA",
     "SEBZE GRATEN",
-    "AKDENİZ SALATASI",
-    "LOKMA TATLISI"
+    "LOKMA TATLISI",
+    "KOLA"
    ]
   },
   {
@@ -365,7 +365,7 @@
     "EKŞİLİ KÖFTE",
     "ARRABİATA SOSLU MAKARNA",
     "PORTAKAL",
-    "MEVSİM SALATASI"
+    "BROKOLİ SALATASI"
    ],
    "dinner": [
     "DÜĞÜN ÇORBASI",
@@ -388,37 +388,20 @@
     "KREMALI DOMATES ÇORBASI",
     "BÖFSTROGONOF",
     "BULGUR PİLAVI",
-    "AKDENİZ SALATASI",
     "ELMA",
+    "YOĞURTLU YEŞİL MERCİMEK SALATASI",
     "GARNİTÜR PATATES KIZARTMASI"
    ]
   },
   {
    "date": "2026-12-23",
    "lunch": [
-    "ALACA ÇORBASI",
-    "KIYMALI PIRASA",
-    "PEYNİRLİ MİLFÖY BÖREĞİ",
-    "MELEK PİLAVI",
-    "AYRAN",
-    "BADEMLİ MUHALLEBİ"
-   ],
-   "dinner": [
-    "ANDALOZ ÇORBASI",
-    "HASANPAŞA KÖFTE",
-    "SOSLU MAKARNA",
-    "RUS SALATASI",
-    "KOLA"
-   ]
-  },
-  {
-   "date": "2026-12-24",
-   "lunch": [
     "KREMALI BROKOLİ ÇORBASI",
     "PİLİÇ PİRZOLA",
-    "KABAK TARATOR",
+    "PİRİNÇ PİLAVI",
+    "RUS SALATASI",
     "HAVUÇ-TURP SALATASI",
-    "GARNİTÜR PATATES KIZARTMASI"
+    "GARNİTÜR ELMA DİLİM PATATES KIZARTMASI"
    ],
    "dinner": [
     "OSMANLI ÇORBASI",
@@ -429,13 +412,30 @@
    ]
   },
   {
+   "date": "2026-12-24",
+   "lunch": [
+    "ALACA ÇORBASI",
+    "KIYMALI PIRASA",
+    "PEYNİRLİ MİLFÖY BÖREĞİ",
+    "AYRAN",
+    "BADEMLİ MUHALLEBİ"
+   ],
+   "dinner": [
+    "ANDALOZ ÇORBASI",
+    "HASANPAŞA KÖFTE",
+    "SOSLU MAKARNA",
+    "HAVUÇ TARATOR",
+    "KOLA"
+   ]
+  },
+  {
    "date": "2026-12-25",
    "lunch": [
     "MERCİMEK ÇORBASI",
     "SOSYETE MANTISI",
     "FASULYE PİLAKİ",
     "LİMONATA",
-    "MEVSİM SALATASI"
+    "KEMALPAŞA TATLISI"
    ],
    "dinner": [
     "YAYLA ÇORBASI",
@@ -452,7 +452,7 @@
     "TAS KEBABI",
     "BULGUR PİLAVI",
     "MISIRLI YOĞURT",
-    "BROKOLİ SALATASI",
+    "MANDALİNA",
     "GARNİTÜR PATATES PÜRESİ"
    ],
    "dinner": [
@@ -477,7 +477,7 @@
     "PİLİÇ KAVURMA",
     "PİRİNÇ PİLAVI",
     "AYRAN",
-    "MEVSİM SALATASI",
+    "BROKOLİ SALATASI",
     "GARNİTÜR BUĞDAY RİSOTTO"
    ]
   },
@@ -487,8 +487,8 @@
     "TEL ŞEHRİYELİ HAVUÇ ÇORBASI",
     "YOĞURTLU JÜLYEN KEBABI",
     "SALÇALI MAKARNA",
-    "AKDENİZ SALATASI",
-    "ELMA"
+    "ELMA",
+    "HAVUÇ LAHANA SALATASI"
    ],
    "dinner": [
     "MAHLUTA ÇORBASI",
@@ -521,7 +521,7 @@
    "lunch": [
     "ALACA ÇORBASI",
     "KIYMALI KABAK",
-    "PEYNİRLİ GÜL BÖREĞİ",
+    "PEYNİRLİ KOL BÖREĞİ",
     "YOĞURT",
     "BROWNİ"
    ],

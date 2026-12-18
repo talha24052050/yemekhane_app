@@ -4,7 +4,7 @@ GitHub Actions günde iki kez çalıştırır (.github/workflows/sync-menus.yml)
 Elle çalıştırmak için:
 
     python3 tool/sync_menus.py            # hepsi
-    python3 tool/sync_menus.py iu itu     # sadece bunlar
+    python3 tool/sync_menus.py boun itu   # sadece bunlar
 
 Bu ayı ve gelecek ayı çeker. Bir ay için hiç menü yoksa (henüz yayınlanmadıysa)
 dosyaya dokunmaz. Dosya değişmediyse yeniden yazmaz, böylece boş commit olmaz.
@@ -57,8 +57,8 @@ codecs.register_error("cp1254-fallback", _cp1254_fallback)
 
 
 def decode_body(raw, charset=None):
-    """Sayfayı metne çevirir. Bazı okul siteleri (ör. Ege, 7 Ara 2026'dan beri)
-    UTF-8 yerine Windows-1254/ISO-8859-9 ya da ikisinin karışımını gönderiyor.
+    """Sayfayı metne çevirir. Bazı okul siteleri
+    UTF-8 yerine Windows-1254/ISO-8859-9 ya da ikisinin karışımını gönderebiliyor.
     Önce UTF-8 denenir; olmazsa sunucunun bildirdiği kodlama, o da yoksa
     UTF-8 + bozuk baytlar için Windows-1254."""
     try:
@@ -90,28 +90,6 @@ def http_fetch(url, attempts=3, headers=None):
 def http_get(url, attempts=3, headers=None):
     raw, response = http_fetch(url, attempts, headers)
     return decode_body(raw, response.headers.get_content_charset())
-
-
-class UnexpectedResponse(ValueError):
-    """JSON beklenen yerden başka bir şey (HTML sayfa vb.) geldi."""
-
-
-def http_get_json(url, headers=None):
-    """JSON GET. Gelen şey JSON değilse, Actions özetinde neyin geldiği
-    görünsün diye durum kodu, içerik türü, son adres ve gövdenin başını
-    hata mesajına koyar (site değişince log açmadan anlamak için)."""
-    raw, response = http_fetch(url, headers={"Accept": "application/json", **(headers or {})})
-    text = decode_body(raw, response.headers.get_content_charset())
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError as error:
-        head = re.sub(r"\s+", " ", text[:160]).strip()
-        raise UnexpectedResponse(
-            f"JSON yerine başka bir yanıt geldi ({error}); "
-            f"HTTP {getattr(response, 'status', '?')}, "
-            f"{response.headers.get('Content-Type', 'içerik türü yok')}, "
-            f"adres {response.geturl()}, başı: {head!r}"
-        ) from error
 
 
 def days_of(month):
@@ -164,59 +142,6 @@ def fetch_ytu(month):
     )
     data = json.loads(http_get(url))
     return data if isinstance(data, list) and data else None
-
-
-# --------------------------------------------------------------------------
-# İstanbul Üniversitesi: gün + öğün başına bir JSON isteği.
-# {"success": true, "meal": "Çorba,\r\nKöfte,\r\n..."}
-# --------------------------------------------------------------------------
-IU_CATEGORIES = {
-    "breakfast": "breakfast",
-    "lunch": "lunch",
-    "dinner": "dinner",
-    # İÜ'nün tek bir vegan menüsü var; hem öğle hem akşam alternatifi sayılır.
-    "vegan": "lunchVegetarian",
-}
-
-
-def split_iu(meal):
-    """Virgül ve satır sonundan böler; parantez içindeki virgüllere dokunmaz
-    ("Patates Kızartması (Ketçap, Mayonez)" tek yemektir)."""
-    parts, depth, current = [], 0, ""
-    for ch in meal:
-        depth += ch == "("
-        depth -= ch == ")" and depth > 0
-        if depth == 0 and ch in ",\r\n":
-            parts.append(current)
-            current = ""
-        else:
-            current += ch
-    parts.append(current)
-    return [p.strip() for p in parts if p.strip()]
-
-
-def fetch_iu_day(day):
-    entry = {}
-    for category, key in IU_CATEGORIES.items():
-        url = (
-            "https://sks.istanbul.edu.tr/meals-by-date"
-            f"?date={day.isoformat()}&category={category}"
-        )
-        # Site bir AJAX uç noktası; tarayıcının gönderdiği başlıklarla istenir.
-        body = http_get_json(url, headers={"X-Requested-With": "XMLHttpRequest"})
-        time.sleep(POLITE_DELAY)
-        if body.get("success") and body.get("meal"):
-            entry[key] = split_iu(body["meal"])
-        elif category == "breakfast":
-            # Kahvaltı bile yoksa o gün kapalı; diğer öğünlere bakmaya gerek yok.
-            break
-    if "lunchVegetarian" in entry and "dinner" in entry:
-        entry["dinnerVegetarian"] = entry["lunchVegetarian"]
-    return entry
-
-
-def fetch_iu(month):
-    return fetch_day_by_day("iu", month, fetch_iu_day)
 
 
 # --------------------------------------------------------------------------
@@ -718,86 +643,6 @@ def fetch_esogu(month):
 
 
 # ==========================================================================
-# İZMİR
-# ==========================================================================
-
-# --------------------------------------------------------------------------
-# Ege: aylık Word (.docx) dosyaları. Sayfadaki bağlantılar "Aralık Ayı Öğle
-# Yemeği Menüsü" gibi; dosya adları düzensiz olduğundan bağlantı metninden
-# bulunur. Belgede tek tablo var: her hücre "01\nÇORBA\nYEMEK...\nCAL: 1500 kcal".
-# Kahvaltı eski .doc biçiminde, okunmuyor.
-# --------------------------------------------------------------------------
-EGE_URL = "https://sksdb.ege.edu.tr/tr-8417/aylik_yemek_menuleri.html"
-EGE_MENUS = (
-    ("vejeteryan öğle", "lunchVegetarian"),
-    ("vejeteryan akşam", "dinnerVegetarian"),
-    ("öğle yemeği", "lunch"),
-    ("akşam yemeği", "dinner"),
-)
-TR_MONTH_NAMES = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran",
-                  "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
-
-
-def http_get_bytes(url, attempts=3):
-    return http_fetch(url, attempts)[0]
-
-
-def ege_links(page, month):
-    """{"lunch": url, ...}: o ayın bağlantıları (vegan ve glutensiz alınmaz)."""
-    name = TR_MONTH_NAMES[month.month - 1]
-    links = {}
-    for href, text in re.findall(r'<a[^>]+href="([^"]+\.docx)"[^>]*>(.*?)</a>', page, re.S):
-        title = _tr_lower(clean(text))
-        if not title.startswith(f"{name} ay") or "vegan" in title or "glutensiz" in title:
-            continue
-        for key, meal in EGE_MENUS:
-            if key in title and meal not in links:
-                links[meal] = urllib.parse.urljoin(EGE_URL, html.unescape(href))
-                break
-    return links
-
-
-def parse_ege_docx(data, month):
-    """Word tablosundaki günler: {"2026-12-01": [...]}. Belgenin başlığındaki yıl
-    istenen aya uymuyorsa (geçen yılın dosyası) boş döner."""
-    import io
-    import zipfile
-
-    xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode("utf-8")
-    text_of = lambda frag: html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", frag)))
-    title = " ".join(text_of(p) for p in re.findall(r"<w:p[ >].*?</w:p>", xml.split("<w:tbl>")[0], re.S))
-    year = re.search(r"(20\d\d)", title)
-    if year and int(year.group(1)) != month.year:
-        return {}
-    days = {}
-    for cell in re.findall(r"<w:tc>.*?</w:tc>", xml, re.S):
-        lines = [text_of(p).strip() for p in re.findall(r"<w:p[ >].*?</w:p>", cell, re.S)]
-        lines = [l for l in lines if l]
-        if not lines or not re.fullmatch(r"\d{1,2}", lines[0]):
-            continue
-        items = [re.sub(r"\s+", " ", l) for l in lines[1:] if not re.match(r"CAL\s*:", l, re.I)]
-        try:
-            day = date(month.year, month.month, int(lines[0]))
-        except ValueError:
-            continue
-        if items:
-            days[day.isoformat()] = items
-    return days
-
-
-def fetch_ege(month):
-    links = ege_links(http_get(EGE_URL), month)
-    if "lunch" not in links:
-        return None
-    days = {}
-    for meal, url in links.items():
-        time.sleep(POLITE_DELAY)
-        for day, items in parse_ege_docx(http_get_bytes(url), month).items():
-            days.setdefault(day, {})[meal] = items
-    return [{"date": d, **days[d]} for d in sorted(days)]
-
-
-# ==========================================================================
 # BURSA
 # ==========================================================================
 
@@ -943,7 +788,6 @@ def annotate(level, uni, message):
 
 SOURCES = {
     "ytu": (fetch_ytu, "sks.yildiz.edu.tr"),
-    "iu": (fetch_iu, "sks.istanbul.edu.tr"),
     "boun": (fetch_boun, "yemekhane.bogazici.edu.tr"),
     "gsu": (fetch_gsu, "sks.gsu.edu.tr"),
     "itu": (fetch_itu, "bidb.itu.edu.tr"),
@@ -953,7 +797,6 @@ SOURCES = {
     "gazi": (fetch_gazi, "mediko.gazi.edu.tr"),
     "bilkent": (fetch_bilkent, "bais.bilkent.edu.tr"),
     "esogu": (fetch_esogu, "yemekhane.ogu.edu.tr"),
-    "ege": (fetch_ege, "sksdb.ege.edu.tr"),
     "uludag": (fetch_uludag, "uludag.edu.tr"),
     "sakarya": (fetch_sakarya, "menu.sabis.sakarya.edu.tr"),
 }

@@ -8,10 +8,9 @@ değiştirilir). "Konumumla bul" ili ve en yakın kampüsün üniversitesini
 otomatik seçer; konum izni sadece bu düğmeye basılınca istenir, konum
 cihazdan çıkmaz ve kaydedilmez. İzin vermeyen listeden elle seçer. Şu an desteklenenler:
 
-- **İstanbul:** YTÜ, Boğaziçi, Galatasaray, İstanbul Üniversitesi, İTÜ, Marmara, MSGSÜ
+- **İstanbul:** YTÜ, Boğaziçi, Galatasaray, İTÜ, Marmara, MSGSÜ
 - **Ankara:** ODTÜ, Hacettepe, Gazi, Bilkent
 - **Eskişehir:** ESOGÜ
-- **İzmir:** Ege
 - **Bursa:** Bursa Uludağ
 - **Sakarya:** Sakarya Üniversitesi
 
@@ -38,7 +37,6 @@ KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────
 | --- | --- | --- |
 | YTÜ | `sks.yildiz.edu.tr/api/food-menu` | Aylık JSON API, aynen kopyalanır |
 | Boğaziçi | `yemekhane.bogazici.edu.tr/tr/json_calendar` | Aylık JSON (takvim sayfasının kullandığı uç), kahvaltı dahil |
-| İÜ | `sks.istanbul.edu.tr/meals-by-date` | Gün + öğün başına JSON, kahvaltı dahil |
 | GSÜ | `sks.gsu.edu.tr/tr/hizmetlerimiz/yemek-menusu` | Haftalık HTML sayfası |
 | İTÜ | `bidb.itu.edu.tr/.../yemek-menu.aspx` | Gün + öğün başına HTML sayfası |
 | Marmara | `sks.marmara.edu.tr/yemek` | Haftalık HTML sayfası (hafta içi öğle, vejetaryen menü, kaloriler); geçmiş günler dosyada korunur |
@@ -48,7 +46,6 @@ KYK ve MSGSÜ PDF'leri ──(elle, ayda 1 kez)───────────
 | Gazi | `mediko.gazi.edu.tr/.../yemek-listesi` | Birkaç haftalık HTML tablosu (hafta içi öğle; `*` işaretli yemek vejetaryen seçenek) |
 | Bilkent | `bais.bilkent.edu.tr/menu` | Haftalık HTML sayfası (fiks öğle ve akşam, vegan seçenek); geçmiş günler dosyada korunur |
 | ESOGÜ | `yemekhane.ogu.edu.tr/Menu` | Haftalık HTML sayfaları (standart ve vejetaryen menü, kaloriler) |
-| Ege | `sksdb.ege.edu.tr/tr-8417/aylik_yemek_menuleri.html` | Aylık Word (.docx) dosyaları (öğle, akşam, vejetaryen); kahvaltı eski .doc olduğu için yok |
 | Bursa Uludağ | `uludag.edu.tr/yemek` | Aylık HTML sekmesi (kahvaltı, öğle, akşam, vejetaryen); geçmiş günler dosyada korunur |
 | Sakarya | `menu.sabis.sakarya.edu.tr/Home/GetirGunlukMenu` | Gün başına HTML (öğle, kaloriler; "etsiz" satırından vejetaryen seçenek) |
 
@@ -126,7 +123,7 @@ eklenebilir. Veri Supabase'de (`kampus-sofra` projesi, Frankfurt).
 tek komutla çevrilir: `python3 tool/kyk_csv_import.py ~/Downloads/*_kyk_*.csv`.
 Sadece uygulamada üniversitesi olan illerin güncel ayı eklenir.
 
-> **Şu an:** MSGSÜ'nün Aralık listesi ve KYK İzmir/Sakarya'nın Aralık listesi
+> **Şu an:** MSGSÜ'nün Aralık listesi ve KYK Sakarya'nın Aralık listesi
 > henüz girilmedi (Bursa'da sadece 1-5 Aralık var); uygulama o günlerde
 > "henüz girilmedi" yazar.
 
@@ -134,7 +131,7 @@ Sadece uygulamada üniversitesi olan illerin güncel ayı eklenir.
 
 | Dosya | Ne yapar | Ne zaman |
 | --- | --- | --- |
-| `sync-menus.yml` | `tool/sync_menus.py` ile 6 üniversitenin menüsünü `data/`'ya yazar, değiştiyse commit atar (~6 dk) | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
+| `sync-menus.yml` | `tool/sync_menus.py` ile 12 üniversitenin menüsünü `data/`'ya yazar, değiştiyse commit atar (~6 dk) | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
 | `ci.yml` | `flutter analyze` + `flutter test` | Her PR ve `main` push'u |
 | `deploy-web.yml` | Web sürümünü GitHub Pages'e yayınlar | `lib/` veya `web/` değişince |
 | `release.yml` | İmzalı APK derleyip Releases'a ekler | `v*` tag'i push edilince |

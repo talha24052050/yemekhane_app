@@ -326,61 +326,57 @@
     "Kış Türlüsü",
     "Bulgur Pilavı",
     "Sütlaç",
-    "Muz",
-    "Yayla Çorba",
-    "Rosto Köfte",
-    "Fırın Makarna",
-    "Tavuk Göğsü",
-    "Mandalina"
+    "Muz"
    ],
    "lunchVegetarian": [
     "Şehriye Çorba",
     "Kış Türlüsü",
     "Bulgur Pilavı",
-    "Muz",
-    "Brokoli Çorba",
-    "Lahana Kavurma",
-    "Makarna",
-    "Cezerye"
+    "Muz"
    ],
    "dinner": [
     "Yayla Çorba",
     "Fransız Usulü Tavuk",
     "Soslu Makarna",
     "Şekerpare",
-    "Armut",
-    "Tarhana Çorba",
-    "Etli Nohut",
-    "Tereyağlı Pilav",
-    "Baklava",
-    "Portakal"
+    "Armut"
    ],
    "dinnerVegetarian": [
     "Sebze Çorba",
     "Mercimek Köfte",
     "Soslu Makarna",
-    "Armut",
-    "Şehriye Çorba",
-    "Etsiz Sebze",
-    "Pirinç Pilav",
-    "Zerde"
+    "Armut"
    ]
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-17",
    "lunch": [
+    "Yayla Çorba",
+    "Rosto Köfte",
+    "Fırın Makarna",
+    "Tavuk Göğsü",
+    "Mandalina",
     "Semizotlu Domates Çorba",
     "Gs Pilav",
     "Tulumba Tatlısı",
     "Elma"
    ],
    "lunchVegetarian": [
+    "Brokoli Çorba",
+    "Lahana Kavurma",
+    "Makarna",
+    "Cezerye",
     "Semizotlu Domates Çorba",
     "Taze Börülce",
     "İç Pilav",
     "Elma"
    ],
    "dinner": [
+    "Tarhana Çorba",
+    "Etli Nohut",
+    "Tereyağlı Pilav",
+    "Baklava",
+    "Portakal",
     "Ezogelin Çorba",
     "Pizza",
     "Patates Kızartması",
@@ -388,6 +384,10 @@
     "Muz"
    ],
    "dinnerVegetarian": [
+    "Şehriye Çorba",
+    "Etsiz Sebze",
+    "Pirinç Pilav",
+    "Zerde",
     "Ezogelin Çorba",
     "Falafel",
     "Makarna",

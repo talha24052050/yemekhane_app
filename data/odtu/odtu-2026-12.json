@@ -548,7 +548,7 @@
    ],
    "lunch": [
     "DOMATES ÇORBA",
-    "ETLİ BEZELYE",
+    "KIYMALI BEZELYE",
     "BULGUR PİLAVI",
     "TURŞU"
    ],
@@ -560,7 +560,7 @@
    ],
    "dinner": [
     "DOMATES ÇORBA",
-    "ETLİ BEZELYE",
+    "KIYMALI BEZELYE",
     "BULGUR PİLAVI",
     "TURŞU"
    ],
@@ -578,26 +578,26 @@
    ],
    "lunch": [
     "NANELİ KEŞKEK ÇORBA",
-    "MANTARLI ET SOTE",
-    "SEBZELİ MAKARNA",
+    "AKDENİZ KÖFTE",
+    "SOSLU MAKARNA",
     "MEYVE"
    ],
    "lunchVegetarian": [
     "NANELİ KEŞKEK ÇORBA",
     "MANTAR GRATEN",
-    "SEBZELİ MAKARNA",
+    "SOSLU MAKARNA",
     "MEYVE"
    ],
    "dinner": [
     "NANELİ KEŞKEK ÇORBA",
-    "MANTARLI ET SOTE",
-    "SEBZELİ MAKARNA",
+    "AKDENİZ KÖFTE",
+    "SOSLU MAKARNA",
     "MEYVE"
    ],
    "dinnerVegetarian": [
     "NANELİ KEŞKEK ÇORBA",
     "MANTAR GRATEN",
-    "SEBZELİ MAKARNA",
+    "SOSLU MAKARNA",
     "MEYVE"
    ]
   },
@@ -608,25 +608,25 @@
    ],
    "lunch": [
     "ŞEHRİYE ÇORBA",
-    "TAVUKLU BELEN TAVA",
+    "ETLİ NOHUT",
     "PİRİNÇ PİLAVI",
     "AYRAN"
    ],
    "lunchVegetarian": [
     "ŞEHRİYE ÇORBA",
-    "YUMURTALI ISPANAK",
+    "NOHUT",
     "PİRİNÇ PİLAVI",
     "AYRAN"
    ],
    "dinner": [
     "ŞEHRİYE ÇORBA",
-    "SEBZE OGRATEN",
+    "KURU KÖFTE (PATATES)",
     "BULGUR PİLAVI",
     "MUZLU PUDİNG"
    ],
    "dinnerVegetarian": [
     "ŞEHRİYE ÇORBA",
-    "SEBZE GRATEN",
+    "NOHUT",
     "BULGUR PİLAVI",
     "MUZLU PUDİNG"
    ]
@@ -638,25 +638,25 @@
    ],
    "lunch": [
     "BROKOLİ ÇORBA",
-    "DOMATESLİ BİBERLİ BARBUNYA",
-    "KIYMALI MAKARNA",
+    "TAVUKLU BELEN TAVA",
+    "SOSLU MAKARNA",
     "KASE YOĞURT"
    ],
    "lunchVegetarian": [
     "BROKOLİ ÇORBA",
-    "DOMATESLİ BİBERLİ BARBUNYA",
+    "YEŞİL MERCİMEKLİ ISPANAK YEMEĞİ",
     "SOSLU MAKARNA",
     "KASE YOĞURT"
    ],
    "dinner": [
     "BROKOLİ ÇORBA",
-    "KURU KÖFTE (PATATES)",
+    "SEBZE OGRATEN",
     "ŞEHRİYE PİLAVI",
     "AYRAN"
    ],
    "dinnerVegetarian": [
     "BROKOLİ ÇORBA",
-    "BARBUNYA",
+    "SEBZE GRATEN",
     "ŞEHRİYE PİLAVI",
     "AYRAN"
    ]

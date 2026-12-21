@@ -224,6 +224,22 @@
     "Şehriyeli Pirinç Pilavı (225 kcal)",
     "Portakal (96 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "lunch": [
+    "Mercimek Çorbası (110 kcal)",
+    "Püreli Rosto Köfte (340 kcal)",
+    "Mantarlı Tavuk Sote (Alternatif)",
+    "Sebzeli Erişte Makarna (260 kcal)",
+    "Cacık (45 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (110 kcal)",
+    "Mantar Sote (190 kcal)",
+    "Sebzeli Erişte Makarna (260 kcal)",
+    "Cacık (45 kcal)"
+   ]
   }
  ]
 }

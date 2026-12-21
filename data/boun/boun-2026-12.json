@@ -984,14 +984,14 @@
     "Melek Pilavı",
     "Domatesli Bulgur Pilavı",
     "Turşu",
-    "Ayran",
-    "Balkabağı Tatlısı"
+    "Balkabağı Tatlısı",
+    "Kefir"
    ],
    "dinner": [
     "Ezogelin Çorba",
     "Çiftlik Köfte",
-    "Kekik Soslu Spagetti",
     "Mısırlı Pirinç Pilavı",
+    "Kekik Soslu Makarna",
     "Yoğurt",
     "Meyve",
     "Soda"
@@ -1007,8 +1007,8 @@
    "dinnerVegetarian": [
     "Ezogelin Çorba",
     "Sebze Güveç",
-    "Kekik Soslu Spagetti",
     "Mısırlı Pirinç Pilavı",
+    "Kekik Soslu Makarna",
     "Meyve",
     "Soda"
    ],

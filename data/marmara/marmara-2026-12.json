@@ -240,6 +240,70 @@
     "Sebzeli Erişte Makarna (260 kcal)",
     "Cacık (45 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "lunch": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Etli Nohut (285 kcal)",
+    "Fırında Tavuklu Sebze Yemeği (Alternatif)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Tulumba Tatlısı (300 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Nohut Yemeği (250 kcal)",
+    "Şehriyeli Pirinç Pilavı (225 kcal)",
+    "Tulumba Tatlısı (300 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "lunch": [
+    "Şehriye Çorbası (100 kcal)",
+    "Et Yahni (355 kcal)",
+    "Soslu Köfte (Alternatif)",
+    "Peynirli Su Böreği (390 kcal)",
+    "Mevsim Salatası (50 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorbası (100 kcal)",
+    "Pırasa Yemeği (285 kcal)",
+    "Peynirli Su Böreği (390 kcal)",
+    "Mevsim Salata (50 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "lunch": [
+    "Köy Çorbası (125 kcal)",
+    "Etli Kış Türlüsü (295 kcal)",
+    "Tavuklu Bezelye Yemeği (Alternatif)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Muz (130 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Köy Çorbası (125 kcal)",
+    "Kış Türlüsü (270 kcal)",
+    "Mısırlı Pirinç Pilavı (320 kcal)",
+    "Muz (130 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "lunch": [
+    "Tarhana Çorbası (110 kcal)",
+    "İskender (380 kcal)",
+    "Soslu Tavuk Kanat (Alternatif)",
+    "Mercimekli Bulgur Pilavı (250 kcal)",
+    "Cevizli Kabak Tatlısı (320 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Tarhana Çorbası (110 kcal)",
+    "Ispanak yemeği (230 kcal)",
+    "Mercimekli Bulgur Pilavı (250 kcal)",
+    "Cevizli Kabak Tatlısı (320 kcal)"
+   ]
   }
  ]
 }

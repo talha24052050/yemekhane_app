@@ -406,8 +406,13 @@
    ]
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "lunch": [
+    "Mantar Çorba",
+    "Ekşili Köfte",
+    "Erişte",
+    "Baklava",
+    "Portakal",
     "Ezogelin Çorba",
     "Kıy. Taze Fasulye",
     "Tereyağlı Pirinç Pilav",
@@ -415,12 +420,21 @@
     "Armut"
    ],
    "lunchVegetarian": [
+    "Mantar Çorba",
+    "Mercimek Yemeği",
+    "Erişte",
+    "Su Muhallebisi",
     "Ezogelin Çorba",
     "Taze Fasulye",
     "Pirinç Pilav",
     "Armut"
    ],
    "dinner": [
+    "Yayla Çorba",
+    "Çıtır Tavuk",
+    "Soslu Makarna",
+    "Portakallı Keşkül",
+    "Elma",
     "Fes Domates Çorba",
     "Püreli Et Sote",
     "Mini Rulo Börek",
@@ -428,6 +442,10 @@
     "Mandalina"
    ],
    "dinnerVegetarian": [
+    "Şehriye Çorba",
+    "Brüksel Lahana",
+    "Soslu Makarna",
+    "Elma",
     "Fes Domates Çorba",
     "Bamya",
     "Erişte",
@@ -510,8 +528,8 @@
    ],
    "dinner": [
     "Ezogelin Çorba",
-    "Kaşarlı Cantık",
-    "Zetyinli Makarna",
+    "Pizza",
+    "Patates Kızartması",
     "Profiterol",
     "Muz"
    ],

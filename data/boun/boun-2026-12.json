@@ -1184,14 +1184,29 @@
   },
   {
    "date": "2026-12-25",
+   "lunch": [
+    "Tavuk Suyu Çorba",
+    "Hünkar Beğendi",
+    "Bulgur Pilavı",
+    "Mısırlı Pirinç Pilavı",
+    "Şekerpare",
+    "Ayran",
+    "Meyve"
+   ],
    "dinner": [
     "Şehriye Çorba",
-    "Tas Kebabı",
+    "Paris Soslu Tavuk",
     "İç Pilav",
     "Sebzeli Bulgur Pilavı",
     "Yoğurt",
     "Mor Salata",
     "Soda"
+   ],
+   "lunchVegetarian": [
+    "Mantar Güveç",
+    "Bulgur Pilavı",
+    "Mısırlı Pirinç Pilavı",
+    "Meyve"
    ],
    "dinnerVegetarian": [
     "Şehriye Çorba",

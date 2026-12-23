@@ -770,32 +770,32 @@
   {
    "date": "2026-12-25",
    "lunch": [
-    "Arnavut Ciğeri",
+    "Orman Kebabı",
     "Ezogelin Çorba",
-    "Arpa Şehriyeli Pirinç Pilavı",
-    "Mevsim Salata"
+    "Salçalı Bulgur Pilavı",
+    "Pembe Sultan"
    ],
    "dinner": [
-    "Kıymalı Kuru Fasülye",
-    "Tavuksuyu Çorba",
-    "Bulgur Pilavı",
-    "Kalburabastı"
+    "Fırın Somon",
+    "Kırmızı Mercimek Çorba",
+    "Patates Salatası",
+    "Ayva Tatlısı"
    ],
    "lunchVegetarian": [
     "Ezogelin Çorba",
-    "Sebzeli Kuru Fasülye",
-    "Karnabahar Graten",
-    "Arpa Şehriyeli Pirinç Pilavı",
-    "Mevsim Salata",
-    "Yoğurt"
+    "Mantar Sote",
+    "Zeytinyağlı Pırasa",
+    "Salçalı Bulgur Pilavı",
+    "Pembe Sultan",
+    "Meyve"
    ],
    "dinnerVegetarian": [
-    "Kremalı Mantar Çorba",
-    "Nohut Tava",
-    "Zeytinyağlı Bezelye",
-    "Bulgur Pilavı",
-    "Biber Borani",
-    "Kalburabastı"
+    "Kırmızı Mercimek Çorba",
+    "Kuru Börülce Salatası",
+    "Zeytinyağlı Portakallı Kereviz",
+    "Patates Salatası",
+    "Mütebbel",
+    "Ayva Tatlısı"
    ],
    "breakfast": [
     "Peynirli Poğaça",
@@ -902,32 +902,32 @@
   {
    "date": "2026-12-30",
    "lunch": [
-    "Orman Kebabı",
+    "Arnavut Ciğeri",
     "Ezogelin Çorba",
-    "Salçalı Bulgur Pilavı",
-    "Pembe Sultan"
+    "Arpa Şehriyeli Pirinç Pilavı",
+    "Mevsim Salata"
    ],
    "dinner": [
-    "Fırın Somon",
-    "Kırmızı Mercimek Çorba",
-    "Patates Salatası",
-    "Ayva Tatlısı"
+    "Kıymalı Kuru Fasülye",
+    "Tavuksuyu Çorba",
+    "Bulgur Pilavı",
+    "Kalburabastı"
    ],
    "lunchVegetarian": [
     "Ezogelin Çorba",
-    "Mantar Sote",
-    "Zeytinyağlı Pırasa",
-    "Salçalı Bulgur Pilavı",
-    "Pembe Sultan",
-    "Meyve"
+    "Sebzeli Kuru Fasülye",
+    "Karnabahar Graten",
+    "Arpa Şehriyeli Pirinç Pilavı",
+    "Mevsim Salata",
+    "Yoğurt"
    ],
    "dinnerVegetarian": [
-    "Kırmızı Mercimek Çorba",
-    "Kuru Börülce Salatası",
-    "Zeytinyağlı Portakallı Kereviz",
-    "Patates Salatası",
-    "Mütebbel",
-    "Ayva Tatlısı"
+    "Kremalı Mantar Çorba",
+    "Nohut Tava",
+    "Zeytinyağlı Bezelye",
+    "Bulgur Pilavı",
+    "Biber Borani",
+    "Kalburabastı"
    ],
    "breakfast": [
     "Patatesli Gül Böreği",

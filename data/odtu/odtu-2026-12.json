@@ -698,7 +698,7 @@
    ],
    "lunch": [
     "SEBZE ÇORBA",
-    "MACAR KÖFTE",
+    "PÜRELİ KÖFTE",
     "ŞEHRİYE PİLAVI",
     "AYRAN"
    ],
@@ -850,25 +850,25 @@
     "TARHANA ÇORBA",
     "YOĞURTLU SOSLU İÇLİ KÖFTE",
     "SEBZE SOTE",
-    "AYRAN"
+    "MEYVE"
    ],
    "lunchVegetarian": [
     "TARHANA ÇORBA",
     "Vegan İçli Köfte",
     "SEBZE SOTE",
-    "AYRAN"
+    "MEYVE"
    ],
    "dinner": [
     "TARHANA ÇORBA",
     "KARNABAHAR GRATEN",
     "TAVUKLU BULGUR PİLAVI",
-    "AYRAN"
+    "MEYVE"
    ],
    "dinnerVegetarian": [
     "TARHANA ÇORBA",
     "KARNABAHAR GRATEN",
     "BULGUR PİLAVI",
-    "AYRAN"
+    "MEYVE"
    ]
   },
   {
@@ -910,25 +910,25 @@
     "ALBİBER ÇORBA",
     "PİLİÇ ORMAN KEBAP",
     "SALÇALI MAKARNA",
-    "MEYVE"
+    "AYRAN"
    ],
    "lunchVegetarian": [
     "ALBİBER ÇORBA",
     "YUMURTALI ISPANAK",
     "SALÇALI MAKARNA",
-    "MEYVE"
+    "AYRAN"
    ],
    "dinner": [
     "ALBİBER ÇORBA",
     "PİLİÇ ORMAN KEBAP",
     "SALÇALI MAKARNA",
-    "MEYVE"
+    "AYRAN"
    ],
    "dinnerVegetarian": [
     "ALBİBER ÇORBA",
     "YUMURTALI ISPANAK",
     "SALÇALI MAKARNA",
-    "MEYVE"
+    "AYRAN"
    ]
   }
  ]

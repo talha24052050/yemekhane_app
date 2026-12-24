@@ -441,49 +441,36 @@
     "Kıy. Taze Fasulye",
     "Tereyağlı Pirinç Pilav",
     "Çikolatalı Puding",
-    "Armut",
-    "Terbiyeli Sebze Çorba",
-    "Tas Kebap",
-    "Bulgur Pilavı",
-    "Sütlaç",
-    "Muz"
+    "Armut"
    ],
    "lunchVegetarian": [
     "Ezogelin Çorba",
     "Taze Fasulye",
     "Pirinç Pilav",
-    "Armut",
-    "Sebze Çorba",
-    "Mercimek Köfte",
-    "Bulgur Pilavı",
-    "Hurma Topu"
+    "Armut"
    ],
    "dinner": [
     "Fes Domates Çorba",
     "Püreli Et Sote",
     "Mini Rulo Börek",
     "Kemalpaşa",
-    "Mandalina",
-    "Kremalı Mantar Çorba",
-    "Kıymalı Mercimek",
-    "Arpa Şehriye Pilav",
-    "Lokma",
-    "Portakal"
+    "Mandalina"
    ],
    "dinnerVegetarian": [
     "Fes Domates Çorba",
     "Bamya",
     "Erişte",
-    "Elmalı Bisküvi Tatlısı",
-    "Mantar Çorba",
-    "Çılgın Mercimek",
-    "Arpa Şehriye Pilav",
-    "Portakal"
+    "Elmalı Bisküvi Tatlısı"
    ]
   },
   {
-   "date": "2026-12-24",
+   "date": "2026-12-23",
    "lunch": [
+    "Terbiyeli Sebze Çorba",
+    "Tas Kebap",
+    "Bulgur Pilavı",
+    "Sütlaç",
+    "Muz",
     "Mercimek Çorba",
     "Etli Sarma",
     "Su Böreği",
@@ -492,12 +479,21 @@
     "Elma"
    ],
    "lunchVegetarian": [
+    "Sebze Çorba",
+    "Mercimek Köfte",
+    "Bulgur Pilavı",
+    "Hurma Topu",
     "Mercimek Çorba",
     "Etsiz Dolma",
     "Makarna",
     "Elma"
    ],
    "dinner": [
+    "Kremalı Mantar Çorba",
+    "Kıymalı Mercimek",
+    "Arpa Şehriye Pilav",
+    "Lokma",
+    "Portakal",
     "Buğday Çorba",
     "Izgara Köfte",
     "Bulgur Pilav",
@@ -505,6 +501,10 @@
     "Armut"
    ],
    "dinnerVegetarian": [
+    "Mantar Çorba",
+    "Çılgın Mercimek",
+    "Arpa Şehriye Pilav",
+    "Portakal",
     "Ispanak Çorba",
     "Falafel",
     "Bulgur Pilav",

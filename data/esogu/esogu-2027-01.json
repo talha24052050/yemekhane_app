@@ -1,0 +1,275 @@
+{
+ "source": "yemekhane.ogu.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-04",
+   "lunch": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ET DÖNER (447 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinner": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ET DÖNER (447 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "lunchVegetarian": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "MANTAR SOTE (345 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "MANTAR SOTE (345 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "AYRAN (67 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "lunch": [
+    "TARHANA ÇORBA (178 kcal)",
+    "TERBİYELİ KÖFTE (320 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEŞKÜL (295 kcal)"
+   ],
+   "dinner": [
+    "TARHANA ÇORBA (178 kcal)",
+    "TERBİYELİ KÖFTE (320 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEŞKÜL (295 kcal)"
+   ],
+   "lunchVegetarian": [
+    "TARHANA ÇORBA (168 kcal)",
+    "ETSİZ MEVSİM TÜRLÜ (235 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEŞKÜL (295 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "TARHANA ÇORBA (168 kcal)",
+    "ETSİZ MEVSİM TÜRLÜ (235 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEŞKÜL (295 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "lunch": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "PATATESLİ FIRIN TAVUK (391 kcal)",
+    "ARPA ŞEHRİYE PİLAVI (315 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinner": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "PATATESLİ FIRIN TAVUK (391 kcal)",
+    "ARPA ŞEHRİYE PİLAVI (315 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "lunchVegetarian": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "SOSLU KARIŞIK KIZARTMA (360 kcal)",
+    "ARPA ŞEHRİYE PİLAVI (315 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "SOSLU KARIŞIK KIZARTMA (360 kcal)",
+    "ARPA ŞEHRİYE PİLAVI (315 kcal)",
+    "AYRAN (67 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "lunch": [
+    "ŞEHRİYE ÇORBA (130 kcal)",
+    "YOĞURTLU KIYMALI ISPANAK (276 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEMALPAŞA (485 kcal)"
+   ],
+   "dinner": [
+    "ŞEHRİYE ÇORBA (130 kcal)",
+    "YOĞURTLU KIYMALI ISPANAK (276 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEMALPAŞA (485 kcal)"
+   ],
+   "lunchVegetarian": [
+    "ŞEHRİYE ÇORBA (130 kcal)",
+    "ETSİZ YOĞURTLU ISPANAK YEMEĞİ (270 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEMALPAŞA (485 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "ŞEHRİYE ÇORBA (130 kcal)",
+    "ETSİZ YOĞURTLU ISPANAK YEMEĞİ (270 kcal)",
+    "SOSLU MAKARNA (326 kcal)",
+    "KEMALPAŞA (485 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "lunch": [
+    "SEBZE ÇORBA(KIŞ) (158 kcal)",
+    "ETLİ NOHUT (355 kcal)",
+    "MELEK PİLAVI (312 kcal)",
+    "TURŞU (70 kcal)"
+   ],
+   "dinner": [
+    "SEBZE ÇORBA(KIŞ) (158 kcal)",
+    "ETLİ NOHUT (355 kcal)",
+    "MELEK PİLAVI (312 kcal)",
+    "TURŞU (70 kcal)"
+   ],
+   "lunchVegetarian": [
+    "SEBZE ÇORBA(KIŞ) (158 kcal)",
+    "ETSİZ NOHUT (295 kcal)",
+    "MELEK PİLAVI (312 kcal)",
+    "TURŞU (70 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "SEBZE ÇORBA(KIŞ) (158 kcal)",
+    "ETSİZ NOHUT (295 kcal)",
+    "MELEK PİLAVI (312 kcal)",
+    "TURŞU (70 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "lunch": [
+    "DOMATES ÇORBA (161 kcal)",
+    "PATATESLİ FIRIN TAVUK (391 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "dinner": [
+    "DOMATES ÇORBA (161 kcal)",
+    "PATATESLİ FIRIN TAVUK (391 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "lunchVegetarian": [
+    "DOMATES ÇORBA (161 kcal)",
+    "ETSİZ TAZE FASULYE (240 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "DOMATES ÇORBA (161 kcal)",
+    "ETSİZ TAZE FASULYE (240 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "lunch": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "ET DÖNER (447 kcal)",
+    "BULGUR PİLAVI (245 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinner": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "ET DÖNER (447 kcal)",
+    "BULGUR PİLAVI (245 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "lunchVegetarian": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "ETSİZ BEZELYE (255 kcal)",
+    "NOHUTLU PİRİNÇ PİLAVI (345 kcal)",
+    "AYRAN (67 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "EZOGELİN ÇORBA (170 kcal)",
+    "ETSİZ BEZELYE (255 kcal)",
+    "NOHUTLU PİRİNÇ PİLAVI (345 kcal)",
+    "AYRAN (67 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "lunch": [
+    "YAYLA ÇORBA (163 kcal)",
+    "TAVUK SOTE (367 kcal)",
+    "SPAGETTİ NAPOLİTEN (355 kcal)",
+    "SUPANGLE (263 kcal)"
+   ],
+   "dinner": [
+    "YAYLA ÇORBA (163 kcal)",
+    "TAVUK SOTE (367 kcal)",
+    "SPAGETTİ NAPOLİTEN (355 kcal)",
+    "SUPANGLE (263 kcal)"
+   ],
+   "lunchVegetarian": [
+    "YAYLA ÇORBA (163 kcal)",
+    "ETSİZ YOĞURTLU ISPANAK YEMEĞİ (270 kcal)",
+    "SPAGETTİ NAPOLİTEN (355 kcal)",
+    "SUPANGLE (263 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "YAYLA ÇORBA (163 kcal)",
+    "ETSİZ YOĞURTLU ISPANAK YEMEĞİ (270 kcal)",
+    "SPAGETTİ NAPOLİTEN (355 kcal)",
+    "SUPANGLE (263 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "lunch": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ETLİ MEVSİM TÜRLÜSÜ (295 kcal)",
+    "ERİŞTE (330 kcal)",
+    "MEYVE (120 kcal)"
+   ],
+   "dinner": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ETLİ MEVSİM TÜRLÜSÜ (295 kcal)",
+    "ERİŞTE (330 kcal)",
+    "MEYVE (120 kcal)"
+   ],
+   "lunchVegetarian": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ETSİZ MEVSİM TÜRLÜ (235 kcal)",
+    "ERİŞTE (330 kcal)",
+    "MEYVE (120 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "MERCİMEK ÇORBA (164 kcal)",
+    "ETSİZ MEVSİM TÜRLÜ (235 kcal)",
+    "ERİŞTE (330 kcal)",
+    "MEYVE (120 kcal)"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "lunch": [
+    "TARHANA ÇORBA (178 kcal)",
+    "ETLİ KURU FASULYE (345 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "dinner": [
+    "TARHANA ÇORBA (178 kcal)",
+    "ETLİ KURU FASULYE (345 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "lunchVegetarian": [
+    "TARHANA ÇORBA (178 kcal)",
+    "ETSİZ KURU FASULYE (292 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ],
+   "dinnerVegetarian": [
+    "TARHANA ÇORBA (178 kcal)",
+    "ETSİZ KURU FASULYE (292 kcal)",
+    "PİRİNÇ PİLAVI (310 kcal)",
+    "CACIK (128 kcal)"
+   ]
+  }
+ ]
+}

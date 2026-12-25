@@ -470,50 +470,37 @@
     "Tas Kebap",
     "Bulgur Pilavı",
     "Sütlaç",
-    "Muz",
-    "Mercimek Çorba",
-    "Etli Sarma",
-    "Su Böreği",
-    "Ayran",
-    "Kazandibi",
-    "Elma"
+    "Muz"
    ],
    "lunchVegetarian": [
     "Sebze Çorba",
     "Mercimek Köfte",
     "Bulgur Pilavı",
-    "Hurma Topu",
-    "Mercimek Çorba",
-    "Etsiz Dolma",
-    "Makarna",
-    "Elma"
+    "Hurma Topu"
    ],
    "dinner": [
     "Kremalı Mantar Çorba",
     "Kıymalı Mercimek",
     "Arpa Şehriye Pilav",
     "Lokma",
-    "Portakal",
-    "Buğday Çorba",
-    "Izgara Köfte",
-    "Bulgur Pilav",
-    "Tel Kadayıf",
-    "Armut"
+    "Portakal"
    ],
    "dinnerVegetarian": [
     "Mantar Çorba",
     "Çılgın Mercimek",
     "Arpa Şehriye Pilav",
-    "Portakal",
-    "Ispanak Çorba",
-    "Falafel",
-    "Bulgur Pilav",
-    "Zerde"
+    "Portakal"
    ]
   },
   {
-   "date": "2026-12-25",
+   "date": "2026-12-24",
    "lunch": [
+    "Mercimek Çorba",
+    "Etli Sarma",
+    "Su Böreği",
+    "Ayran",
+    "Kazandibi",
+    "Elma",
     "Domates Çorba",
     "Mevsim Balık",
     "Pirinç Pilav",
@@ -521,12 +508,21 @@
     "Portakal"
    ],
    "lunchVegetarian": [
+    "Mercimek Çorba",
+    "Etsiz Dolma",
+    "Makarna",
+    "Elma",
     "Domates Çorba",
     "Etsiz Enginar",
     "Pirinç Pilav",
     "Cezerye"
    ],
    "dinner": [
+    "Buğday Çorba",
+    "Izgara Köfte",
+    "Bulgur Pilav",
+    "Tel Kadayıf",
+    "Armut",
     "Ezogelin Çorba",
     "Pizza",
     "Patates Kızartması",
@@ -534,6 +530,10 @@
     "Muz"
    ],
    "dinnerVegetarian": [
+    "Ispanak Çorba",
+    "Falafel",
+    "Bulgur Pilav",
+    "Zerde",
     "Ezogelin Çorba",
     "Lahana",
     "Zetyinli Makarna",

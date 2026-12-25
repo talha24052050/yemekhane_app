@@ -230,15 +230,15 @@
    "date": "2026-12-28",
    "lunch": [
     "Ezogelin Çorbası",
-    "Kıymalı Bezelye",
-    "Soslu Makarna",
-    "Yoğurt"
+    "Çoban Kavurma",
+    "Melek Pilavı",
+    "Meyve"
    ],
    "lunchVegetarian": [
     "Ezogelin Çorbası",
-    "Etsiz Bezelye",
-    "Soslu Makarna",
-    "Yoğurt"
+    "Etsiz Patates",
+    "Melek Pilavı",
+    "Meyve"
    ]
   },
   {
@@ -275,15 +275,15 @@
    "date": "2026-12-31",
    "lunch": [
     "Kafkas Çorbası",
-    "Mantarlı Çoban Kavurma",
-    "Melek Pilavı",
-    "Meyve"
+    "Kıymalı Bezelye",
+    "Soslu Makarna",
+    "Yoğurt"
    ],
    "lunchVegetarian": [
     "Kafkas Çorbası",
-    "Mantar Kavurma",
-    "Melek Pilavı",
-    "Meyve"
+    "Etsiz Bezelye",
+    "Soslu Makarna",
+    "Yoğurt"
    ]
   }
  ]

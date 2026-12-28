@@ -1,0 +1,113 @@
+{
+ "source": "bais.bilkent.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-01",
+   "lunch": [
+    "Karnabahar Çorba",
+    "Elbasan Köfte (Sebze Haşlama)",
+    "Kuskus Pilavı",
+    "Yoğurt"
+   ],
+   "lunchVegetarian": [
+    "Karnabahar Çorba",
+    "Taze Fasulye",
+    "Kuskus Pilavı",
+    "Yoğurt"
+   ],
+   "dinner": [
+    "Minestrone Çorba",
+    "Kıymalı Ispanak (Yoğurt)",
+    "Su Böreği",
+    "Elma"
+   ],
+   "dinnerVegetarian": [
+    "Minestrone Çorba",
+    "Ispanak",
+    "Su Böreği",
+    "Elma"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "lunch": [
+    "Mısır Çorba",
+    "Sicilya Usulü Tavuk (Püre)",
+    "Amasra Salata",
+    "Sütlü İrmik Tatlısı"
+   ],
+   "lunchVegetarian": [
+    "Mısır Çorba",
+    "Yufkada Pırasalı Dolma",
+    "Amasra Salata",
+    "Sütlü İrmik Tatlısı"
+   ],
+   "dinner": [
+    "Tarhana Çorba",
+    "Tas Kebap",
+    "Bulgur Pilavı",
+    "Karışık Salata"
+   ],
+   "dinnerVegetarian": [
+    "Tarhana Çorba",
+    "Mantar Sote",
+    "Bulgur Pilavı",
+    "Karışık Salata"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "lunch": [
+    "Muradiye Çorba",
+    "Etli Kuru Fasulye",
+    "Pirinç Pilavı",
+    "Turşu"
+   ],
+   "lunchVegetarian": [
+    "Muradiye Çorba",
+    "Kuru Fasulye",
+    "Pirinç Pilavı",
+    "Turşu"
+   ],
+   "dinner": [
+    "Şafak Çorba",
+    "Köri Soslu Köfte",
+    "Kaşarlı Cevizli Erişte",
+    "Çilekli Puding"
+   ],
+   "dinnerVegetarian": [
+    "Şafak Çorba",
+    "Fırın Patates",
+    "Kaşarlı Cevizli Erişte",
+    "Çilekli Puding"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "lunch": [
+    "Alaca Çorba",
+    "Orman Kebap",
+    "Mantarlı Domates Soslu Makarna",
+    "Portakal"
+   ],
+   "lunchVegetarian": [
+    "Alaca Çorba",
+    "İçli Köfte (Domates - Biber)",
+    "Mantarlı Domates Soslu Makarna",
+    "Portakal"
+   ],
+   "dinner": [
+    "Kırmızı Mercimek Çorba",
+    "Kıymalı Türlü",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ],
+   "dinnerVegetarian": [
+    "Kırmızı Mercimek Çorba",
+    "Türlü",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ]
+  }
+ ]
+}

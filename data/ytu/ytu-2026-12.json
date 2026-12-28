@@ -188,5 +188,45 @@
   "lunch2_menu": "<p>MERCİMEK ÇORBA(170kcal)</p><p>V.BEZELYE YEMEĞİ(190kcal)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>ÇİĞ KÖFTE(255kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
   "dinner_menu": "<p>ŞAFAK ÇORBA(115kcal)</p><p>SEBZELİ ET SOTE(KÜP PAT)(310kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>SARI BURMA(400kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
   "dinner2_menu": "<p>ŞAFAK ÇORBA(120kcal)</p><p>V.KURU FASULYE(220kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>SARI BURMA/MEYVE TATLISI(400kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "28.12.2026",
+  "date": "28-12-2026",
+  "date2": "28 Aralık 2026 Pazartesi",
+  "type": "",
+  "lunch_menu": "<p>TARHANA ÇORBA(105kcal)</p><p>ANNE KÖFTESİ(ketçap pat)(360kcal)</p><p>BULGUR PİLAV(ŞEHRİYELİ)(275kcal)</p><p>SARI BURMA(400kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>TARHANA ÇORBA(105kcal)</p><p>V.YEŞİL MERCİMEK YEMEĞİ</p><p>BULGUR PİLAV(310kcal)</p><p>SARI BURMA/BROWNİ(400kcal)</p><p>AYRANMEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>SEBZE ÇORBA(100kcal)</p><p>PİLİÇ ROTİ(el.dil.pat)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>BAKLİYAT SALATASI(205kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>SEBZE ÇORBA(100kcal)</p><p>V.PIRASA YEMEĞİ(NOHUTLU)(245kcal)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>BAKLİYAT SALATASI(205kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "29.12.2026",
+  "date": "29-12-2026",
+  "date2": "29 Aralık 2026 Salı",
+  "type": "",
+  "lunch_menu": "<p>ŞAFAK ÇORBA(115kcal)</p><p>ETLİ MEVSİM TÜRLÜ(205kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>HAVUÇ TARATOR/TURŞU(95kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>ŞAFAK ÇORBA(120kcal)</p><p>V.KURU FASULYE(220kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>MISIRLI MEVSİM SALATA(85kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>YAYLA ÇORBA(135kcal)</p><p>HAMBURGER MENÜ(600kcal)</p><p>P.PATATES</p><p>KEK</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>BROKOLİ ÇORBA(110kcal)</p><p>V.TAZE FASULYE(135kcal)</p><p>BULGUR PİLAV(310kcal)</p><p>KEK</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "30.12.2026",
+  "date": "30-12-2026",
+  "date2": "30 Aralık 2026 Çarşamba",
+  "type": "",
+  "lunch_menu": "<p>MERCİMEK ÇORBA(170kcal)</p><p>TAVUK BUT(el.dil.pat)(660kcal)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>KISIR(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>MERCİMEK ÇORBA(170kcal)</p><p>V.BEZELYE YEMEĞİ(190kcal)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>KISIR/MUZ TATLISI(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>KÖY ÇORBA(115kcal)</p><p>ETLİ NOHUT YEMEĞİ(295kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>CACIK/TURŞU(55kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>KÖY ÇORBA(150kcal)</p><p>V.NOHUT YEMEĞİ(235kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>CACIK/TURŞU(55kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "31.12.2026",
+  "date": "31-12-2026",
+  "date2": "31 Aralık 2026 Perşembe",
+  "type": "",
+  "lunch_menu": "<p>4 KAŞIK ÇORBA</p><p>ÇÖKERTME KEBABI(305kcal)</p><p>BULGUR PİLAVI(MEYANE)(310kcal)</p><p>HAŞHAŞLI ŞEKERPARE</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>4 KAŞIK ÇORBA</p><p>V.SEBZE KÖFTE(PİYAZ)</p><p>BULGUR PİLAV(MEYANE)(310kcal)</p><p>HAŞHAŞLI ŞEKERPARE/MEYVE</p><p>AYRAN7MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>EZOGELİN ÇORBA(195kcal)</p><p>TAVUK SOTE(küp pat.)(260kcal)</p><p>SEB.ERİŞTE(145kcal)</p><p>PORT.REVANİ(300kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>EZOGELİN ÇORBA(150kcal)</p><p>V.BARBUNYA YEMEĞİ(260kcal)</p><p>SEBZELİ ERİŞTE(145kcal)</p><p>PORT.REVANİ(300kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
  }
 ]

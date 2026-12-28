@@ -756,6 +756,87 @@
     "Mantarlı Domates Soslu Makarna",
     "Elma"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "lunch": [
+    "Şafak Çorba",
+    "Sebzeli Tavuk Sote",
+    "Peynirli Makarna",
+    "Pancarlı Bahçe Salata"
+   ],
+   "lunchVegetarian": [
+    "Şafak Çorba",
+    "Kuru Fasulye",
+    "Peynirli Makarna",
+    "Pancarlı Bahçe Salata"
+   ],
+   "dinner": [
+    "Börülce Çorba",
+    "Et Döner (Dilim Patates)",
+    "Amasra Salata",
+    "Balkabaklı Muhallebi"
+   ],
+   "dinnerVegetarian": [
+    "Börülce Çorba",
+    "Belen Köfte (Domates - Biber)",
+    "Amasra Salata",
+    "Balkabaklı Muhallebi"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "lunch": [
+    "Gulaş Çorba",
+    "Kıymalı Fırın Patates",
+    "Kaşarlı Erişte",
+    "Akdeniz Salata"
+   ],
+   "lunchVegetarian": [
+    "Gulaş Çorba",
+    "Fırın Patates",
+    "Kaşarlı Erişte",
+    "Akdeniz Salata"
+   ],
+   "dinner": [
+    "Sebze Çorba",
+    "Acem Köfte",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ],
+   "dinnerVegetarian": [
+    "Sebze Çorba",
+    "Nohut",
+    "Bulgur Pilavı",
+    "Yoğurt"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "lunch": [
+    "Domates Çorba",
+    "Hindi Tandır (Kestaneli Pilav)",
+    "Kış Salata",
+    "Sup"
+   ],
+   "lunchVegetarian": [
+    "Domates Çorba",
+    "Yufkada Mantarlı Dolma",
+    "Kış Salata",
+    "Sup"
+   ],
+   "dinner": [
+    "Yoğurt Çorba",
+    "Piliç Izgara (Sebze Haşlama)",
+    "Bahçıvan Usulü Makarna",
+    "Mandalina"
+   ],
+   "dinnerVegetarian": [
+    "Yoğurt Çorba",
+    "İçli Köfte (Sebze Haşlama)",
+    "Bahçıvan Usulü Makarna",
+    "Mandalina"
+   ]
   }
  ]
 }

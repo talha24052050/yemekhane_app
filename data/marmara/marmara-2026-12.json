@@ -304,6 +304,70 @@
     "Mercimekli Bulgur Pilavı (250 kcal)",
     "Cevizli Kabak Tatlısı (320 kcal)"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "lunch": [
+    "Mercimek Çorbası (110 kcal)",
+    "Akçaabat Köfte (285 kcal)",
+    "Tavuk Kavurma (Alternatif)",
+    "Fesleğen Soslu Makarna (330 kcal)",
+    "Ayran (47 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorbası (110 kcal)",
+    "Kabak Kalye (120 kcal)",
+    "Fesleğen Soslu Makarna (330 kcal)",
+    "Ayran (47 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "lunch": [
+    "Kaşarlı Domates Çorbası (130 kcal)",
+    "Hamburger (314 kcal)",
+    "Fırın Balık Roka Limon (Alternatif)",
+    "Patates Salatası (250 kcal)",
+    "Sütlü Nuriye (298 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Kaşarlı Domates Çorbası (130 kcal)",
+    "Vej. Burger (319 kcal)",
+    "Patates Salatası (143 kcal)",
+    "Sütlü Nuriye (298 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "lunch": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Etli Kuru Fasulye (245 kcal)",
+    "Tavuklu Kış Türlüsü (Alternatif)",
+    "Pirinç Pilavı (230 kcal)",
+    "Yoğurt (57 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorbası (115 kcal)",
+    "Kuru Fasulye (225 kcal)",
+    "Pirinç Pilavı (230 kcal)",
+    "Yoğurt (57 kcal)"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "lunch": [
+    "Yayla Çorbası (115 kcal)",
+    "Dana Haşlama (335 kcal)",
+    "Izgara Köfte Ve Elma Dilim Patates (Alternatif)",
+    "Sebzeli Bulgur Pilavı (320 kcal)",
+    "Red Velvet (300 kcal)"
+   ],
+   "lunchVegetarian": [
+    "Yayla Çorbası (115 kcal)",
+    "Yeşil Mercimek Yemeği (275 kcal)",
+    "Sebzeli Bulgur Pilavı (320 kcal)",
+    "Red Velvet (300 kcal)"
+   ]
   }
  ]
 }

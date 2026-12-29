@@ -4,76 +4,76 @@
   {
    "date": "2027-01-04",
    "lunch": [
-    "Mercimek Çorbası",
-    "Etli Nohut",
-    "Pirinç Pilavı",
-    "Yoğurtlu Pancar"
+    "Ispanak Çorbası",
+    "Et Sote",
+    "Bulgur Pilavı",
+    "Kuru Cacık"
    ],
    "lunchVegetarian": [
-    "Mercimek Çorbası",
-    "Etsiz Nohut Yemeği",
-    "Pirinç Pilavı",
-    "Yoğurtlu Pancar"
+    "Ispanak Çorbası",
+    "Etsiz Patates",
+    "Bulgur Pilavı",
+    "Kuru Cacık"
    ]
   },
   {
    "date": "2027-01-05",
    "lunch": [
-    "Ispanak Çorbası",
-    "Tas Kebabı",
-    "Bulgur Pilavı",
+    "Peskütan Çorbası",
+    "Tavuk Baget/Pat Kız.",
+    "Pirinç Pilavı",
     "Meyve"
    ],
    "lunchVegetarian": [
-    "Ispanak Çorbası",
-    "Etsiz Patates Yemeği",
-    "Bulgur Pilavı",
+    "Peskütan Çorbası",
+    "Etsiz mantar Yemeği",
+    "Pirinç Pilavı",
     "Meyve"
    ]
   },
   {
    "date": "2027-01-06",
    "lunch": [
-    "Şehriye Çorbası",
-    "Mantar Soslu Sahan Köfte",
-    "Erişte",
-    "Sup"
+    "Kırmızı Mercimek Çorbası",
+    "Etli Nohut",
+    "Melek Pilavı",
+    "Salata"
    ],
    "lunchVegetarian": [
-    "Şehriye Çorbası",
-    "Mantar Sote",
-    "Erişte",
-    "Sup"
+    "Kırmızı Mercimek Çorbası",
+    "Etsiz Nohut",
+    "Melek Pilavı",
+    "Salata"
    ]
   },
   {
    "date": "2027-01-07",
    "lunch": [
-    "Ezogelin Çorbası",
-    "Tabuk Baget/Patates Kızartması",
-    "Pirinç Pilavı",
-    "Aşure"
+    "Mantar Çorbası",
+    "İzmir Köfte",
+    "Su böreği",
+    "Meyve"
    ],
    "lunchVegetarian": [
-    "Ezogelin Çorbası",
-    "Etsiz Kuru Fasülye Yemeği",
-    "Pirinç Pilavı",
-    "Aşure"
+    "Mantar Çorbası",
+    "Etsiz Ispanak Yemeği",
+    "Su böreği",
+    "Meyve"
    ]
   },
   {
    "date": "2027-01-08",
    "lunch": [
-    "Peskütan Çorbası",
-    "Etli Taze Fasülye",
+    "Ezogelin Çorbası",
+    "Kıymalı Pırasa",
     "Soslu Makarna",
-    "Meyve"
+    "Aşure"
    ],
    "lunchVegetarian": [
-    "Peskütan Çorbası",
-    "Etsiz Taze Fasülye Yemeği",
+    "Ezogelin Çorbası",
+    "Etsiz Pırasa",
     "Soslu Makarna",
-    "Meyve"
+    "Aşure"
    ]
   }
  ]

@@ -552,8 +552,13 @@
    ]
   },
   {
-   "date": "2026-12-29",
+   "date": "2026-12-28",
    "lunch": [
+    "Mercimek Çorba",
+    "İzmir Köfte",
+    "Sebze Soslu Makarna",
+    "Havuç Dilimi",
+    "Armut",
     "Şehriye Çorba",
     "Fırın Karnabahar",
     "Pirinç Pilav",
@@ -561,12 +566,21 @@
     "Elma"
    ],
    "lunchVegetarian": [
+    "Mercimek Çorba",
+    "Sebze Soslu Makarna",
+    "Bamya",
+    "Armut",
     "Şehriye Çorba",
     "Fırın Karnabahar",
     "Pirinç Pilav",
     "Zerde"
    ],
    "dinner": [
+    "Yayla Çorba",
+    "Kıymalı Pırasa",
+    "Bulgur Pilav",
+    "Kazandibi",
+    "Portakal",
     "Ezogelin Çorba",
     "Karışık Izgara",
     "Makarna",
@@ -574,6 +588,10 @@
     "Mandalina"
    ],
    "dinnerVegetarian": [
+    "Brokoli Çorba",
+    "Pırasa",
+    "Bulgur Pilav",
+    "Portakal",
     "Ezogelin Çorba",
     "Brüksel Lahana",
     "Makarna",

@@ -1,0 +1,396 @@
+{
+ "source": "sks.gsu.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-04",
+   "lunch": [
+    "Şehriye Çorba",
+    "Fransız Usulü Tavuk",
+    "Pirinç Pilav",
+    "Şekerpare",
+    "Elma"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "lunch": [
+    "Mercimek Çorba",
+    "Karışık Kuru Dolma",
+    "Su Böreği",
+    "Kazandibi",
+    "Portakal"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "lunch": [
+    "Fes.Domates Çorba",
+    "Mevsim Türlü",
+    "Şehriyeli Bulgur Pilav",
+    "Kemalpaşa Tatlısı",
+    "Armut"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "lunch": [
+    "Ezogelin Çorba",
+    "Misket Köfteli Bezelye",
+    "Makarna",
+    "Supangle",
+    "Mandalina"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "lunch": [
+    "Erişte Çorba",
+    "Gs Pilav",
+    "Tulumba Tatlısı",
+    "Kivi"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "lunch": [
+    "Ezogelin Çorba",
+    "Dana Haşlama",
+    "Şeh. Bulgur Pilavı",
+    "Havuç Dilimi",
+    "Armut"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "lunch": [
+    "Kaşarlı Domates Çorba",
+    "Tire Köfte",
+    "Patatesli Gül Böreği",
+    "Fırın Sütlaç",
+    "Elma"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "lunch": [
+    "Şehriye Çorbası",
+    "Mevsim Balık",
+    "Pirinç Pilav",
+    "Bülbül Yuvası",
+    "Mandalina"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "lunch": [
+    "Mercimek Çorba",
+    "Fırın Karnabahar",
+    "Soslu Makarna",
+    "Tavuk Göğsü",
+    "Armut"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "lunch": [
+    "Tarhana Çorba",
+    "Etli Kuru Fasulye",
+    "Pirinç Pilav",
+    "Ayran",
+    "Tel Kadayıf",
+    "Portakal"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "lunch": [
+    "Tavuksuyu Çorba",
+    "Renkli Bib Seb Çoban Kav.",
+    "Mercimekli Bulgur Pilavı",
+    "Kazandibi",
+    "Mandalina"
+   ],
+   "lunchVegetarian": [
+    "Ispanak Çorba",
+    "Barbunya Yemeği",
+    "Mercimekli Bulgur Pilavı",
+    "Mandalina"
+   ],
+   "dinner": [
+    "Mercimek Çorba",
+    "Çıtır Tavuk",
+    "Makarna",
+    "Tulumba Tatlısı",
+    "Armut"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorba",
+    "Taze Börülce",
+    "Makarna",
+    "Armut"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "lunch": [
+    "Ezogelin Çorba",
+    "Etli Sarma",
+    "Su Böreği",
+    "Bülbül Yuvası",
+    "Elma"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorba",
+    "Etsiz Dolma",
+    "Makarna",
+    "Cezerye"
+   ],
+   "dinner": [
+    "Yayla Çorba",
+    "Püreli Rosto Köfte",
+    "Sebzeli Kuskus",
+    "Supangle",
+    "Mandalina"
+   ],
+   "dinnerVegetarian": [
+    "Mantar Çorba",
+    "Ispanak Yemeği",
+    "Sebzeli Kuskus",
+    "Zerde"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "lunch": [
+    "Tarhana Çorba",
+    "Piliç Pirzola",
+    "Spagetti",
+    "Çikolatalı Puding",
+    "Portakal"
+   ],
+   "lunchVegetarian": [
+    "Karnabahar Çorba",
+    "Mantar Sote",
+    "Spagetti",
+    "Portakal"
+   ],
+   "dinner": [
+    "Tavuksuyu Çorba",
+    "Kıy Yeşil Mercimek",
+    "Pirinç Pilav",
+    "Baklava",
+    "Kivi"
+   ],
+   "dinnerVegetarian": [
+    "Şehriye Çorba",
+    "Yeşil Mercimek",
+    "Pirinç Pilav",
+    "Kivi"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "lunch": [
+    "Mercimek Çorba",
+    "Etli Taze Fasulye",
+    "Pirinç Pilav",
+    "Şekerpare",
+    "Armut"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorba",
+    "Taze Fasulye",
+    "Pirinç Pilav",
+    "Portakallı Su Muhallebisi"
+   ],
+   "dinner": [
+    "Fes Domates Çorba",
+    "Orman Kebap",
+    "Firik Pilavı",
+    "Tavuk Göğsü",
+    "Portakal"
+   ],
+   "dinnerVegetarian": [
+    "Fes Domates Çorba",
+    "Barbunya",
+    "Firik Pilavı",
+    "Elma Topları"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "lunch": [
+    "Terbiyeli Sebze Çorba",
+    "Kadınbudu Köfte",
+    "Sos. Makarna",
+    "Ayran",
+    "Fırın Sütlaç",
+    "Elma"
+   ],
+   "lunchVegetarian": [
+    "Sebze Çorba",
+    "Yeşil Mercimek Köfte",
+    "Sos. Makarna",
+    "Elma"
+   ],
+   "dinner": [
+    "Ezogelin Çorba",
+    "Portakallı Pırasa",
+    "Gül Böreği",
+    "Havuç Dilimi",
+    "Muz"
+   ],
+   "dinnerVegetarian": [
+    "Ezogelin Çorba",
+    "Portakallı Pırasa",
+    "Makarna",
+    "Muz"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "lunch": [
+    "Şehriye Çorba",
+    "Soslu Midi Köfte",
+    "Mini Rulo Börek",
+    "Lokma",
+    "Portakal"
+   ],
+   "lunchVegetarian": [
+    "Şehriye Çorba",
+    "Taze Börülce",
+    "Erişte",
+    "Zerde"
+   ],
+   "dinner": [
+    "Mercimek Çorba",
+    "Kış Sebzesi Graten",
+    "Cevizli Erişte",
+    "Profiterol",
+    "Elma"
+   ],
+   "dinnerVegetarian": [
+    "Mercimek Çorba",
+    "Fırın Sebze",
+    "Cevizli Erişte",
+    "Elma"
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "lunch": [
+    "Ezogelin Çorba",
+    "Karışık Dolma",
+    "Makarna",
+    "Baklava",
+    "Armut"
+   ],
+   "lunchVegetarian": [
+    "Ezogelin Çorba",
+    "Etsiz Sarma",
+    "Makarna",
+    "Armut"
+   ],
+   "dinner": [
+    "Domates Çorba",
+    "Mevsim Balık",
+    "Mısırlı Pilav",
+    "Un Helvası",
+    "Portakal"
+   ],
+   "dinnerVegetarian": [
+    "Domates Çorba",
+    "Mantar Sote",
+    "Mısırlı Pilav",
+    "Cezerye"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "lunch": [
+    "Mantar Çorba",
+    "Kaplamalı Çıtır Tavuk",
+    "Bulgur Pilavı",
+    "Limonlu Keşkül",
+    "Mandalina"
+   ],
+   "lunchVegetarian": [
+    "Mantar Çorba",
+    "Bamya",
+    "Bulgur Pilavı",
+    "Hurma Topları"
+   ],
+   "dinner": [
+    "Yayla Çorba",
+    "Sebzeli Et Fajita",
+    "Spagetti",
+    "Şekerpare",
+    "Armut"
+   ],
+   "dinnerVegetarian": [
+    "Ispanak Çorba",
+    "Taze Fasulye",
+    "Spagetti",
+    "Armut"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "lunch": [
+    "Tarhana Çorba",
+    "Etli Nohut",
+    "Tereyağlı Pirinç Pilav",
+    "Sarı Burma",
+    "Elma"
+   ],
+   "lunchVegetarian": [
+    "Domates Çorba",
+    "Nohut",
+    "Pirinç Pilav",
+    "Elma"
+   ],
+   "dinner": [
+    "Şehriye Çorba",
+    "Ekşili Köfte",
+    "Nohutlu Bulgur Pilav",
+    "Kazandibi",
+    "Muz"
+   ],
+   "dinnerVegetarian": [
+    "Şehriye Çorba",
+    "Enginar",
+    "Nohutlu Bulgur Pilav",
+    "Portakal Kabuklu Su M"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "lunch": [
+    "Mercimek Çorba",
+    "Et Döner",
+    "Arpa Şehriye Pilavı",
+    "Fırın Sütlaç",
+    "Portakal"
+   ],
+   "lunchVegetarian": [
+    "Mercimek Çorba",
+    "Falafel",
+    "Arpa Şehriye Pilavı",
+    "Limon Kabuklu Su Muhallebisi"
+   ],
+   "dinner": [
+    "Mantar Çorba",
+    "Izgara Tavuk",
+    "Makarna",
+    "Bülbül Yuvası",
+    "Mandalina"
+   ],
+   "dinnerVegetarian": [
+    "Mantar Çorba",
+    "Kereviz",
+    "Makarna",
+    "Mandalina"
+   ]
+  }
+ ]
+}

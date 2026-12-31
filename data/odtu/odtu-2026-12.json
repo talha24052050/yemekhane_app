@@ -909,26 +909,26 @@
    "lunch": [
     "ALBİBER ÇORBA",
     "PİLİÇ ORMAN KEBAP",
-    "SALÇALI MAKARNA",
-    "AYRAN"
+    "SOSLU MAKARNA",
+    "MEYVE"
    ],
    "lunchVegetarian": [
     "ALBİBER ÇORBA",
-    "YUMURTALI ISPANAK",
-    "SALÇALI MAKARNA",
-    "AYRAN"
+    "YEŞİL MERCİMEK YEMEĞİ-PİRİNÇ PİLAVI",
+    "SOSLU MAKARNA",
+    "MEYVE"
    ],
    "dinner": [
     "ALBİBER ÇORBA",
     "PİLİÇ ORMAN KEBAP",
     "SALÇALI MAKARNA",
-    "AYRAN"
+    "MEYVE"
    ],
    "dinnerVegetarian": [
     "ALBİBER ÇORBA",
     "YUMURTALI ISPANAK",
     "SALÇALI MAKARNA",
-    "AYRAN"
+    "MEYVE"
    ]
   }
  ]

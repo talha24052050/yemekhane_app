@@ -1,0 +1,131 @@
+{
+ "source": "kafeterya.metu.edu.tr",
+ "days": [
+  {
+   "date": "2027-01-01",
+   "breakfast": [
+    "DOMATES ÇORBA"
+   ],
+   "lunch": [
+    "DOMATES ÇORBA",
+    "ISPANAK YEMEĞİ",
+    "KIYMALI BÖREK",
+    "KASE YOĞURT"
+   ],
+   "lunchVegetarian": [
+    "DOMATES ÇORBA",
+    "ISPANAK YEMEĞİ",
+    "PATATESLİ BÖREK",
+    "KASE YOĞURT"
+   ],
+   "dinner": [
+    "DOMATES ÇORBA",
+    "ISPANAK YEMEĞİ",
+    "KIYMALI BÖREK",
+    "KASE YOĞURT"
+   ],
+   "dinnerVegetarian": [
+    "DOMATES ÇORBA",
+    "ISPANAK YEMEĞİ",
+    "PATATESLİ BÖREK",
+    "KASE YOĞURT"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "breakfast": [
+    "YAYLA ÇORBA"
+   ],
+   "lunch": [
+    "YAYLA ÇORBA",
+    "TEPSİ KÖFTE",
+    "BULGUR PİLAVI",
+    "MEYVE"
+   ],
+   "lunchVegetarian": [
+    "YAYLA ÇORBA",
+    "BEZELYE YEMEĞİ",
+    "BULGUR PİLAVI",
+    "MEYVE"
+   ],
+   "dinner": [
+    "YAYLA ÇORBA",
+    "TEPSİ KÖFTE",
+    "BULGUR PİLAVI",
+    "MEYVE"
+   ],
+   "dinnerVegetarian": [
+    "YAYLA ÇORBA",
+    "BEZELYE YEMEĞİ",
+    "BULGUR PİLAVI",
+    "MEYVE"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "breakfast": [
+    "SARAY ÇORBA"
+   ],
+   "lunch": [
+    "SARAY ÇORBA",
+    "DOMATESLİ BİBERLİ BARBUNYA",
+    "SEBZELİ ETLİ PİRİNÇ PİLAVI",
+    "AYRAN"
+   ],
+   "lunchVegetarian": [
+    "SARAY ÇORBA",
+    "DOMATESLİ BİBERLİ BARBUNYA",
+    "PİRİNÇ PİLAVI",
+    "AYRAN"
+   ],
+   "dinner": [
+    "SARAY ÇORBA",
+    "DOMATESLİ BİBERLİ BARBUNYA",
+    "SEBZELİ ETLİ PİRİNÇ PİLAVI",
+    "AYRAN"
+   ],
+   "dinnerVegetarian": [
+    "SARAY ÇORBA",
+    "DOMATESLİ BİBERLİ BARBUNYA",
+    "PİRİNÇ PİLAVI",
+    "AYRAN"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "breakfast": [
+    "MENGEN ÇORBASI"
+   ],
+   "lunch": [
+    "MENGEN ÇORBASI",
+    "ÇITIR TAVUK",
+    "SALÇALI MAKARNA",
+    "MEYVE"
+   ],
+   "lunchVegetarian": [
+    "MENGEN ÇORBASI",
+    "NOHUTLU KARNABAHAR",
+    "SALÇALI MAKARNA",
+    "MEYVE"
+   ],
+   "dinner": [
+    "MENGEN ÇORBASI",
+    "ETLİ TAZE FASULYE",
+    "PEYNİRLİ BÖREK",
+    "MUZLU PUDİNG"
+   ],
+   "dinnerVegetarian": [
+    "MENGEN ÇORBASI",
+    "TAZE FASULYE",
+    "PEYNİRLİ BÖREK",
+    "MUZLU PUDİNG"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "breakfast": [
+    "SEBZE ÇORBA"
+   ]
+  }
+ ]
+}

@@ -587,63 +587,59 @@
     "Fırın Karnabahar",
     "Pirinç Pilav",
     "Revani",
-    "Elma",
-    "Dadaş Çorba",
-    "Kentucky Usulü Tavuk",
-    "Patlıcanlı Bulgur Pilavı",
-    "Sarıburma",
-    "Muz"
+    "Elma"
    ],
    "lunchVegetarian": [
     "Şehriye Çorba",
     "Fırın Karnabahar",
     "Pirinç Pilav",
-    "Zerde",
-    "Brokoli Çorba",
-    "Etsiz Nohut",
-    "Patlıcanlı Bulgur Pilavı",
-    "Muz"
+    "Zerde"
    ],
    "dinner": [
     "Ezogelin Çorba",
     "Karışık Izgara",
     "Makarna",
     "Kabak Tatlısı",
-    "Mandalina",
-    "Tarhana Çorba",
-    "Etli Kuru Fasulye",
-    "Pirinç Pilav",
-    "Yoğurtlu Makarna",
-    "Tavuk Göğsü",
-    "Armut"
+    "Mandalina"
    ],
    "dinnerVegetarian": [
     "Ezogelin Çorba",
     "Brüksel Lahana",
     "Makarna",
-    "Kabak Tatlısı",
-    "Tarhana Çorba",
-    "Kuru Fasulye",
-    "Pirinç Pilav",
-    "Su Muhallebisi"
+    "Kabak Tatlısı"
    ]
   },
   {
-   "date": "2026-12-31",
+   "date": "2026-12-30",
    "lunch": [
+    "Dadaş Çorba",
+    "Kentucky Usulü Tavuk",
+    "Patlıcanlı Bulgur Pilavı",
+    "Sarıburma",
+    "Muz",
     "Ezogelin Çorba",
     "Hindi Tandır",
     "Garnitürlü Pilav",
-    "Tahinli Kemalpaşa",
+    "Tel Kadayıf",
     "Portakal"
    ],
    "lunchVegetarian": [
+    "Brokoli Çorba",
+    "Etsiz Nohut",
+    "Patlıcanlı Bulgur Pilavı",
+    "Muz",
     "Ezogelin Çorba",
     "Pazı Kavurma",
     "Garnitürlü Pilav",
     "Cezerye"
    ],
    "dinner": [
+    "Tarhana Çorba",
+    "Etli Kuru Fasulye",
+    "Pirinç Pilav",
+    "Yoğurtlu Makarna",
+    "Tavuk Göğsü",
+    "Armut",
     "Ispanak Çorba",
     "Sebzeli Çoban Kavurma",
     "Erişte",
@@ -651,6 +647,10 @@
     "Elma"
    ],
    "dinnerVegetarian": [
+    "Tarhana Çorba",
+    "Kuru Fasulye",
+    "Pirinç Pilav",
+    "Su Muhallebisi",
     "Ispanak Çorba",
     "Mercimek Köfte",
     "Erişte",

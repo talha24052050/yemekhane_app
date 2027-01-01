@@ -1,0 +1,397 @@
+{
+ "source": "beslenme.hacettepe.edu.tr",
+ "days": [
+  {
+   "date": "2027-02-01",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-19",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-21",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-22",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "breakfast": [
+    "Çay",
+    "Kol/Tepsi Böreği",
+    "Haşlanmış Yumurta",
+    "Poşet Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-24",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-25",
+   "breakfast": [
+    "Çay",
+    "Simit",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Fındık Ezmesi",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-26",
+   "breakfast": [
+    "Çay",
+    "Kek",
+    "Haşlanmış Yumurta",
+    "Beyaz Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tereyağ-Bal",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Üçgen Peynir",
+    "Domates",
+    "Salatalık",
+    "Yeşil Zeytin",
+    "Tereyağ-Reçel",
+    "Ekmek (50 gr)"
+   ]
+  },
+  {
+   "date": "2027-02-28",
+   "breakfast": [
+    "Çay",
+    "Poğaça",
+    "Haşlanmış Yumurta",
+    "Kaşar Peynir",
+    "Domates",
+    "Salatalık",
+    "Siyah Zeytin",
+    "Tahin Pekmez",
+    "Ekmek (50 gr)"
+   ]
+  }
+ ]
+}
